@@ -264,6 +264,176 @@ Belirsizlikler net: aktör, kurban, IOC veya kampanya adı yok; port ve ağ konu
 
 ---
 
+# LiteLLM CVE-2026-40217: guardrail sandbox kaçışı
+
+- Kaynak: https://fosstr.com/blog/litellm-guardrail-cve-2026-40217/
+- Tür: Yazı
+- Tarih: 2026-11-30
+- Etiketler: security, litellm, llm, ai, cve, cwe-420, kev
+- Özet: LiteLLM /guardrails/test_custom_code uç noktası, bytecode ile sandbox atlatma, GHSA ve X41 teknik raporu, NVD skorları ve CISA KEV kayıtları.
+
+30 Kasım 2026 itibarıyla CVE-2026-40217, CISA KEV kataloğuna 18 Kasım'da eklenen ve federal son teslimi 2 Aralık olarak verilen bir LiteLLM açığı. Açık, `/guardrails/test_custom_code` uç noktasında kullanıcının verdiği Python kodunu çalıştıran el yapımı sandbox'ın kaynak düzeyindeki regex filtrelerinin bytecode manipulationsıyla aşılması. X41 D-Sec bulguyu 8 Nisan 2026'da yayımladı; GitHub güvenlik danışması 7 Mayıs'ta geldi; NVD kaydı 10 Nisan'da açıldı ve 19 Kasım'da güncellendi. Kritik ayrıntı: varsayılan yapılandırmada bu uç noktaya ulaşmak proxy yönetici kimlik bilgisi gerektiriyor.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-40217 |
+| Ürün | LiteLLM proxy, pip `litellm` paketi |
+| Satıcı danışması | GHSA-wxxx-gvqv-xp7p, 7 Mayıs 2026, Moderate 5.9 CVSS 4.0 |
+| Araştırma danışması | X41-2026-001, 8 Nisan 2026, High 8.7 CVSS 4.0, o tarihte CVE TBD |
+| Etkilenen | >= 1.81.8 ve < 1.83.10; X41 ayrıca `main-latest` Docker imajını doğruladı |
+| Düzelten | GHSA patched versions >= 1.83.10; Patches bölümü 1.83.11 öneriyor, referans `v1.83.10-stable` |
+| Zayıflık | KEV/NVD CWE-420; GHSA CWE-913; X41 ve NVD ikincil kaynak CWE-94 |
+| CVSS 3.1 | 8.8 HIGH, cve@mitre.org ve Red Hat ikincil metrikleri, `PR:L` |
+| Koşul | Varsayılan yapılandırmada proxy-admin ya da master key gerekir |
+| Etki | Proxy sürecinde keyfi kod çalıştırma; varsayılan Docker imajında süreç root olarak çalışır |
+| KEV | 18 Kasım eklendi, 2 Aralık son teslim, `forensicTriage: No`, ransomware `Unknown` |
+| SSVC | exploitation `active`, automatable `no`, technicalImpact `total` |
+| Aktör / IOC | Kayıtlarda yok |
+
+![LiteLLM guardrail sandbox kaçışı şeması](/diagrams/litellm-guardrail-cve-2026-40217.svg)
+
+## Teknik görünüm
+
+LiteLLM proxy, giriş ve çıkış filtreleri için özel Python kodu çalıştırılmasına izin veren bir guardrail özelliği sunuyor. `/guardrails/test_custom_code` uç noktası JSON gövdesindeki `custom_code` alanını alıp bir test fonksiyonu olarak çalıştırıyor. El yapımı sandbox tehlikeli öznitelikleri ve yerleşik fonksiyonları kaynak metinde arayan regex kurallarıyla engellemeye çalışıyor. X41'in analizi bu filtrelerin yalnızca kaynak düzeyinde çalıştığını ve CPython bytecode'u üzerinden aşılabileceğini gösteriyor.
+
+Aşımın mantığı kabaca şu: engellenen adlar çalışma zamanında dize birleştirmeyle oluşturuluyor; `object` sınıfı `str.mro()` üzerinden elde ediliyor; bir üreteç fonksiyonunun kod nesnesi `code.replace()` ile yeniden yazılıyor ve `__code__` değiştirilerek gerçek `__builtins__` ve `__import__` erişimi geri kazanılıyor. Sonuç, proxy sürecinin çalıştığı kullanıcı yetkisiyle komut çalıştırma. Varsayılan Docker imajında bu kullanıcı root. Kaynaklarda bu mekanizmanın ayrıntılı bir PoC'si var; bu yazı komut veya istek yükü kopyalamıyor.
+
+Önemli sınır kimlik doğrulama. GHSA açıkça varsayılan yapılandırmada uç noktaya ulaşmanın proxy-admin kimlik bilgisi istediğini yazıyor. X41 de vektörü "Authenticated HTTP API request" olarak tanımlıyor ve master key'in yöneticiler dışında paylaşılmaması gerektiğini belirtiyor. Bu yüzden başlık "kimlik doğrulamasız RCE" olamaz. KEV kısa açıklaması uzaktan kod çalıştırmadan söz ediyor ama kimlik bilgisi koşulunu tekrar etmiyor; ayrıntı için satıcı danışması esas alınmalı.
+
+Skorlar üç farklı kaynaktan geliyor ve birbirinin yerine kullanılmamalı: GHSA 5.9 CVSS 4.0 veriyor ve vektörde `PR:H`, AC:H, VC:L, VI:L, VA:H var; X41 yayımlandığında 8.7 CVSS 4.0 ve `PR:L` kullanıyor; NVD'de cve@mitre.org ve Red Hat kaynaklı iki 8.8 CVSS 3.1 metriği var, ikisi de `PR:L`. NVD ayrıca CISA Coordinator SSVC seçeneklerini taşıyor: exploitation `active`, automatable `no`, technicalImpact `total`. Automatable `no` değeri, yönetici kimlik bilgisi gereksinimiyle tutarlı.
+
+Sürüm bilgisi de küçük bir çelişki içeriyor. GHSA'nın "Affected versions" alanı `>= 1.81.8, < 1.83.10` ve "Patched versions" alanı `>= 1.83.10` diyor; aynı sayfanın Patches bölümü düzeltilen sürüm olarak 1.83.11'i gösteriyor ve referans `v1.83.10-stable`. NVD CPE aralığı 1.81.8'den 1.83.10'a kadar olan sürümleri etkilenen olarak işaretliyor. En güvenli operasyonel hedef 1.83.11 veya üzeri; "tam olarak 1.83.10 yeterli" iddiası danışmanın kendi içinde net değil.
+
+NVD yapılandırması Red Hat dağıtımlarını da sayıyor: Ansible Automation Platform 2.6-9 öncesi, OpenShift AI 3.3.4 öncesi ve OpenShift Lightspeed. NVD referanslarında RHSA-2026:24866, RHSA-2026:30056 ve Red Hat CVE sayfası var. Kurum LiteLLM'i doğrudan pip ile değil bu ürünlerle kullanıyorsa yalnızca pip sürümünü kontrol etmek eksik kalır.
+
+## Ne yapmalı?
+
+1. **Yükseltin.** LiteLLM'i 1.83.11 veya üzerine çıkarın; en azından danışmadaki patched sürüm aralığını karşıladığınızı doğrulayın.
+2. **Uç noktayı kapatın.** Yama hemen uygulanamıyorsa `/guardrails/test_custom_code` isteklerini ters proxy veya API gateway düzeyinde engelleyin.
+3. **Yönetici anahtarını koruyun.** Master key'i yalnızca güvenilen yöneticilere verin, normal API tüketicileriyle paylaşmayın ve sızma şüphesi varsa döndürün.
+4. **Konteyneri root çalıştırmayın.** Varsayılan Docker imajı root çalıştırıyor; unprivileged kullanıcı kodu çalıştırma sonrası etkisini azaltır.
+5. **Downstream ürünleri tarayın.** Red Hat Ansible Automation Platform, OpenShift AI ve OpenShift Lightspeed kullanan kurumlar ilgili RHSA kayıtlarını kontrol etmeli.
+6. **Logları gözden geçirin.** KEV alanı `forensicTriage: No` olsa da exploitation `active`; yönetici API istekleri ve master key kullanımı için yerel inceleme makul bir operasyonel adım.
+7. **2 Aralık süresini referans alın.** Federal son teslim tarihi yaklaşıyor; diğer kurumlar için önceliklendirmede kullanılabilir.
+
+## Ne yapmamalı?
+
+- "Kimlik doğrulamasız RCE" demeyin. Varsayılan yapılandırmada proxy-admin veya master key gerekir.
+- "NVD 5.9 verdi" demeyin. 5.9 GHSA'nın CVSS 4.0 değeri; NVD'de iki 8.8 CVSS 3.1 metriği var.
+- "Root RCE her kurulumda aynı" demeyin. Root varsayılan Docker imajıyla ilgili; yönetici kimlik bilgisi koşulu kalıyor.
+- "Ransomware doğrulandı" demeyin. KEV alanı `Unknown`, aktör veya IOC yok.
+- "Forensik zorunlu" demeyin. Bu kayıtta `forensicTriage: No`.
+- "1.83.10 kesin yeterli" demeyin. GHSA'nın patched alanı ile Patches bölümü birebir aynı değil.
+- "Belirli bir aktör hedef alıyor" demeyin. Kaynaklarda aktör, kurban veya kampanya adı yok.
+
+## Durum
+
+30 Kasım 2026 itibarıyla CVE-2026-40217, LiteLLM GHSA danışması, X41-2026-001 teknik raporu, NVD API kaydı ve CISA KEV JSON ile doğrulanmış bir açık. Sandbox kaçış mekanizması ve yönetici kimlik bilgisi koşulu GHSA ile X41'den; CVSS ve SSVC verileri NVD'den; KEV alanları CISA'dan okundu. KEV 18 Kasım'da aktif istismar kanıtına dayanarak ekleme yaptı ve 2 Aralık son teslim verdi.
+
+Belirsizlikler net: aktör, kurban, IOC ve kampanya adı yok; GHSA patched sürüm bilgisi kendi içinde 1.83.10 ve 1.83.11 arasında tutarsız; X41 raporu yayımlandığında CVE atanmamıştı ve o tarihte yama yoktu; yönetici kimlik bilgisi gereksinimi KEV kısa açıklamasında tekrar edilmiyor. Bu yazı "aktif istismar" ifadesini KEV ve SSVC alanlarına dayandırıyor, kimlik doğrulamasız erişim veya ransomware iddiası taşımıyor.
+
+## Bu seriden
+
+- [AutoGPT MCP CVE-2026-133462: ajan yüzeyinde yetki karmaşası](/blog/autogpt-mcp-cve-2026-133462)
+- [CISA BOD 26-04: CVSS etiketi yerine SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+- [Puppet Enterprise CVE-2026-115731: güvenilmeyen veri deserialize edilmesi](/blog/puppet-report-cve-2026-115731)
+
+## Kaynaklar
+
+- [BerriAI - GHSA-wxxx-gvqv-xp7p, guardrail sandbox kaçışı](https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p)
+- [X41 D-Sec - X41-2026-001, Guardrail Sandbox Escape in LiteLLM](https://www.x41-dsec.de/lab/advisories/x41-2026-001-litellm/)
+- [NVD API - CVE-2026-40217](https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-40217)
+- [CVE Programı - CVE-2026-40217](https://www.cve.org/CVERecord?id=CVE-2026-40217)
+- [CISA - 18 Kasım 2026 KEV ekleme duyurusu](https://www.cisa.gov/news-events/alerts/2026/11/18/cisa-adds-four-known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON feed'i](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+- [Red Hat - RHSA-2026:24866](https://access.redhat.com/errata/RHSA-2026:24866)
+
+---
+
+# Synology DSM CVE-2024-10441: ransomware ve KEV
+
+- Kaynak: https://fosstr.com/blog/synology-dsm-cve-2024-10441/
+- Tür: Yazı
+- Tarih: 2026-11-30
+- Etiketler: security, synology, dsm, nas, cve, cwe-116, kev
+- Özet: Synology DSM ve BeeStation OS 9.8 RCE açığı, PWN2OWN 2024, Synology-SA-24:20, CISA KEV ransomware alanı Known ve NVD SSVC kayıtları.
+
+30 Kasım 2026 itibarıyla CVE-2024-10441, CISA'nın KEV kataloğunda 18 Kasım'da listelenen ve federal son teslimi 21 Kasım olarak verilen bir açık. Bu kaydın ayrıl yanı, `knownRansomwareCampaignUse` alanının `Unknown` değil `Known` olması. Ancak KEV kaydı hangi ransomware kampanyası, aktör, kurban veya IOC olduğunu söylemiyor; yalnızca bu alanı dolduruyor. Açığın kendisi 2024 PWN2OWN kapsamında Synology'ye bildirilen ve Synology-SA-24:20 ile yayımlanan bir system plugin daemon hatası. Aşağıda satıcı danışması, NVD analizi ve KEV alanları ayrı ayrı okunuyor.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2024-10441 |
+| Ürün | Synology DiskStation Manager (DSM) ve BeeStation OS (BSM) |
+| Satıcı danışması | Synology-SA-24:20, PWN2OWN 2024; ilk yayın 5 Kasım 2024, detaylar Mart 2025 |
+| Etkilenen | BSM < 1.1-65374; DSM 7.2 < 7.2-64570-4; 7.2.1 < 7.2.1-69057-6; 7.2.2 < 7.2.2-72806-1 |
+| Diğer dallar | Satıcı tablosunda DSM 7.1 < 7.1.1-42962-7, DSM 6.2 < 6.2.4-25556-8 ve DSMUC < 3.1.4-23079 düzeltmeleri de var |
+| Zayıflık | CWE-116, improper encoding or escaping of output |
+| Etki | System plugin daemon üzerinden kimlik doğrulamasız uzaktan keyfi kod çalıştırma |
+| CVSS 3.1 | 9.8 CRITICAL, Synology ikincil metriği; vektör `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` |
+| NVD durumu | `Analyzed`, yayın 19 Mart 2025, son değişiklik 21 Kasım 2026; SSVC active / yes / total |
+| KEV | 18 Kasım eklendi, 21 Kasım son teslim, `forensicTriage: Yes`, ransomware `Known` |
+| Aktör / IOC | Kayıtlarda yok; `Known` yalnızca KEV alanının adı |
+
+![Synology DSM system plugin daemon açığı şeması](/diagrams/synology-dsm-cve-2024-10441.svg)
+
+## Teknik görünüm
+
+Synology'nin danışması PWN2OWN 2024 kapsamında üç ayrı bulguyu bir arada yayımlıyor: CVE-2024-10441 uzaktan kod çalıştırma, CVE-2024-50629 sınırlı dosya okuma ve CVE-2024-10445 yakındaki saldırganın sınırlı dosya yazması. CISA'nın KEV kaydı yalnızca ilkini, yani CVE-2024-10441'i listeliyor. Bu yüzden üç bulguyu tek bir açık gibi anlatmak yanlış olur.
+
+Satıcı CVE-2024-10441 için system plugin daemon'daki çıktı kodlama/kaçırma hatasını gösteriyor ve saldırı vektörünü "unspecified vectors" olarak bırakıyor. Yani kaynakta belirli bir port, istek yolu veya payload ayrıntısı yok. CVSS 3.1 vektörü ağ üzerinden, düşük karmaşıklıkla, kimlik doğrulama ve kullanıcı etkileşimi olmadan yüksek gizlilik, bütünlük ve erişilebilirlik etkisi tarif ediyor; 9.8 değeri Synology'nin NVD'ye gönderdiği ikincil metrik.
+
+Sürüm okuması biraz dikkat istiyor. İngilizce NVD özeti BSM 1.1-65374 ve DSM 7.2, 7.2.1, 7.2.2 dallarını sayıyor. Satıcı danışmasının etkilenen ürünler tablosu DSM 7.1 ve 6.2 için de yama sürümleri veriyor; NVD'nin İspanyolca açıklaması DSMUC 3.1.4-23079 sürümünü de ekliyor. Bu yazı satıcı tablosunu esas alıyor ve "ana sürüm güncel" ifadesini yeterli kanıt saymıyor; build numarasına bakılması gerekiyor.
+
+Danışmanın Mitigation alanı `None` diyor. Bu, yama yok anlamına gelmiyor; satıcı geçici bir azaltma önermiyor, düzeltilen sürümlere geçiş tek resmî çözüm. BOD 26-04 kapsamında federal kurumlar için süre 21 Kasım'da doldu. `forensicTriage: Yes` alanı, yamadan önce sistemin ele geçirilip geçirilmediğinin incelenmesi beklentisini gösteriyor; bu, "mutlaka ransomware görüldü" anlamına gelmiyor.
+
+KEV'in `knownRansomwareCampaignUse: Known` değeri bu yazının en çok yanlış okunabilecek yeri. CISA alanı ransomware kampanyası kullanımını biliyor olarak işaretliyor; kayıtların hiçbiri kampanya adı, aktör, kurban listesi, IOC veya zaman çizelgesi vermiyor. NVD kaydı 21 Kasım'da güncellendi ve SSVC alanında CISA Coordinator kaynaklı exploitation `active`, automatable `yes`, technicalImpact `total` seçenekleri var. "Aktif istismar" ve "ransomware kullanımı biliniyor" ifadeleri kaynaklarda var; "hangi grup yaptı" sorusunun cevabı yok.
+
+## Ne yapmalı?
+
+1. **Build numarasını doğrulayın.** DSM 7.2.2-72806-1, 7.2.1-69057-6, 7.2-64570-4, 7.1.1-42962-7 veya 6.2.4-25556-8 ve üzerini hedefleyin; BSM için 1.1-65374, DSMUC için 3.1.4-23079 sürümünü kontrol edin.
+2. **Yamayı ertelemeyin.** Satıcı geçici azaltma önermiyor; danışmadaki Mitigation alanı `None`.
+3. **Yama öncesi durumu kaydedin.** `forensicTriage: Yes` ve sürenin dolmuş olması nedeniyle erişim ve sistem loglarını yamadan önce toplayın.
+4. **İnternet yüzeyini gözden geçirin.** Yama uygulanana kadar yönetim arayüzlerini güvenilir ağlarla sınırlamak operasyonel bir önlemdir; satıcı danışmasında ayrı bir mitigation olarak yazmaz.
+5. **Danışmadaki diğer iki CVE'yi de kapsayın.** CVE-2024-50629 ve CVE-2024-10445 aynı güncellemeyle kapatılıyor; sadece KEV'deki CVE'yi işaretlemek eksik kalır.
+6. **Süreyi doğru okuyun.** 21 Kasım federal son teslim tarihi geçti; diğer kurumlar için önceliklendirmede referans olarak kullanılabilir.
+
+## Ne yapmamalı?
+
+- "Bu yeni bir açık" demeyin. CVE 2024, satıcı danışması 2024-2025, NVD analizi Mart 2025, KEV eklemesi Kasım 2026.
+- "Ransomware grubu belli" demeyin. KEV alanı `Known`; aktör, kampanya, kurban ve IOC yok.
+- "NVD 9.8 verdi" demeyin. 9.8, Synology kaynaklı ikincil CVSS metriği.
+- "Üç PWN2OWN açığı tek RCE" demeyin. Danışma üç ayrı etki ve CVE listeliyor; KEV yalnızca 10441'i içeriyor.
+- "Mitigation None, yama yok" demeyin. Satıcı geçici çözüm önermiyor, düzeltilen sürümler mevcut.
+- "Tüm Synology cihazları etkilendi" demeyin. Etki belirli ürün ve build aralıklarıyla sınırlı.
+- "Port 5000 hedef alındı" demeyin. Kaynaklarda port veya ağ konumu bilgisi yok.
+
+## Durum
+
+30 Kasım 2026 itibarıyla CVE-2024-10441, Synology-SA-24:20, NVD API kaydı ve CISA KEV JSON ile doğrulanmış bir açık. Satıcı 9.8 CVSS 3.1 değerini ve düzeltme build'lerini yayımlıyor; NVD kaydı `Analyzed`, SSVC alanı aktif istismar, otomatikleştirilebilirlik ve toplam teknik etki diyor. CISA 18 Kasım'da KEV'e ekledi, 21 Kasım son teslim verdi ve ransomware kullanım alanını `Known`, adli inceleme alanını `Yes` olarak işaretledi.
+
+Belirsizlikler net: hangi ransomware kampanyasının kullanıldığı, aktör, kurban, IOC ve saldırı zaman çizelgesi kayıtlarda yok; saldırı vektörü satıcı tarafından belirtilmemiş; İngilizce NVD özeti ile satıcı tablosunun sürüm kapsamı birebir aynı değil. Bu yazı "aktif istismar" ve "ransomware kullanımı biliniyor" ifadelerini yalnızca CISA alanlarına dayandırıyor, kampanya veya aktör iddiası taşımıyor.
+
+## Bu seriden
+
+- [CISA BOD 26-04: CVSS etiketi yerine SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+- [VMware vCenter CVE-2026-123890: alternatif yolla kimlik doğrulama atlatma](/blog/vmware-vcenter-cve-2026-123890)
+- [SonicWall Gen6 CVE-2026-19868: tek faktörlü SSLVPN açığı](/blog/sonicwall-gen6-cve-2026-19868)
+
+## Kaynaklar
+
+- [Synology - Synology-SA-24:20 DSM, PWN2OWN 2024](https://www.synology.com/en-global/security/advisory/Synology_SA_24_20)
+- [NVD API - CVE-2024-10441](https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-10441)
+- [CVE Programı - CVE-2024-10441](https://www.cve.org/CVERecord?id=CVE-2024-10441)
+- [CISA - 18 Kasım 2026 KEV ekleme duyurusu](https://www.cisa.gov/news-events/alerts/2026/11/18/cisa-adds-four-known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON feed'i](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+- [CISA - BOD 26-04 risk temelli güncelleme yönergesi](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk)
+
+---
+
 # Budibase CVE-2026-137498: __proto__ ile MongoDB filtresi silme
 
 - Kaynak: https://fosstr.com/blog/budibase-proto-pollution-cve-2026-137498/
