@@ -13,6 +13,257 @@ Bu dosya sitedeki tüm yazıların ve proje tanıtımlarının tam metnini, her 
 
 ---
 
+# Drupal CVE-2026-136716: install.php boşluğu ve KEV
+
+- Kaynak: https://fosstr.com/blog/drupal-installer-cve-2026-136716/
+- Tür: Yazı
+- Tarih: 2026-11-30
+- Etiketler: security, drupal, cms, cve, cwe-754, kev
+- Özet: Drupal 10.6.23, 11.3.23 ve 11.4.14 öncesi: güvenli olmayan installer, site ele geçirme, SA-CORE-2026-019, NVD SSVC ve CISA KEV kayıtları.
+
+30 Kasım 2026 itibarıyla Drupal Security Team, 25 Kasım'da yayımladığı SA-CORE-2026-019 ile 18 Kasım'daki installer düzeltmesinin bazı kurulum durumlarını kapsamadığını bildiriyor. CVE-2026-136716, `install.php` uzaktan erişilebilir kalan ve olağandışı ya da eksik kurulum durumunda bulunan sitelerde yetkisiz site ele geçirmeye yol açıyor. Satıcı bu açığın sahada istismar edildiğini açıkça yazıyor; CISA da 27 Kasım'da KEV'e ekledi ve federal son teslim tarihini 30 Kasım olarak belirledi. Aşağıda satıcı danışması, CVE kaydı, NVD ölçümleri ve KEV alanları ayrı ayrı okunarak aktör, kurban veya IOC iddiası olmadan özetleniyor.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-136716 |
+| Ürün | Drupal core |
+| Satıcı danışması | SA-CORE-2026-019, 25 Kasım 2026 |
+| Etkilenen | < 10.6.23; >= 11.0.0 ve < 11.3.23; >= 11.4.0 ve < 11.4.14 |
+| Düzelten | 10.6.23, 11.3.23, 11.4.14 ve ardından `update.php` |
+| Zayıflık | CWE-754; CAPEC-87 forceful browsing |
+| Koşul | `install.php` uzaktan erişilebilir ve site olağandışı veya eksik kurulum durumunda |
+| Satıcı riski | Highly critical 21/25, Drupal ölçeği (CVSS değil) |
+| CVSS 3.1 | 9.8 CRITICAL, CISA-ADP ikincil kaynağı; Drupal CNA kaydında skor yok |
+| NVD durumu | `Modified`, 28 Kasım 2026; SSVC exploitation active / automatable yes / technicalImpact total |
+| KEV | 27 Kasım eklendi, 30 Kasım son teslim, `forensicTriage: Yes`, ransomware `Unknown` |
+| Aktör / IOC | Kayıtlarda yok |
+
+![Drupal install.php installer boşluğu şeması](/diagrams/drupal-installer-cve-2026-136716.svg)
+
+## Teknik görünüm
+
+Drupal core, kurulum için `install.php` dosyasıyla gelir. Satıcı danışması installer'ı daha önce güvenli hale getirmiş sitelerin bu açıktan etkilenmediğini yazıyor. 18 Kasım'daki SA-CORE-2026-017 (CVE-2026-132165) installer'daki bir dizi açığı düzeltmişti; ancak olağandışı veya eksik kurulum durumunda kalmış siteler — üretim siteleri de dahil — bu düzeltmeden sonra da ele geçirilebiliyor. Danışma, sitenin bu durumda olup olmadığının yönetim arayüzünden anlaşılmadığını ve çoktan ele geçirilmiş bir sitenin artık savunmasız durumda görünmeyebileceğini açıkça belirtiyor. Bu yüzden "yönetim paneli normal görünüyor" ifadesi bir güvenlik kanıtı değil.
+
+Çözüm iki adım: ilgili dalda 10.6.23, 11.3.23 veya 11.4.14 sürümüne geçmek ve ardından `update.php` çalıştırmak. Danışma, mevcut üretim sitelerindeki durumu düzeltmek için bir update hook'un çalışması gerektiğini yazıyor; yalnızca dosyaları değiştirmek yeterli değil. Drupal 11.2.x ve altı ile 10.5.x ve altı güvenlik desteği almıyor; Drupal 8 ve 9 da yaşam döngüsünü tamamladı. Bu dallar için yama yok, installer'ı güvenli hale getirmek kalan koruyucu adım.
+
+Satıcı "sahada istismar ediliyor" ifadesini danışmanın içinde kullanıyor. CISA 27 Kasım'daki KEV duyurusunda üç CVE'yi "aktif istismar kanıtına dayanarak" eklediğini yazıyor. KEV kaydında `dateAdded` 2026-11-27, `dueDate` 2026-11-30, `knownRansomwareCampaignUse` `Unknown`, `threatActors` boş ve `forensicTriage` alanı açıkça `Yes`. `requiredAction` içindeki "Forensics Triage Requirements" bağlantısı genel BOD 26-04 metninin parçası; ayrı alanın `Yes` olması bu kayıt için adli inceleme istendiğini gösteriyor. Kayıtlarda saldırgan adı, kurban listesi, IOC veya kampanya bilgisi yok. "İstismar görüldü" ifadesi doğrulanmış olsa da bunu belirli bir aktöre veya ransomware kampanyasına bağlamak doğru değil.
+
+Skorların kaynağı ayrı: Drupal'ın CNA kaydında CVSS metriği yok; satıcı kendi 21/25'lik risk derecesini kullanıyor ve bu bir CVSS skoru değil. NVD kaydında 9.8 CRITICAL CVSS 3.1 ölçümü `134c704f-9b21-4f2e-91b3-4a467353bcc0` kaynaklı ikincil bir metrik olarak duruyor; vektör `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. NVD kaydı 28 Kasım'da `Modified` durumunda ve `ssvcV203` alanında CISA Coordinator kaynaklı üç seçenek var: exploitation `active`, automatable `yes`, technicalImpact `total`. Dolayısıyla "Drupal 9.8 verdi" denmesi yanlış; "NVD analizi 9.8 onayladı" da birincil kaynak metniyle desteklenmiyor.
+
+Sürüm aralıklarında küçük bir okuma belirsizliği var: NVD ve CVE özetleri İngilizcede "to 10.6.23 / 11.3.23 / 11.4.14" diyor ve bu kapsama dahil gibi okunabilir. Yapılandırılmış CVE kaydındaki `lessThan` aralıkları ve Drupal danışması ise bu üç sürümü düzeltilen sürüm olarak listeliyor. Bu yazı satıcı danışmasını esas alıyor.
+
+## Ne yapmalı?
+
+1. **Doğru sürüme geçin.** 11.4.x için 11.4.14, 11.3.x için 11.3.23, 10.6.x için 10.6.23 hedefleyin.
+2. **Update hook'unu çalıştırın.** Yükseltmeden sonra `update.php` veya desteklenen veritabanı güncelleme komutunu çalıştırın ve bekleyen güncelleme kalmadığını doğrulayın.
+3. **Installer'ı kapatın.** Yeni ve mevcut tüm sitelerde Drupal'ın installer güvenliği yönergelerini uygulayın; `/core/install.php` erişimini engelleyin.
+4. **Önceki yamayı yeniden gözden geçirin.** 10.6.22, 11.3.22 veya 11.4.13'e çıkmış siteler bu açık için hâlâ yama almadı; sürümü yeniden kontrol edin.
+5. **Olası ele geçirmeyi inceleyin.** 18 Kasım'dan sonraki erişim loglarını ve özellikle user 1 hesabındaki beklenmeyen değişiklikleri tarayın; user 1 e-posta adresini kontrol edin ve parolayı sıfırlamayı değerlendirin.
+6. **CISA süresini dikkate alın.** Bu kayıt `forensicTriage: Yes` taşıyor; federal kurumlar için 30 Kasım son teslim, diğer kurumlar için risk değerlendirmesinde üst sınır olarak kullanılabilir.
+7. **EOL dalları için geçiş planı yapın.** 11.2.x ve altı, 10.5.x ve altı yama almıyor; desteklenen bir dala taşımadan installer erişimini kapatın.
+
+## Ne yapmamalı?
+
+- "Drupal 9.8 skoru onayladı" demeyin. 9.8, NVD'deki CISA-ADP kaynaklı ikincil metrik; Drupal CNA kaydında CVSS yok.
+- "21/25 CVSS" demeyin. Bu Drupal'ın kendi risk ölçeği.
+- "Zero-click RCE" veya "E2EE kırıldı" gibi başlıklar kullanmayın. Satıcı access bypass ve site takeover diyor.
+- "Ransomware doğrulandı" demeyin. KEV alanı `Unknown`, saldırgan bilgisi boş.
+- "Yalnızca yamalı siteler güvende" demeyin. Installer'ı güvenli hale getirmiş siteler danışmaya göre etkilenmiyor.
+- "Yönetim paneli temizse sorun yok" demeyin. Danışma, etkilenen durumun arayüzde görünmediğini ve ele geçirilmiş sitenin durumunun değişebileceğini yazıyor.
+- "SA-CORE-2026-017 yaması yeterli" demeyin. Bu danışma tam olarak o yamadan sonra kalan durumları anlatıyor.
+- "Belirli bir aktör hedef alıyor" demeyin. Kaynaklarda aktör, kurban veya IOC yok.
+
+## Durum
+
+30 Kasım 2026 itibarıyla CVE-2026-136716, Drupal Security Team'in SA-CORE-2026-019 danışması, CVE Programı kaydı, NVD API kaydı ve CISA KEV JSON ile doğrulanmış bir açık. Danışma 25 Kasım'da yayımlandı, satıcı sahada istismar bildiriyor; CISA 27 Kasım'da KEV'e ekledi ve federal son teslimi 30 Kasım olarak verdi. Düzeltilen sürümler ve `update.php` zorunluluğu doğrudan satıcı danışmasından okundu. NVD kaydı `Modified`; 9.8 CVSS 3.1 CISA-ADP kaynaklı ikincil metrik, SSVC alanı CISA Coordinator kaynaklı; Drupal CNA'sı CVSS yayınlamadı.
+
+Belirsizlikler net: satıcı aktör, kurban, IOC veya kampanya adı vermiyor; etkilenen kurulum durumu arayüzden görülmüyor ve ele geçirilmiş bir site artık savunmasız görünmeyebiliyor; NVD/CVE özetlerindeki "to" ifadesi yapılandırılmış aralıklarla birebir okunmuyor. Kayıtlar belirli bir port veya ağ konumu da belirtmiyor; tek bilinen yüzey uzaktan erişilebilen installer. Bu yazı "aktif istismar" ifadesini yalnızca satıcı ve CISA kaynaklarına dayandırıyor, ransomware veya nitelikli aktör iddiası taşımıyor ve başlığı abartılı kurmamaya dikkat ediyor.
+
+## Bu seriden
+
+- [Drupal Core CVE-2026-132165: install.php ile site ele geçirme](/blog/drupal-installer-cve-2026-132165)
+- [CISA BOD 26-04: CVSS etiketi yerine SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+- [Xen Orchestra CVE-2026-133469: boş nesne token ile admin girişi](/blog/xen-orchestra-cve-2026-133469)
+
+## Kaynaklar
+
+- [Drupal - SA-CORE-2026-019, Highly critical access bypass](https://www.drupal.org/sa-core-2026-019)
+- [Drupal - güvenlik danışmaları RSS akışı](https://www.drupal.org/security/rss.xml)
+- [NVD API - CVE-2026-136716](https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-136716)
+- [CVE Programı - CVE-2026-136716](https://www.cve.org/CVERecord?id=CVE-2026-136716)
+- [CISA - 27 Kasım 2026 KEV ekleme duyurusu](https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON feed'i](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+- [Drupal - installer güvenliği yönergesi](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp)
+
+---
+
+# GeoServer CVE-2026-129243: servis önekiyle yetki atlatma
+
+- Kaynak: https://fosstr.com/blog/geoserver-service-prefix-cve-2026-129243/
+- Tür: Yazı
+- Tarih: 2026-11-30
+- Etiketler: security, geoserver, osgeo, cve, cwe-863, kev
+- Özet: GeoServer 3.0.2, 2.28.6 ve 2.27.7 öncesi: service=x/WFS ile servis güvenliği atlatma, depolanan sorgu, RCE zinciri ve KEV kayıtları.
+
+30 Kasım 2026 itibarıyla CISA, GeoServer'ın iki CVE'sini 27 Kasım'da KEV'e ekledi ve federal son teslim tarihini 30 Kasım olarak belirledi. CVE-2026-129243, `service=x/WFS` gibi önekli bir servis parametresinin dispatcher tarafından WFS olarak çözülmesine karşın yetki kontrolünün çözülmemiş adı karşılaştırması nedeniyle oluşuyor. Sonuç: yalnızca servis güvenliği kurallarıyla korunan OWS işlemleri rol kontrolü olmadan çalışıyor. Aşağıda GeoServer güvenlik danışması, proje güvenlik güncellemesi, CISA KEV alanları ve NVD sorgusunun durumu ayrı ayrı okunuyor; tek başına RCE veya belirli bir saldırgan iddiası taşınmıyor.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-129243 |
+| Ürün | GeoServer, `org.geoserver:gs-ows` |
+| Satıcı danışması | GHSA-rv5g-g2r9-58rj, 23 Kasım 2026, High |
+| Etkilenen | >= 3.0.0 ve <= 3.0.1; >= 2.28.0 ve <= 2.28.5; <= 2.27.6 |
+| Düzelten | 3.0.2, 2.28.6, 2.27.7 |
+| Zayıflık | CWE-863, incorrect authorization |
+| CVSS 4.0 | 8.8 HIGH, GitHub GHSA kaynağı; NVD kaydı yok |
+| Etki | Servis güvenliğiyle sınırlandırılmış OWS işlemleri yetki kontrolü olmadan çalışır |
+| Örnek parametre | `service=x/WFS` |
+| KEV | 27 Kasım eklendi, 30 Kasım son teslim, `forensicTriage: No`, ransomware `Unknown` |
+| Zincir | Proje güncellemesi, uzaktan kod çalıştırma zincirinin 2. adımı olduğunu yazıyor |
+
+![GeoServer servis öneki yetki atlatma şeması](/diagrams/geoserver-service-prefix-cve-2026-129243.svg)
+
+## Teknik görünüm
+
+GitHub güvenlik danışması, `service` parametresinin `x/WFS` gibi bir önek taşıdığında `Dispatcher.findService` değerden son bölümü alıp WFS servisini seçtiğini, buna karşın `OperationSecurityCallback` kuralları isteğin çözülmemiş `x/WFS` değerine göre eşleştirdiğini yazıyor. Hiçbir kural eşleşmediği için yalnızca servis güvenliğiyle korunan işlemler rol kontrolüne takılmadan çalışıyor. Varsayılan yapılandırmada `CreateStoredQuery` ve `DropStoredQuery` yöneticiyle sınırlı; bu açıkla anonim bir kullanıcı WFS saklı sorguları oluşturabiliyor ve silebiliyor. Kurumların `security/services.properties` içinde WFS `Transaction` gibi başka işlemleri de bu yolla kısıtlaması durumunda aynı atlatma onları da kapsıyor. Danışma katman ve veri güvenliği kurallarının hâlâ uygulandığını açıkça belirtiyor; bu, açığın etkisinin sınırlı olduğu anlamına geliyor.
+
+Danışma, yamayı şöyle anlatıyor: dispatcher artık isteğin servis değerini çözülmüş servis kimliğine ayarlıyor, böylece servis güvenliği çalışan servisi kontrol ediyor. Geçici önlem olarak `service` parametresinde `/` geçen isteklerin — query string'de veya XML isteğinin `service` niteliğinde — GeoServer önündeki proxy'de engellenmesi öneriliyor. Ayrıca veri dizinindeki `wfs/query` ve `workspaces/*/wfs/query` klasörlerinde sizin oluşturmadığınız saklı sorguların olup olmadığı incelenmeli.
+
+GeoServer'ın 23 Kasım güvenlik güncellemesi bu CVE'yi, aynı rapordan ayrı CVE kimlikleri verilmiş beş adımlı bir zincirin ikinci adımı olarak tanımlıyor: veri dizini yolu sızıntısı (CVE-2026-129244), servis kuralı atlatma (CVE-2026-129243), WFS XML enjeksiyonu (CVE-2026-120705), tahmin edilebilir remember-me anahtarı (CVE-2026-129245) ve JDBC kullanıcı/rol servislerinde deserializasyon (CVE-2026-129242). Kaynaklar zinciri bir bütün olarak anlatıyor; CISA'nın KEV kaydı yalnızca bu CVE'nin istismar edildiğini belirtiyor. Bu yazı "tek CVE ile RCE elde edildi" iddiasını taşımıyor.
+
+CISA KEV kaydında `dateAdded` 2026-11-27, `dueDate` 2026-11-30, `knownRansomwareCampaignUse` `Unknown`, `forensicTriage` `No` ve `threatActors` boş. 27 Kasım duyurusu aktif istismar kanıtına dayanarak ekleme yapıldığını söylüyor; ancak kayıtlar saldırgan, kurban, IOC veya kampanya adı vermiyor. `requiredAction` metnindeki forensik bağlantısı BOD 26-04'ün genel şablonu; bu kayıtta adli inceleme ayrı alanla `No` olarak işaretli.
+
+Skor kaynağı da net: 8.8 CVSS 4.0 değeri GHSA sayfasında, vektör `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N`. 30 Kasım'da NVD API'sinde `cveId=CVE-2026-129243` sorgusu `totalResults: 0` döndü; dolayısıyla NVD skoru veya SSVC alanı yok. "NVD 8.8 verdi" ifadesi doğru değil. Saldırı yüzeyi OWS isteğindeki `service` parametresi; kayıtlar belirli bir port veya ağ konumu belirtmiyor.
+
+## Ne yapmalı?
+
+1. **Sürümü yükseltin.** 3.0.x için 3.0.2, 2.28.x için 2.28.6, 2.27.x için 2.27.7 hedefleyin.
+2. **Proxy'de filtreleyin.** `service` parametresinde `/` geçen istekleri, query string ve XML niteliği dahil olmak üzere kenarda engelleyin.
+3. **Saklı sorguları denetleyin.** `wfs/query` ve `workspaces/*/wfs/query` dizinlerinde tanımadığınız sorgu dosyaları arayın.
+4. **Servis kurallarını gözden geçirin.** Yalnızca `security/services.properties` ile korunan işlemleri envanterleyin; özellikle `Transaction` ve saklı sorgu işlemlerine dikkat edin.
+5. **Zinciri birlikte değerlendirin.** Aynı güvenlik güncellemesindeki diğer dört CVE'yi de kapsayan bir yama planı yapın; tek başına bu atlatmayı kapatmak zincirin diğer adımlarını bırakır.
+6. **CISA süresini dikkate alın.** Federal son teslim 30 Kasım; diğer kurumlar için risk önceliklendirmesinde referans alınabilir.
+
+## Ne yapmamalı?
+
+- "Tek başına RCE" demeyin. Satıcı bunu bir zincirin adımı olarak tanımlıyor; KEV yalnızca bu CVE'yi listeliyor.
+- "NVD 8.8 onayladı" demeyin. Skor GHSA kaynaklı, NVD sorgusu boş döndü.
+- "Tüm GeoServer kurulumları etkilendi" demeyin. Etki aralığı sürüm dalarıyla sınırlı.
+- "Katman ve veri güvenliği de kalktı" demeyin. Danışma bu kuralların çalışmaya devam ettiğini yazıyor.
+- "Ransomware kampanyası görüldü" demeyin. KEV alanı `Unknown`, aktör ve IOC yok.
+- "Forensik inceleme zorunlu" demeyin. Bu kayıtta `forensicTriage: No`; genel requiredAction metni bunu değiştirmiyor.
+- "Belirli bir port hedef alındı" demeyin. Kaynaklarda port veya ağ konumu bilgisi yok.
+
+## Durum
+
+30 Kasım 2026 itibarıyla CVE-2026-129243, GeoServer'ın GitHub güvenlik danışması GHSA-rv5g-g2r9-58rj, projenin 23 Kasım güvenlik güncellemesi ve CISA KEV JSON ile doğrulanmış bir açık. KEV'e 27 Kasım'da eklenme gerekçesi aktif istismar kanıtı, federal son teslim 30 Kasım. Etkilenen ve düzeltilen sürümler doğrudan danışmadan; 8.8 CVSS 4.0 değeri yine danışma sayfasından okundu. NVD API'sinde kayıt bulunamadı, bu yüzden NVD skoru ve SSVC verisi yok.
+
+Belirsizlikler net: kayıtlar aktör, kurban, IOC ve kampanya adı içermiyor; port veya ağ konumu verilmiyor; zincirin tamamının sahada çalıştırıldığına dair bir kanıt sunulmuyor ve NVD analizi henüz yok. `x/WFS` danışmadaki istek örneğidir; doğrulanmış bir IOC değildir. Bu yazı KEV kanıtını "istismar edildi" ile sınırlı kullanıyor, RCE veya ransomware iddiası taşımıyor.
+
+## Bu seriden
+
+- [CISA BOD 26-04: CVSS etiketi yerine SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+- [Xen Orchestra CVE-2026-133469: boş nesne token ile admin girişi](/blog/xen-orchestra-cve-2026-133469)
+- [Traefik CVE-2026-137481: sanitizePath ile yetki atlatma](/blog/traefik-sanitizepath-cve-2026-137481)
+
+## Kaynaklar
+
+- [GeoServer - GHSA-rv5g-g2r9-58rj, servis önekiyle servis güvenliği atlatma](https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj)
+- [GeoServer - Kasım 2026 güvenlik güncellemesi](https://geoserver.org/vulnerability/2026/11/23/cve-update.html)
+- [NVD API - CVE-2026-129243 sorgusu, kayıt yok](https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-129243)
+- [CISA - 27 Kasım 2026 KEV ekleme duyurusu](https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON feed'i](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+- [GeoServer - servis güvenliği belgeleri](https://docs.geoserver.org/stable/en/user/security/service/)
+
+---
+
+# GeoServer CVE-2026-120705: WFS GetFeatureById XML enjeksiyonu
+
+- Kaynak: https://fosstr.com/blog/geoserver-wfs-xml-injection-cve-2026-120705/
+- Tür: Yazı
+- Tarih: 2026-11-30
+- Etiketler: security, geoserver, osgeo, cve, cwe-611, kev
+- Özet: GeoServer ve GeoTools sürümleri: kaçırılmayan ID parametresi, XInclude ve SSRF, yerel dosya okuma, düzeltme sürümleri ve KEV doğrulaması.
+
+30 Kasım 2026 itibarıyla CVE-2026-120705, GeoServer'ın 27 Kasım'da KEV'e eklenen iki açığından biri; federal son teslim tarihi 30 Kasım. Açık, WFS'in yerleşik `GetFeatureById` saklı sorgusunda çağırıcının `ID` değerinin XML şablonuna kaçırılmadan yerleştirilmesinden kaynaklanıyor. Kimlik doğrulamasız tek bir WFS isteği, GeoServer sürecinin okuyabildiği bir yerel metin dosyasını okuyabiliyor veya saldırganın seçtiği bir HTTP/HTTPS adresine istek gönderebiliyor ve sonucu hata yanıtında geri alabiliyor. Aşağıda satıcı danışması, proje güncellemesi, KEV alanları ve NVD sorgusu ayrı ayrı okunuyor; RCE veya kampanya iddiası yok.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-120705 |
+| Ürün | GeoServer `org.geoserver:gs-wfs-core`, GeoTools `org.geotools:gt-metadata` |
+| Satıcı danışması | GHSA-39mw-5chv-jh47, 23 Kasım 2026, High |
+| Etkilenen GeoServer | <= 2.27.6; >= 2.28.0 ve <= 2.28.5; >= 3.0.0 ve <= 3.0.1 |
+| Düzelten GeoServer | 2.27.7, 2.28.6, 3.0.2 |
+| Etkilenen GeoTools | <= 33.6; >= 34.0 ve <= 34.5; >= 35.0 ve <= 35.1 |
+| Düzelten GeoTools | 33.7, 34.6, 35.2 |
+| Zayıflık | CWE-91, CWE-611, CWE-918 |
+| CVSS 3.1 | 8.6 HIGH, GitHub GHSA kaynağı; NVD kaydı yok |
+| Etki | Kimlik doğrulamasız yerel dosya okuma ve SSRF, hata yanıtında yankı |
+| KEV | 27 Kasım eklendi, 30 Kasım son teslim, `forensicTriage: No`, ransomware `Unknown` |
+| Zincir | Proje güncellemesinde RCE zincirinin 3. adımı |
+
+![GeoServer WFS XML enjeksiyonu şeması](/diagrams/geoserver-wfs-xml-injection-cve-2026-120705.svg)
+
+## Teknik görünüm
+
+Danışma, GeoServer'ın yerleşik WFS 2.0 saklı sorgusu `urn:ogc:def:query:OGC-WFS::GetFeatureById` adresini herkese açık `GetFeature` işlemi üzerinden sunduğunu yazıyor. `StoredQuery.compile()` metodu, `<fes:ResourceId rid='${ID}'/>` şablonundaki `${ID}` belirtecini düz metin değiştirmeyle yazıyor; tırnak veya açısal parantez değer şablonu kırabiliyor. Elde edilen XML, sınıfın başka yerlerde kullandığı katalog entity resolver'ı olmadan `new Parser(new WFSConfiguration())` ile ayrıştırılıyor. Sonuç olarak XInclude ve dış entity'ler olağan URI erişimiyle çözümleniyor.
+
+Danışmanın etki bölümü tek bir kimlik doğrulamasız WFS isteğiyle üç sonucu listeliyor: GeoServer sürecinin okuyabildiği bir yerel metin dosyasını okumak, saldırganın seçtiği HTTP veya HTTPS adresine sunucu tarafı istek göndermek (SSRF) ve alınan metni `Illegal property name` hata yanıtında görmek. Bu etki için özel bir saklı sorgu oluşturma veya `CreateStoredQuery` erişimi gerekmiyor. İçerik yalnızca katman anonim kullanıcılara yayımlanmışsa yanıtta yankılanıyor; aksi durumda dosya yine okunuyor ancak döndürülmüyor. Bu ayrım, "her kurulumda veri dışarı çıkar" iddiasını desteklemiyor.
+
+Geçici önlem olarak WFS servisinin anonim kullanıcılar için servis güvenliğiyle kısıtlanması veya WFS gerekmiyorsa kapatılması öneriliyor. Kalıcı düzeltmede saklı sorgu ayrıştırması GeoServer entity resolver'ını kullanıyor ve GeoTools `PreventLocalEntityResolver` yönlendirmeleri kontrol ediyor. Yama sürümleri GeoServer için 2.27.7, 2.28.6, 3.0.2 ve GeoTools için 33.7, 34.6, 35.2. Yalnızca GeoServer'ı yükseltip gömülü GeoTools sürümünü geride bırakmak çözümü eksik bırakabilir; danışma her iki paket için ayrı aralık listeliyor.
+
+GeoServer'ın 23 Kasım güncellemesi bu CVE'yi, ayrı CVE kimlikleri verilmiş zincirin üçüncü adımı olarak tanımlıyor: veri dizini yolu sızıntısı (CVE-2026-129244), servis kuralı atlatma (CVE-2026-129243), bu XML enjeksiyonu (CVE-2026-120705), remember-me anahtarı (CVE-2026-129245) ve JDBC deserializasyonu (CVE-2026-129242). Kaynak zinciri bütün olarak anlatıyor; CISA KEV kaydı bu CVE'nin istismar edildiğini belirtiyor. "Tek başına RCE" ifadesi kaynaklarda yok.
+
+CISA kaydında `dateAdded` 2026-11-27, `dueDate` 2026-11-30, `knownRansomwareCampaignUse` `Unknown`, `forensicTriage` `No`, `threatActors` boş. 27 Kasım duyurusu aktif istismar kanıtına dayanıyor; aktör, kurban, IOC veya kampanya bilgisi paylaşılmıyor. 8.6 CVSS 3.1 değeri GHSA sayfasında, vektör `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N`. NVD API'sinde `cveId=CVE-2026-120705` sorgusu 30 Kasım'da `totalResults: 0` döndü; NVD skoru veya SSVC alanı bulunmuyor. Saldırı yüzeyi WFS `GetFeature` isteği ve `ID` parametresi; kayıtlar port veya ağ konumu belirtmiyor.
+
+## Ne yapmalı?
+
+1. **Her iki paketi yükseltin.** GeoServer'ı 2.27.7, 2.28.6 veya 3.0.2'ye; GeoTools'u 33.7, 34.6 veya 35.2'ye çıkarın.
+2. **Anonymous WFS erişimini kısıtlayın.** Servis güvenliğiyle WFS'i anonim kullanıcılara kapatın veya kullanılmıyorsa servisi devre dışı bırakın.
+3. **Kurulum envanterini çıkarın.** Hem GeoServer hem de gömülü GeoTools sürümünü kontrol edin; yalnızca üst uygulama sürümüne bakmak yeterli değil.
+4. **Zincirin tamamını kapatın.** Aynı güncellemede yer alan diğer dört CVE için de yama planı yapın.
+5. **CISA süresini dikkate alın.** Federal son teslim 30 Kasım; kurum içi önceliklendirmede referans alınabilir.
+6. **Kayıtları okuyun.** Bu açık için gerçek bir IOC yayımlanmadı; kendi erişim loglarınızda olağandışı WFS isteklerini aramak yerel bir öneridir, satıcı göstergesi değil.
+
+## Ne yapmamalı?
+
+- "Tek CVE ile RCE" demeyin. Danışma yerel dosya okuma ve SSRF anlatıyor; RCE yalnızca çok adımlı zincirin parçası.
+- "NVD 8.6 verdi" demeyin. Skor GHSA kaynaklı; NVD kaydı yok.
+- "Her kurulumda dosya sızdı" demeyin. Yanıt yankısı katmanın anonim yayımlanmasına bağlı.
+- "Ransomware doğrulandı" demeyin. KEV alanı `Unknown`, aktör veya IOC yok.
+- "Forensik zorunlu" demeyin. Bu kayıtta `forensicTriage: No`.
+- "Belirli bir port hedef alındı" demeyin. Kaynaklarda port veya ağ konumu yok.
+- "PoC yayıldı" demeyin. Danışma istek mekanizmasını anlatıyor, yayılmış bir exploit iddiası içermiyor.
+
+## Durum
+
+30 Kasım 2026 itibarıyla CVE-2026-120705, GeoServer'ın GitHub güvenlik danışması GHSA-39mw-5chv-jh47, projenin 23 Kasım güvenlik güncellemesi ve CISA KEV JSON ile doğrulanmış bir açık. CISA 27 Kasım'da aktif istismar kanıtına dayanarak ekledi; federal son teslim 30 Kasım. Etkilenen ve düzeltilen GeoServer ve GeoTools aralıkları ile 8.6 CVSS 3.1 değeri doğrudan danışmadan okundu. NVD API'si kayıt döndürmedi; NVD skoru ve SSVC verisi yok.
+
+Belirsizlikler net: aktör, kurban, IOC veya kampanya adı yok; port ve ağ konumu belirtilmiyor; zincirin tamamının sahada çalıştırıldığına dair kanıt sunulmuyor; yanıt yankısı katmanın anonim yayımlanmasına bağlı ve NVD analizi henüz yok. `ID` parametresi danışmadaki teknik ayrıntıdır, doğrulanmış bir IOC değildir. Bu yazı "aktif istismar" iddiasını KEV kaydıyla sınırlı kullanıyor, RCE veya ransomware iddiası taşımıyor.
+
+## Bu seriden
+
+- [Apache Axis 1.x CVE-2026-90436: EOL ama KEV'de olan SOAP fault açığı](/blog/apache-axis-cve-2026-90436)
+- [CISA BOD 26-04: CVSS etiketi yerine SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+- [Xen Orchestra CVE-2026-133469: boş nesne token ile admin girişi](/blog/xen-orchestra-cve-2026-133469)
+
+## Kaynaklar
+
+- [GeoServer - GHSA-39mw-5chv-jh47, kimlik doğrulamasız WFS GetFeatureById XML enjeksiyonu](https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47)
+- [GeoServer - Kasım 2026 güvenlik güncellemesi](https://geoserver.org/vulnerability/2026/11/23/cve-update.html)
+- [NVD API - CVE-2026-120705 sorgusu, kayıt yok](https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-120705)
+- [CISA - 27 Kasım 2026 KEV ekleme duyurusu](https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON feed'i](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+- [GeoServer - GEOS-12199 izleme kaydı](https://osgeo-org.atlassian.net/browse/GEOS-12199)
+
+---
+
 # Budibase CVE-2026-137498: __proto__ ile MongoDB filtresi silme
 
 - Kaynak: https://fosstr.com/blog/budibase-proto-pollution-cve-2026-137498/

@@ -17,6 +17,9 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Yazılar
 
+- [Drupal CVE-2026-136716: install.php boşluğu ve KEV](https://fosstr.com/blog/drupal-installer-cve-2026-136716/) — Drupal 10.6.23, 11.3.23 ve 11.4.14 öncesi: güvenli olmayan installer, site ele geçirme, SA-CORE-2026-019, NVD SSVC ve CISA KEV kayıtları.
+- [GeoServer CVE-2026-129243: servis önekiyle yetki atlatma](https://fosstr.com/blog/geoserver-service-prefix-cve-2026-129243/) — GeoServer 3.0.2, 2.28.6 ve 2.27.7 öncesi: service=x/WFS ile servis güvenliği atlatma, depolanan sorgu, RCE zinciri ve KEV kayıtları.
+- [GeoServer CVE-2026-120705: WFS GetFeatureById XML enjeksiyonu](https://fosstr.com/blog/geoserver-wfs-xml-injection-cve-2026-120705/) — GeoServer ve GeoTools sürümleri: kaçırılmayan ID parametresi, XInclude ve SSRF, yerel dosya okuma, düzeltme sürümleri ve KEV doğrulaması.
 - [Budibase CVE-2026-137498: __proto__ ile MongoDB filtresi silme](https://fosstr.com/blog/budibase-proto-pollution-cve-2026-137498/) — Budibase Server 4.0.0 öncesi: PUBLIC sorgularda dinamik __proto__ anahtarı, boş MongoDB filtresi, GHSA PoC koşulları ve NVD kaydı.
 - [LXD CVE-2026-135384: OIDC token bağlama eksikliği](https://fosstr.com/blog/lxd-oidc-cve-2026-135384/) — Canonical LXD 5.0.12 / 5.21.10 / 6.10.2 öncesi: OIDC bearer token bağlama, audience ve claim karmaşası, GHSA ve NVD kayıtları.
 - [Traefik CVE-2026-137481: sanitizePath ile yetki atlatma](https://fosstr.com/blog/traefik-sanitizepath-cve-2026-137481/) — Traefik 2.11.62 ve 3.7.18 öncesi: path parametreli nokta segmentleri, middleware atlatma, GHSA ve NVD kayıtları, düzeltme sürümleri.
@@ -92,11 +95,11 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 57 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 40 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 60 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 43 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 15 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 14 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 12 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 9 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 7 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 4 içerik
@@ -115,12 +118,16 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [agents](https://fosstr.com/blog/tags/agents/) — 2 içerik
 - [ai-models](https://fosstr.com/blog/tags/ai-models/) — 2 içerik
 - [arch](https://fosstr.com/blog/tags/arch/) — 2 içerik
+- [cms](https://fosstr.com/blog/tags/cms/) — 2 içerik
 - [cwe-22](https://fosstr.com/blog/tags/cwe-22/) — 2 içerik
+- [drupal](https://fosstr.com/blog/tags/drupal/) — 2 içerik
+- [geoserver](https://fosstr.com/blog/tags/geoserver/) — 2 içerik
 - [http2](https://fosstr.com/blog/tags/http2/) — 2 içerik
 - [java](https://fosstr.com/blog/tags/java/) — 2 içerik
 - [kubernetes](https://fosstr.com/blog/tags/kubernetes/) — 2 içerik
 - [maintainers](https://fosstr.com/blog/tags/maintainers/) — 2 içerik
 - [mitm](https://fosstr.com/blog/tags/mitm/) — 2 içerik
+- [osgeo](https://fosstr.com/blog/tags/osgeo/) — 2 içerik
 - [patchstack](https://fosstr.com/blog/tags/patchstack/) — 2 içerik
 - [privacy](https://fosstr.com/blog/tags/privacy/) — 2 içerik
 - [privilege-escalation](https://fosstr.com/blog/tags/privilege-escalation/) — 2 içerik
@@ -161,7 +168,6 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [cisa](https://fosstr.com/blog/tags/cisa/) — 1 içerik
 - [cisa-kev](https://fosstr.com/blog/tags/cisa-kev/) — 1 içerik
 - [cisco](https://fosstr.com/blog/tags/cisco/) — 1 içerik
-- [cms](https://fosstr.com/blog/tags/cms/) — 1 içerik
 - [cncf](https://fosstr.com/blog/tags/cncf/) — 1 içerik
 - [community](https://fosstr.com/blog/tags/community/) — 1 içerik
 - [core](https://fosstr.com/blog/tags/core/) — 1 içerik
@@ -169,6 +175,9 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [cpu](https://fosstr.com/blog/tags/cpu/) — 1 içerik
 - [credentials](https://fosstr.com/blog/tags/credentials/) — 1 içerik
 - [cwe-287](https://fosstr.com/blog/tags/cwe-287/) — 1 içerik
+- [cwe-611](https://fosstr.com/blog/tags/cwe-611/) — 1 içerik
+- [cwe-754](https://fosstr.com/blog/tags/cwe-754/) — 1 içerik
+- [cwe-863](https://fosstr.com/blog/tags/cwe-863/) — 1 içerik
 - [cwe-943](https://fosstr.com/blog/tags/cwe-943/) — 1 içerik
 - [cyber-monday](https://fosstr.com/blog/tags/cyber-monday/) — 1 içerik
 - [cybersecurity](https://fosstr.com/blog/tags/cybersecurity/) — 1 içerik
@@ -182,7 +191,6 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [donanim](https://fosstr.com/blog/tags/donanim/) — 1 içerik
 - [dos](https://fosstr.com/blog/tags/dos/) — 1 içerik
 - [dotnet](https://fosstr.com/blog/tags/dotnet/) — 1 içerik
-- [drupal](https://fosstr.com/blog/tags/drupal/) — 1 içerik
 - [edge](https://fosstr.com/blog/tags/edge/) — 1 içerik
 - [eglence](https://fosstr.com/blog/tags/eglence/) — 1 içerik
 - [encryption](https://fosstr.com/blog/tags/encryption/) — 1 içerik
