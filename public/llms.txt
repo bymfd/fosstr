@@ -21,6 +21,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [GeoServer CVE-2026-129243: servis önekiyle yetki atlatma](https://fosstr.com/blog/geoserver-service-prefix-cve-2026-129243/) — GeoServer 3.0.2, 2.28.6 ve 2.27.7 öncesi: service=x/WFS ile servis güvenliği atlatma, depolanan sorgu, RCE zinciri ve KEV kayıtları.
 - [GeoServer CVE-2026-120705: WFS GetFeatureById XML enjeksiyonu](https://fosstr.com/blog/geoserver-wfs-xml-injection-cve-2026-120705/) — GeoServer ve GeoTools sürümleri: kaçırılmayan ID parametresi, XInclude ve SSRF, yerel dosya okuma, düzeltme sürümleri ve KEV doğrulaması.
 - [LiteLLM CVE-2026-40217: guardrail sandbox kaçışı](https://fosstr.com/blog/litellm-guardrail-cve-2026-40217/) — LiteLLM /guardrails/test_custom_code uç noktası, bytecode ile sandbox atlatma, GHSA ve X41 teknik raporu, NVD skorları ve CISA KEV kayıtları.
+- [Mitel MiCollab MISA-2026-0012: yamadan önce istismar](https://fosstr.com/blog/mitel-micollab-misa-2026-0012/) — MiCollab AWV bileşenindeki 5 KEV açığı, MISA-2026-0012, 10.0 CVSS kör komut enjeksiyonu, Accenture APEX Labs kanıtı ve LDAP bağlantı zinciri.
 - [Synology DSM CVE-2024-10441: ransomware ve KEV](https://fosstr.com/blog/synology-dsm-cve-2024-10441/) — Synology DSM ve BeeStation OS 9.8 RCE açığı, PWN2OWN 2024, Synology-SA-24:20, CISA KEV ransomware alanı Known ve NVD SSVC kayıtları.
 - [Budibase CVE-2026-137498: __proto__ ile MongoDB filtresi silme](https://fosstr.com/blog/budibase-proto-pollution-cve-2026-137498/) — Budibase Server 4.0.0 öncesi: PUBLIC sorgularda dinamik __proto__ anahtarı, boş MongoDB filtresi, GHSA PoC koşulları ve NVD kaydı.
 - [LXD CVE-2026-135384: OIDC token bağlama eksikliği](https://fosstr.com/blog/lxd-oidc-cve-2026-135384/) — Canonical LXD 5.0.12 / 5.21.10 / 6.10.2 öncesi: OIDC bearer token bağlama, audience ve claim karmaşası, GHSA ve NVD kayıtları.
@@ -97,9 +98,9 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 62 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 45 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 17 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 63 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 46 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 18 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 14 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 9 içerik
@@ -120,6 +121,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [agents](https://fosstr.com/blog/tags/agents/) — 2 içerik
 - [ai-models](https://fosstr.com/blog/tags/ai-models/) — 2 içerik
 - [arch](https://fosstr.com/blog/tags/arch/) — 2 içerik
+- [awv](https://fosstr.com/blog/tags/awv/) — 2 içerik
 - [cms](https://fosstr.com/blog/tags/cms/) — 2 içerik
 - [cwe-22](https://fosstr.com/blog/tags/cwe-22/) — 2 içerik
 - [drupal](https://fosstr.com/blog/tags/drupal/) — 2 içerik
@@ -128,6 +130,8 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [java](https://fosstr.com/blog/tags/java/) — 2 içerik
 - [kubernetes](https://fosstr.com/blog/tags/kubernetes/) — 2 içerik
 - [maintainers](https://fosstr.com/blog/tags/maintainers/) — 2 içerik
+- [micollab](https://fosstr.com/blog/tags/micollab/) — 2 içerik
+- [mitel](https://fosstr.com/blog/tags/mitel/) — 2 içerik
 - [mitm](https://fosstr.com/blog/tags/mitm/) — 2 içerik
 - [osgeo](https://fosstr.com/blog/tags/osgeo/) — 2 içerik
 - [patchstack](https://fosstr.com/blog/tags/patchstack/) — 2 içerik
@@ -156,7 +160,6 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [authorization-bypass](https://fosstr.com/blog/tags/authorization-bypass/) — 1 içerik
 - [autogpt](https://fosstr.com/blog/tags/autogpt/) — 1 içerik
 - [automation](https://fosstr.com/blog/tags/automation/) — 1 içerik
-- [awv](https://fosstr.com/blog/tags/awv/) — 1 içerik
 - [axis](https://fosstr.com/blog/tags/axis/) — 1 içerik
 - [bash](https://fosstr.com/blog/tags/bash/) — 1 içerik
 - [bisiklet](https://fosstr.com/blog/tags/bisiklet/) — 1 içerik
@@ -234,9 +237,8 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [memory-safety](https://fosstr.com/blog/tags/memory-safety/) — 1 içerik
 - [menu-bar](https://fosstr.com/blog/tags/menu-bar/) — 1 içerik
 - [meta](https://fosstr.com/blog/tags/meta/) — 1 içerik
-- [micollab](https://fosstr.com/blog/tags/micollab/) — 1 içerik
+- [misa-2026-0012](https://fosstr.com/blog/tags/misa-2026-0012/) — 1 içerik
 - [misp](https://fosstr.com/blog/tags/misp/) — 1 içerik
-- [mitel](https://fosstr.com/blog/tags/mitel/) — 1 içerik
 - [mobile](https://fosstr.com/blog/tags/mobile/) — 1 içerik
 - [monailabel](https://fosstr.com/blog/tags/monailabel/) — 1 içerik
 - [mongodb](https://fosstr.com/blog/tags/mongodb/) — 1 içerik
