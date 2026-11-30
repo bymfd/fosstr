@@ -94,6 +94,26 @@ const ogImageAlt = image ? title : SITE_TITLE;
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
 )}
 
+<script is:inline>
+	window.dataLayer = window.dataLayer || [];
+	window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+	(() => {
+		let stored = null;
+		try { stored = localStorage.getItem('fosstr-consent'); } catch {}
+		const granted = stored === 'granted';
+		const state = granted ? 'granted' : 'denied';
+		window.gtag('consent', 'default', {
+			ad_storage: state,
+			analytics_storage: state,
+			ad_user_data: state,
+			ad_personalization: state,
+			wait_for_update: 500,
+		});
+		window.gtag('set', 'ads_data_redaction', !granted);
+		window.gtag('set', 'url_passthrough', true);
+	})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -215,9 +235,7 @@ const ogImageAlt = image ? title : SITE_TITLE;
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSS9KPGCLD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VSS9KPGCLD');
+<script is:inline>
+	gtag('js', new Date());
+	gtag('config', 'G-VSS9KPGCLD');
 </script>
