@@ -22,6 +22,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [GeoServer CVE-2026-120705: WFS GetFeatureById XML enjeksiyonu](https://fosstr.com/blog/geoserver-wfs-xml-injection-cve-2026-120705/) — GeoServer ve GeoTools sürümleri: kaçırılmayan ID parametresi, XInclude ve SSRF, yerel dosya okuma, düzeltme sürümleri ve KEV doğrulaması.
 - [LiteLLM CVE-2026-40217: guardrail sandbox kaçışı](https://fosstr.com/blog/litellm-guardrail-cve-2026-40217/) — LiteLLM /guardrails/test_custom_code uç noktası, bytecode ile sandbox atlatma, GHSA ve X41 teknik raporu, NVD skorları ve CISA KEV kayıtları.
 - [Mitel MiCollab MISA-2026-0012: yamadan önce istismar](https://fosstr.com/blog/mitel-micollab-misa-2026-0012/) — MiCollab AWV bileşenindeki 5 KEV açığı, MISA-2026-0012, 10.0 CVSS kör komut enjeksiyonu, Accenture APEX Labs kanıtı ve LDAP bağlantı zinciri.
+- [REDCap CVE-2026-90817: anket linkinden sunucu kodu çalıştırmaya](https://fosstr.com/blog/redcap-cve-2026-90817-survey-rce/) — REDCap CVE-2026-90817, çift decode ile Data Import RCE zinciri, Securifera analizi, Unit 42 XMRig kampanyası ve CISA KEV kaydı.
 - [Synology DSM CVE-2024-10441: ransomware ve KEV](https://fosstr.com/blog/synology-dsm-cve-2024-10441/) — Synology DSM ve BeeStation OS 9.8 RCE açığı, PWN2OWN 2024, Synology-SA-24:20, CISA KEV ransomware alanı Known ve NVD SSVC kayıtları.
 - [Budibase CVE-2026-137498: __proto__ ile MongoDB filtresi silme](https://fosstr.com/blog/budibase-proto-pollution-cve-2026-137498/) — Budibase Server 4.0.0 öncesi: PUBLIC sorgularda dinamik __proto__ anahtarı, boş MongoDB filtresi, GHSA PoC koşulları ve NVD kaydı.
 - [LXD CVE-2026-135384: OIDC token bağlama eksikliği](https://fosstr.com/blog/lxd-oidc-cve-2026-135384/) — Canonical LXD 5.0.12 / 5.21.10 / 6.10.2 öncesi: OIDC bearer token bağlama, audience ve claim karmaşası, GHSA ve NVD kayıtları.
@@ -98,11 +99,11 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 63 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 46 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 18 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 64 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 47 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 19 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 14 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 15 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 9 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 8 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 4 içerik
@@ -274,6 +275,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [raid](https://fosstr.com/blog/tags/raid/) — 1 içerik
 - [rails](https://fosstr.com/blog/tags/rails/) — 1 içerik
 - [ransomware](https://fosstr.com/blog/tags/ransomware/) — 1 içerik
+- [redcap](https://fosstr.com/blog/tags/redcap/) — 1 içerik
 - [reverse-engineering](https://fosstr.com/blog/tags/reverse-engineering/) — 1 içerik
 - [reverse-proxy](https://fosstr.com/blog/tags/reverse-proxy/) — 1 içerik
 - [ruby](https://fosstr.com/blog/tags/ruby/) — 1 içerik
@@ -298,6 +300,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [ssvc](https://fosstr.com/blog/tags/ssvc/) — 1 içerik
 - [starttls](https://fosstr.com/blog/tags/starttls/) — 1 içerik
 - [storage](https://fosstr.com/blog/tags/storage/) — 1 içerik
+- [survey](https://fosstr.com/blog/tags/survey/) — 1 içerik
 - [swift](https://fosstr.com/blog/tags/swift/) — 1 içerik
 - [symfony](https://fosstr.com/blog/tags/symfony/) — 1 içerik
 - [synology](https://fosstr.com/blog/tags/synology/) — 1 içerik
@@ -315,6 +318,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [wp-rocket](https://fosstr.com/blog/tags/wp-rocket/) — 1 içerik
 - [xen-orchestra](https://fosstr.com/blog/tags/xen-orchestra/) — 1 içerik
 - [xfs](https://fosstr.com/blog/tags/xfs/) — 1 içerik
+- [xmrig](https://fosstr.com/blog/tags/xmrig/) — 1 içerik
 - [zoned](https://fosstr.com/blog/tags/zoned/) — 1 içerik
 
 ## Contact
