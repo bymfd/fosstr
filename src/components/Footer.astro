@@ -94,7 +94,7 @@ const t = isEn
 			const banner = document.getElementById('fosstr-consent');
 			let stored = null;
 			try { stored = localStorage.getItem('fosstr-consent'); } catch {}
-			if (stored) banner?.classList.add('hidden');
+			banner?.classList.toggle('hidden', stored === 'granted' || stored === 'denied');
 			banner?.addEventListener('click', (event) => {
 				const target = event.target;
 				const button = target instanceof Element ? target.closest('[data-consent]') : null;
