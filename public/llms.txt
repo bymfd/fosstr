@@ -17,6 +17,8 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Yazılar
 
+- [Rejetto HFS CVE-2026-61500: Math.random ile admin çerezi ve RCE](https://fosstr.com/blog/rejetto-hfs-cve-2026-61500/) — HFS 3.0.0-3.2.0, 3.2.1 yaması, CVSS 4.0 9.3 VulnCheck, KEV 30 Kasım, adli triyaj ve yükseltme adımları.
+- [TYPO3 CVE-2026-125160: Form Framework hata mesajı ve KEV](https://fosstr.com/blog/typo3-cve-2026-125160/) — TYPO3-CORE-SA-2026-029, 10.4-14.3 sürümleri, 6.3 CVSS 4.0, KEV 30 Kasım, upload yolu ve koşullu XSS.
 - [Drupal CVE-2026-136716: install.php boşluğu ve KEV](https://fosstr.com/blog/drupal-installer-cve-2026-136716/) — Drupal 10.6.23, 11.3.23 ve 11.4.14 öncesi: güvenli olmayan installer, site ele geçirme, SA-CORE-2026-019, NVD SSVC ve CISA KEV kayıtları.
 - [GeoServer CVE-2026-129243: servis önekiyle yetki atlatma](https://fosstr.com/blog/geoserver-service-prefix-cve-2026-129243/) — GeoServer 3.0.2, 2.28.6 ve 2.27.7 öncesi: service=x/WFS ile servis güvenliği atlatma, depolanan sorgu, RCE zinciri ve KEV kayıtları.
 - [GeoServer CVE-2026-120705: WFS GetFeatureById XML enjeksiyonu](https://fosstr.com/blog/geoserver-wfs-xml-injection-cve-2026-120705/) — GeoServer ve GeoTools sürümleri: kaçırılmayan ID parametresi, XInclude ve SSRF, yerel dosya okuma, düzeltme sürümleri ve KEV doğrulaması.
@@ -99,11 +101,11 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 64 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 47 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 19 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 66 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 49 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 21 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 15 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 16 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 9 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 8 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 4 içerik
@@ -111,6 +113,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [llm](https://fosstr.com/blog/tags/llm/) — 4 içerik
 - [apache](https://fosstr.com/blog/tags/apache/) — 3 içerik
 - [authentication-bypass](https://fosstr.com/blog/tags/authentication-bypass/) — 3 içerik
+- [cms](https://fosstr.com/blog/tags/cms/) — 3 içerik
 - [deserialization](https://fosstr.com/blog/tags/deserialization/) — 3 içerik
 - [github](https://fosstr.com/blog/tags/github/) — 3 içerik
 - [ios](https://fosstr.com/blog/tags/ios/) — 3 içerik
@@ -123,7 +126,6 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [ai-models](https://fosstr.com/blog/tags/ai-models/) — 2 içerik
 - [arch](https://fosstr.com/blog/tags/arch/) — 2 içerik
 - [awv](https://fosstr.com/blog/tags/awv/) — 2 içerik
-- [cms](https://fosstr.com/blog/tags/cms/) — 2 içerik
 - [cwe-22](https://fosstr.com/blog/tags/cwe-22/) — 2 içerik
 - [drupal](https://fosstr.com/blog/tags/drupal/) — 2 içerik
 - [geoserver](https://fosstr.com/blog/tags/geoserver/) — 2 içerik
@@ -216,8 +218,10 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [guardium](https://fosstr.com/blog/tags/guardium/) — 1 içerik
 - [hacker-news](https://fosstr.com/blog/tags/hacker-news/) — 1 içerik
 - [hard-coded-credentials](https://fosstr.com/blog/tags/hard-coded-credentials/) — 1 içerik
+- [hfs](https://fosstr.com/blog/tags/hfs/) — 1 içerik
 - [hpe](https://fosstr.com/blog/tags/hpe/) — 1 içerik
 - [ibm](https://fosstr.com/blog/tags/ibm/) — 1 içerik
+- [information-disclosure](https://fosstr.com/blog/tags/information-disclosure/) — 1 içerik
 - [installer](https://fosstr.com/blog/tags/installer/) — 1 içerik
 - [jailbreak](https://fosstr.com/blog/tags/jailbreak/) — 1 içerik
 - [javascript](https://fosstr.com/blog/tags/javascript/) — 1 içerik
@@ -276,6 +280,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [rails](https://fosstr.com/blog/tags/rails/) — 1 içerik
 - [ransomware](https://fosstr.com/blog/tags/ransomware/) — 1 içerik
 - [redcap](https://fosstr.com/blog/tags/redcap/) — 1 içerik
+- [rejetto](https://fosstr.com/blog/tags/rejetto/) — 1 içerik
 - [reverse-engineering](https://fosstr.com/blog/tags/reverse-engineering/) — 1 içerik
 - [reverse-proxy](https://fosstr.com/blog/tags/reverse-proxy/) — 1 içerik
 - [ruby](https://fosstr.com/blog/tags/ruby/) — 1 içerik
@@ -308,6 +313,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [threat-intelligence](https://fosstr.com/blog/tags/threat-intelligence/) — 1 içerik
 - [time](https://fosstr.com/blog/tags/time/) — 1 içerik
 - [traefik](https://fosstr.com/blog/tags/traefik/) — 1 içerik
+- [typo3](https://fosstr.com/blog/tags/typo3/) — 1 içerik
 - [unit42](https://fosstr.com/blog/tags/unit42/) — 1 içerik
 - [vates](https://fosstr.com/blog/tags/vates/) — 1 içerik
 - [virtualization](https://fosstr.com/blog/tags/virtualization/) — 1 içerik
