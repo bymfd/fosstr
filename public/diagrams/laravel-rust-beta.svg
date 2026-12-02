@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-label="Laravel conventions on Axum + Tokio">
+
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07070b"/><stop offset="0.55" stop-color="#0c0c14"/><stop offset="1" stop-color="#11101a"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171722"/><stop offset="1" stop-color="#0d0d15"/></linearGradient>
+<pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#17171f" stroke-width="1"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3.5H4" stroke="#ffffff" stroke-opacity="0.018" stroke-width="1"/></pattern>
+<radialGradient id="halo-accent"><stop offset="0" stop-color="#6e81e4" stop-opacity="0.28"/><stop offset="1" stop-color="#6e81e4" stop-opacity="0"/></radialGradient><radialGradient id="halo-good"><stop offset="0" stop-color="#4ade80" stop-opacity="0.28"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient><radialGradient id="halo-warn"><stop offset="0" stop-color="#f0b429" stop-opacity="0.28"/><stop offset="1" stop-color="#f0b429" stop-opacity="0"/></radialGradient><radialGradient id="halo-bad"><stop offset="0" stop-color="#ff6b6b" stop-opacity="0.28"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+<marker id="a-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6e81e4"/></marker><marker id="a-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#4ade80"/></marker><marker id="a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f0b429"/></marker><marker id="a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff6b6b"/></marker>
+
+<rect width="1000" height="500" fill="url(#bg)"/><rect width="1000" height="500" fill="url(#g)"/><rect width="1000" height="500" fill="url(#scan)"/>
+<circle cx="195.44149544090033" cy="276.53624230530113" r="334.81710217893124" fill="url(#halo-accent)"/><circle cx="190.1824905630201" cy="247.41508413106203" r="280.3182902559638" fill="url(#halo-good)"/><circle cx="594.3311230652034" cy="239.59315896499902" r="200.3243885934353" fill="url(#halo-warn)"/><circle cx="550.7982267532498" cy="170.5938924010843" r="188.94683558493853" fill="url(#halo-bad)"/>
+<text x="28" y="38" fill="#6e81e4" font-size="14" letter-spacing="3" font-family="monospace">LARAVEL RUST BETA</text>
+<text x="28" y="72" fill="#fafafa" font-size="24" font-family="system-ui, sans-serif">Laravel conventions on Axum + Tokio</text>
+<line x1="225" y1="198" x2="280" y2="198" stroke="#6e81e4" stroke-width="2" marker-end="url(#a-accent)" opacity="0.85"/>
+<line x1="480" y1="198" x2="535" y2="198" stroke="#6e81e4" stroke-width="2" marker-end="url(#a-accent)" opacity="0.85"/>
+<line x1="735" y1="198" x2="790" y2="198" stroke="#6e81e4" stroke-width="2" marker-end="url(#a-accent)" opacity="0.85"/>
+<line x1="790" y1="246" x2="225" y2="320" stroke="#6e81e4" stroke-width="2" marker-end="url(#a-accent)" opacity="0.85"/>
+<line x1="790" y1="246" x2="480" y2="320" stroke="#6e81e4" stroke-width="2" marker-end="url(#a-accent)" opacity="0.85"/>
+<g><rect x="603.2" y="273" width="63.6" height="20" rx="10" fill="#08080b" fill-opacity="0.9" stroke="#6e81e4" stroke-opacity="0.65"/><text x="635" y="287" text-anchor="middle" fill="#6e81e4" font-size="11" font-family="monospace">dispatch</text></g>
+<line x1="225" y1="364" x2="535" y2="364" stroke="#6e81e4" stroke-width="2" marker-end="url(#a-accent)" opacity="0.85"/>
+<g><rect x="354.4" y="354" width="51.2" height="20" rx="10" fill="#08080b" fill-opacity="0.9" stroke="#6e81e4" stroke-opacity="0.65"/><text x="380" y="368" text-anchor="middle" fill="#6e81e4" font-size="11" font-family="monospace">render</text></g>
+<line x1="480" y1="364" x2="535" y2="364" stroke="#6e81e4" stroke-width="2" marker-end="url(#a-accent)" opacity="0.85"/>
+<g><rect x="481.9" y="354" width="51.2" height="20" rx="10" fill="#08080b" fill-opacity="0.9" stroke="#6e81e4" stroke-opacity="0.65"/><text x="507.5" y="368" text-anchor="middle" fill="#6e81e4" font-size="11" font-family="monospace">resume</text></g>
+<line x1="790" y1="320" x2="480" y2="246" stroke="#6e81e4" stroke-width="2" marker-end="url(#a-accent)" opacity="0.85"/>
+<g><rect x="612.5" y="273" width="45" height="20" rx="10" fill="#08080b" fill-opacity="0.9" stroke="#6e81e4" stroke-opacity="0.65"/><text x="635" y="287" text-anchor="middle" fill="#6e81e4" font-size="11" font-family="monospace">serve</text></g>
+<rect x="29" y="155" width="200" height="96" rx="8" fill="#000000" fill-opacity="0.28"/>
+<rect x="25" y="150" width="200" height="96" rx="8" fill="url(#card)" stroke="#6e81e4" stroke-width="2"/>
+<rect x="25" y="150" width="5" height="96" rx="2" fill="#6e81e4"/>
+<g opacity="0.24"><circle cx="207" cy="168" r="6.6000000000000005" fill="none" stroke="#6e81e4" stroke-width="2"/><rect x="200.4" y="161.4" width="13.200000000000001" height="2.97" rx="2" fill="none" stroke="#6e81e4" stroke-width="1.6"/><circle cx="202.71" cy="162.852" r="1.4" fill="#6e81e4"/><rect x="200.4" y="166.35" width="13.200000000000001" height="2.97" rx="2" fill="none" stroke="#6e81e4" stroke-width="1.6"/><circle cx="202.71" cy="167.802" r="1.4" fill="#6e81e4"/><rect x="200.4" y="171.3" width="13.200000000000001" height="2.97" rx="2" fill="none" stroke="#6e81e4" stroke-width="1.6"/><circle cx="202.71" cy="172.752" r="1.4" fill="#6e81e4"/></g>
+<text x="39" y="174" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">HTTP request</text>
+<text x="39" y="192" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">browser / API client</text>
+<rect x="284" y="155" width="200" height="96" rx="8" fill="#000000" fill-opacity="0.28"/>
+<rect x="280" y="150" width="200" height="96" rx="8" fill="url(#card)" stroke="#6e81e4" stroke-width="2"/>
+<rect x="280" y="150" width="5" height="96" rx="2" fill="#6e81e4"/>
+<g opacity="0.24"><circle cx="462" cy="168" r="6.6000000000000005" fill="none" stroke="#6e81e4" stroke-width="2"/><circle cx="462" cy="168" r="2" fill="#6e81e4"/></g>
+<text x="294" y="174" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">Axum router</text>
+<text x="294" y="192" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">src/routes/web.rs</text>
+<rect x="539" y="155" width="200" height="96" rx="8" fill="#000000" fill-opacity="0.28"/>
+<rect x="535" y="150" width="200" height="96" rx="8" fill="url(#card)" stroke="#f0b429" stroke-width="2"/>
+<rect x="535" y="150" width="5" height="96" rx="2" fill="#f0b429"/>
+<g opacity="0.24"><circle cx="717" cy="168" r="6.6000000000000005" fill="none" stroke="#f0b429" stroke-width="2"/><circle cx="717" cy="168" r="2" fill="#f0b429"/></g>
+<text x="549" y="174" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">Middleware</text>
+<text x="549" y="192" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">sessions, CSRF, auth</text>
+<rect x="794" y="155" width="185" height="96" rx="8" fill="#000000" fill-opacity="0.28"/>
+<rect x="790" y="150" width="185" height="96" rx="8" fill="url(#card)" stroke="#4ade80" stroke-width="2"/>
+<rect x="790" y="150" width="5" height="96" rx="2" fill="#4ade80"/>
+<g opacity="0.24"><circle cx="957" cy="168" r="6.6000000000000005" fill="none" stroke="#4ade80" stroke-width="2"/><circle cx="957" cy="168" r="2" fill="#4ade80"/></g>
+<text x="804" y="174" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">Typed handler</text>
+<text x="804" y="192" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">Valid&lt;T&gt;,</text>
+<text x="804" y="210" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">Authenticated&lt;User&gt;</text>
+<rect x="29" y="325" width="200" height="88" rx="8" fill="#000000" fill-opacity="0.28"/>
+<rect x="25" y="320" width="200" height="88" rx="8" fill="url(#card)" stroke="#6e81e4" stroke-width="2"/>
+<rect x="25" y="320" width="5" height="88" rx="2" fill="#6e81e4"/>
+<g opacity="0.24"><circle cx="207" cy="338" r="6.6000000000000005" fill="none" stroke="#6e81e4" stroke-width="2"/><circle cx="207" cy="338" r="2" fill="#6e81e4"/></g>
+<text x="39" y="344" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">ORM / query builder</text>
+<text x="39" y="362" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">compile-time columns</text>
+<rect x="284" y="325" width="200" height="88" rx="8" fill="#000000" fill-opacity="0.28"/>
+<rect x="280" y="320" width="200" height="88" rx="8" fill="url(#card)" stroke="#4ade80" stroke-width="2"/>
+<rect x="280" y="320" width="5" height="88" rx="2" fill="#4ade80"/>
+<g opacity="0.24"><circle cx="462" cy="338" r="6.6000000000000005" fill="none" stroke="#4ade80" stroke-width="2"/><path d="M455.4 341.96 C460.02 333.38, 463.98 342.62, 468.6 334.04" fill="none" stroke="#4ade80" stroke-width="2"/><circle cx="455.4" cy="341.96" r="2.5" fill="#4ade80"/><circle cx="468.6" cy="334.04" r="2.5" fill="#4ade80"/></g>
+<text x="294" y="344" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">Queues / workflows</text>
+<text x="294" y="362" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">durable steps, retries</text>
+<rect x="539" y="325" width="200" height="88" rx="8" fill="#000000" fill-opacity="0.28"/>
+<rect x="535" y="320" width="200" height="88" rx="8" fill="url(#card)" stroke="#4ade80" stroke-width="2"/>
+<rect x="535" y="320" width="5" height="88" rx="2" fill="#4ade80"/>
+<g opacity="0.24"><circle cx="717" cy="338" r="6.6000000000000005" fill="none" stroke="#4ade80" stroke-width="2"/><circle cx="717" cy="338" r="2" fill="#4ade80"/></g>
+<text x="549" y="344" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">Inertia / JSON /</text>
+<text x="549" y="362" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">view</text>
+<text x="549" y="380" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">React, Vue, Svelte, SSR</text>
+<rect x="794" y="325" width="185" height="88" rx="8" fill="#000000" fill-opacity="0.28"/>
+<rect x="790" y="320" width="185" height="88" rx="8" fill="url(#card)" stroke="#f0b429" stroke-width="2"/>
+<rect x="790" y="320" width="5" height="88" rx="2" fill="#f0b429"/>
+<g opacity="0.24"><circle cx="957" cy="338" r="6.6000000000000005" fill="none" stroke="#f0b429" stroke-width="2"/><circle cx="957" cy="338" r="2" fill="#f0b429"/></g>
+<text x="804" y="344" fill="#fafafa" font-size="17" font-family="system-ui, sans-serif">Single Rust binary</text>
+<text x="804" y="362" fill="#aaa39f" font-size="14" font-family="system-ui, sans-serif">migrations compiled in</text>
+<text x="28" y="464" fill="#aaa39f" font-size="13" font-family="system-ui, sans-serif">Laravel Rust beta Axum + Tokio Rust 1.99+ no PHP runtime</text>
+</svg>

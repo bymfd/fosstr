@@ -18,6 +18,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 ## Yazılar
 
 - [HPE Networking Central COP CVE-2026-137289: deserialization ile kimlik doğrulama atlatma](https://fosstr.com/blog/hpe-networking-central-cop-cve-2026-137289/) — COP 2.5.8.12 ve altı, 2.5.8.13 yaması, HPE CNA 9.8 CVSS 3.1, API deserialization zinciri, KEV durumu ve sertleştirme adımları.
+- [Laravel Rust beta: Laravel felsefesi Rust’ta, 18× throughput’un bedeli ne?](https://fosstr.com/blog/laravel-rust-beta/) — Laravel Rust 1 Aralık 2026’da beta çıktı. Axum/Tokio mimarisi, compile-time model ve validation, durable workflow, kurulum ve 18× benchmark’ın sınırları.
 - [Rejetto HFS CVE-2026-61500: Math.random ile admin çerezi ve RCE](https://fosstr.com/blog/rejetto-hfs-cve-2026-61500/) — HFS 3.0.0-3.2.0, 3.2.1 yaması, CVSS 4.0 9.3 VulnCheck, KEV 30 Kasım, adli triyaj ve yükseltme adımları.
 - [TYPO3 CVE-2026-125160: Form Framework hata mesajı ve KEV](https://fosstr.com/blog/typo3-cve-2026-125160/) — TYPO3-CORE-SA-2026-029, 10.4-14.3 sürümleri, 6.3 CVSS 4.0, KEV 30 Kasım, upload yolu ve koşullu XSS.
 - [WP Remote Users Sync CVE-2026-124997: login çakışmasıyla admin hesabı ele geçirme](https://fosstr.com/blog/wp-remote-users-sync-cve-2026-124997/) — Eklenti 2.3.0 ve altı, 2.4.0 kimlik kontrolü, CVSS 3.1 9.8, password sync zinciri, dört ön koşul ve güncelleme adımları.
@@ -108,8 +109,8 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [kev](https://fosstr.com/blog/tags/kev/) — 21 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 16 içerik
+- [ai](https://fosstr.com/blog/tags/ai/) — 9 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 9 içerik
-- [ai](https://fosstr.com/blog/tags/ai/) — 8 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 4 içerik
 - [deserialization](https://fosstr.com/blog/tags/deserialization/) — 4 içerik
 - [kernel](https://fosstr.com/blog/tags/kernel/) — 4 içerik
@@ -144,6 +145,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [osgeo](https://fosstr.com/blog/tags/osgeo/) — 2 içerik
 - [patchstack](https://fosstr.com/blog/tags/patchstack/) — 2 içerik
 - [privacy](https://fosstr.com/blog/tags/privacy/) — 2 içerik
+- [rust](https://fosstr.com/blog/tags/rust/) — 2 içerik
 - [tls](https://fosstr.com/blog/tags/tls/) — 2 içerik
 - [vcenter](https://fosstr.com/blog/tags/vcenter/) — 2 içerik
 - [vmware](https://fosstr.com/blog/tags/vmware/) — 2 içerik
@@ -168,6 +170,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [autogpt](https://fosstr.com/blog/tags/autogpt/) — 1 içerik
 - [automation](https://fosstr.com/blog/tags/automation/) — 1 içerik
 - [axis](https://fosstr.com/blog/tags/axis/) — 1 içerik
+- [axum](https://fosstr.com/blog/tags/axum/) — 1 içerik
 - [bash](https://fosstr.com/blog/tags/bash/) — 1 içerik
 - [bisiklet](https://fosstr.com/blog/tags/bisiklet/) — 1 içerik
 - [bitly](https://fosstr.com/blog/tags/bitly/) — 1 içerik
@@ -231,6 +234,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [jndi](https://fosstr.com/blog/tags/jndi/) — 1 içerik
 - [juniper](https://fosstr.com/blog/tags/juniper/) — 1 içerik
 - [kvm](https://fosstr.com/blog/tags/kvm/) — 1 içerik
+- [laravel](https://fosstr.com/blog/tags/laravel/) — 1 içerik
 - [link-hijacking](https://fosstr.com/blog/tags/link-hijacking/) — 1 içerik
 - [litellm](https://fosstr.com/blog/tags/litellm/) — 1 içerik
 - [local-ai](https://fosstr.com/blog/tags/local-ai/) — 1 içerik
@@ -271,6 +275,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [path-traversal](https://fosstr.com/blog/tags/path-traversal/) — 1 içerik
 - [pem](https://fosstr.com/blog/tags/pem/) — 1 içerik
 - [perforce](https://fosstr.com/blog/tags/perforce/) — 1 içerik
+- [performans](https://fosstr.com/blog/tags/performans/) — 1 içerik
 - [phishing](https://fosstr.com/blog/tags/phishing/) — 1 içerik
 - [php](https://fosstr.com/blog/tags/php/) — 1 içerik
 - [physical-access](https://fosstr.com/blog/tags/physical-access/) — 1 içerik
@@ -288,7 +293,6 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [reverse-engineering](https://fosstr.com/blog/tags/reverse-engineering/) — 1 içerik
 - [reverse-proxy](https://fosstr.com/blog/tags/reverse-proxy/) — 1 içerik
 - [ruby](https://fosstr.com/blog/tags/ruby/) — 1 içerik
-- [rust](https://fosstr.com/blog/tags/rust/) — 1 içerik
 - [saas](https://fosstr.com/blog/tags/saas/) — 1 içerik
 - [sap](https://fosstr.com/blog/tags/sap/) — 1 içerik
 - [scams](https://fosstr.com/blog/tags/scams/) — 1 içerik
@@ -316,6 +320,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [tcp](https://fosstr.com/blog/tags/tcp/) — 1 içerik
 - [threat-intelligence](https://fosstr.com/blog/tags/threat-intelligence/) — 1 içerik
 - [time](https://fosstr.com/blog/tags/time/) — 1 içerik
+- [tokio](https://fosstr.com/blog/tags/tokio/) — 1 içerik
 - [traefik](https://fosstr.com/blog/tags/traefik/) — 1 içerik
 - [typo3](https://fosstr.com/blog/tags/typo3/) — 1 içerik
 - [unit42](https://fosstr.com/blog/tags/unit42/) — 1 içerik
@@ -325,6 +330,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [vulkan](https://fosstr.com/blog/tags/vulkan/) — 1 içerik
 - [vulnerability-management](https://fosstr.com/blog/tags/vulnerability-management/) — 1 içerik
 - [wayland](https://fosstr.com/blog/tags/wayland/) — 1 içerik
+- [web-framework](https://fosstr.com/blog/tags/web-framework/) — 1 içerik
 - [wp-remote-users-sync](https://fosstr.com/blog/tags/wp-remote-users-sync/) — 1 içerik
 - [wp-rocket](https://fosstr.com/blog/tags/wp-rocket/) — 1 içerik
 - [xen-orchestra](https://fosstr.com/blog/tags/xen-orchestra/) — 1 içerik
