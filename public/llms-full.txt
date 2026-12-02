@@ -13,6 +13,86 @@ Bu dosya sitedeki tüm yazıların ve proje tanıtımlarının tam metnini, her 
 
 ---
 
+# HPE Networking Central COP CVE-2026-137289: deserialization ile kimlik doğrulama atlatma
+
+- Kaynak: https://fosstr.com/blog/hpe-networking-central-cop-cve-2026-137289/
+- Tür: Yazı
+- Tarih: 2026-12-02
+- Etiketler: security, hpe, networking-central, cve, deserialization, auth-bypass
+- Özet: COP 2.5.8.12 ve altı, 2.5.8.13 yaması, HPE CNA 9.8 CVSS 3.1, API deserialization zinciri, KEV durumu ve sertleştirme adımları.
+
+2 Aralık 2026 itibarıyla HPE, HPESBNW05189 rev.1 danışmasını 1 Aralık'ta yayımladı ve 2 Aralık'ta güncelledi. Danışma, HPE Networking Central On-Premises (COP) 2.5.8.12 ve altını etkileyen birden çok açığı listeliyor; bu yazı yalnızca CVE-2026-137289'a odaklanıyor. NVD kaydı 1 Aralık'ta `Received` durumunda yayımlandı; 9.8 Critical skor HPE CNA'dan geliyor, NVD kendi analiz skorunu henüz yayımlamadı. CISA KEV 2026.11.30 kataloğunda bu CVE için kayıt yok. Aşağıdaki tablo HPE CSAF metni, NVD API kaydı ve KEV JSON akışından okundu; endpoint adı, gadget zinciri, PoC, payload, kurban veya IOC uydurulmadı.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-137289 |
+| Ürün | HPE Networking Central On-Premises (COP) |
+| Etkilenen | 2.5.8.0 - 2.5.8.12; HPE "2.5.8.12 and below" diyor |
+| Yama | 2.5.8.13 ve üzeri |
+| Zayıflık | Insecure deserialization; CVE kaydında CWE atanmış değil |
+| CVSS | 9.8 CRITICAL CVSS 3.1, HPE CNA |
+| Vektör | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` |
+| NVD durumu | 1 Aralık 2026 yayın, `Received`; NVD primary skoru yok |
+| KEV | 2026.11.30 katalog sürümünde kayıt yok |
+| İstismar | HPE, danışma yayınında public exploit veya tartışma bilmiyor |
+| Geçici azaltma | CLI ve web yönetimini ayrı L2 VLAN'a ve/veya L3+ firewall arkasına almak |
+
+![HPE COP üzerinde kimlik doğrulamasından önce çalışan deserialization zinciri](/diagrams/hpe-networking-central-cop-cve-2026-137289.svg)
+
+## Teknik görünüm
+
+HPE'nin CVE-2026-137289 metni kısa ama sınırları net: COP'un bir API endpoint'inde güvenilmeyen verinin deserialize edilmesi, mevcut kimlik doğrulama kontrollerinin atlanmasına yol açıyor. Saldırganın önceden oturumu veya hesabı olması gerekmiyor; vektör ağdan erişim, düşük karmaşıklık, sıfır ayrıcalık ve kullanıcı etkileşimi yok diyor. Başarılı istismar, etkilenen sistemde ve komşu host'larda hassas bilgi ve kaynaklara yetkisiz erişim olarak tarif ediliyor. HPE'nin iç referansları `VULN-1574` ve `VULN-1575`; danışma endpoint adını, nesne biçimini veya kullanılan deserialization kütüphanesini açıklamıyor.
+
+Bu ayrım önemli: HPE danışmasının genel "Potential Security Impact" alanı "Remote: Arbitrary Code Execution" diyor, ancak CVE-2026-137289'a özel metin kimlik doğrulama atlatma ve yetkisiz erişim üzerinde duruyor. Yani bulletin genelinde RCE potansiyeli var diye bu CVE için yayımlanmış bir gadget zinciri varmış gibi davranmamak gerekir. Eldeki kayıtlar deserialization'ın kimlik doğrulamasından önce çalıştığını ve erişim kontrolünü atlattığını doğruluyor; hangi nesne türünün RCE'ye uzandığını doğrulamıyor.
+
+HPE, açıkların kendi iç güvenlik araştırmasıyla bulunduğunu ve danışma yayını itibarıyla kamuya açık tartışma veya exploit kodu bilmediğini yazıyor. Bu, KEV'de kayıt olmamasıyla tutarlı; yine de yamanın aciliyetini azaltmıyor. Danışma, karmaşıklık, kapsam ve etki nedeniyle müşterileri yamaya çağırıyor. Aynı belge CVE-2026-137285'ten 137296'ya kadar başka kayıtları da içeriyor; 2.5.8.13'e geçiş yalnızca bu tek CVE için değil, aynı yönetim düzlemindeki paket genelinde önemli.
+
+COP bir yönetim düzlemi ürünü olduğu için API'nin nereden erişilebildiği belirleyici. HPE'nin workaround'u CLI ve web yönetim arayüzlerini ayrı bir L2 segment/VLAN'a almak ve/veya L3 ve üzerinde firewall politikalarıyla sınırlamak; buna kullanıcı etkinliği ve kaynak kullanımı için muhasebe kontrolleri eklemek. Bu, maruziyeti azaltır ama yamanın yerine geçmez. EoM sürümleri "presumed affected", EoS sürümleri ise HPE tarafından değerlendirilmemiş kabul ediliyor; bu nedenle desteklenen bir sürüme geçiş yalnızca sürüm numarası değiştirmek değil, gerçek bir yama kararı.
+
+## Ne yapmalı?
+
+1. **Envanteri çıkarın.** COP 2.5.8.0-2.5.8.12 aralığındaki tüm örnekleri bulun; 2.5.8.12 ve altı ifadesini yalnızca tek bir build gibi okumayın.
+2. **2.5.8.13 veya üstüne yükseltin.** Paketi ve çalışan sürümü ayrı ayrı doğrulayın. EoM/EoS sürümlerde kalıyorsanız HPE'nin destek politikasını hesaba katın.
+3. **Yönetim düzlemini daraltın.** CLI ve web arayüzlerini güvenilir ağlara, ayrı VLAN'a veya firewall allowlist'ine alın. Bu geçici kontrolü yama sonrası da gereksiz maruziyeti azaltmak için koruyun.
+4. **API ve kimlik doğrulama loglarını inceleyin.** Yama öncesi dönem için beklenmeyen API istekleri, kimlik doğrulama hataları, oturum açma/anormal erişim ve yönetim değişikliklerine bakın.
+5. **Şüphede kimlik bilgilerini döndürün.** Harici erişime açık ve savunmasız bir örnek varsa yönetici parolalarını, oturumlarını ve entegrasyon token'larını değiştirin; değişiklik varsa temiz kurulumu değerlendirin.
+6. **KEV yokluğunu güvenlik kanıtı saymayın.** KEV yokluğu yalnızca CISA'nın o katalogda kayıt görmediğini söyler; HPE yine de acil yama öneriyor.
+
+## Ne yapmamalı?
+
+- "NVD 9.8 verdi" demeyin. 9.8 HPE CNA metriği; NVD kaydı `Received` ve kendi analiz skorunu yayımlamadı.
+- "KEV'de" demeyin. 2026.11.30 KEV kataloğunda CVE-2026-137289 yok.
+- "Public exploit var" demeyin. HPE, danışma yayınında kamuya açık tartışma veya exploit kodu bilmediğini yazıyor.
+- "Endpoint şu" demeyin. HPE endpoint adını, istek biçimini veya deserialization kütüphanesini yayımlamadı.
+- "Deserialization doğrudan RCE" demeyin. CVE metni kimlik doğrulama atlatma ve yetkisiz erişim diyor; bulletin genelinde RCE potansiyeli ayrı bir ifade.
+- "VLAN/firewall yamayı değiştirir" demeyin. Workaround maruziyeti azaltır; açığı kapatmaz.
+- "Yalnızca 2.5.8.12 etkilendi" demeyin. NVD aralığı 2.5.8.0-2.5.8.12, HPE ifadesi 2.5.8.12 ve altı.
+- "Komşu host'lar ele geçirildi" demeyin. Metin erişilebilen kaynaklardan söz ediyor; doğrulanmış bir yanal hareket zinciri yayımlanmadı.
+
+## Durum
+
+2 Aralık 2026 itibarıyla HPE danışması HPESBNW05189 rev.1, NVD API kaydı ve CISA KEV JSON akışı okundu. HPE 1 Aralık'ta yayımladı, destek sayfası 2 Aralık'ta güncellendi; yama 2.5.8.13 ve üzeri. NVD kaydı 1 Aralık'ta `Received` durumunda; CVSS 3.1 9.8 HPE CNA'dan. KEV 2026.11.30 kataloğunda kayıt yok; HPE public exploit bilmiyor.
+
+Belirsizlikler: endpoint, nesne biçimi ve olası RCE gadget zinciri yayımlanmadı. "Adjacent hosts" ifadesi erişim kapsamını anlatıyor, doğrulanmış bir yanal hareket tarifi değil. NVD kendi analizini tamamlamadı; bu yazı HPE CNA skorunu NVD skoru gibi sunmuyor.
+
+## Bu seriden
+
+- [HPE AirWave CVE-2026-133971/972/973](/blog/hpe-airwave-cve-2026-133971)
+- [cPanel WP Toolkit proxy RCE](/blog/cpanel-wptk-proxy-rce)
+- [nginx2root CVE-2026-123007](/blog/nginx2root-cve-2026-123007)
+
+## Kaynaklar
+
+- [HPE - HPESBNW05189 rev.1, Multiple Vulnerabilities in HPE Networking Central On-Premises](https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us&docLocale=en_US)
+- [HPE CSAF metni - hpe_networking_-_hpesbnw05189.txt](https://csaf.arubanetworking.hpe.com/2026/hpe_networking_-_hpesbnw05189.txt)
+- [NVD API - CVE-2026-137289](https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-137289)
+- [CISA KEV kataloğu - CVE-2026-137289](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-137289)
+- [CISA KEV JSON akışı](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+
+---
+
 # Rejetto HFS CVE-2026-61500: Math.random ile admin çerezi ve RCE
 
 - Kaynak: https://fosstr.com/blog/rejetto-hfs-cve-2026-61500/
@@ -166,6 +246,90 @@ Belirsizlikler: satıcı CVSS 4.0 vektörünü 6.3 olarak öneriyor, NVD ise pri
 - [NVD API - CVE-2026-125160](https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125160)
 - [TYPO3 yama commit'i - hassas istisna bilgisini gizle](https://github.com/TYPO3/typo3/commit/9a6ee621672ab2b5cdf49dd9f32ff83dc69b941e)
 - [CISA KEV kataloğu - CVE-2026-125160](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125160)
+- [CISA KEV JSON akışı](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+
+---
+
+# WP Remote Users Sync CVE-2026-124997: login çakışmasıyla admin hesabı ele geçirme
+
+- Kaynak: https://fosstr.com/blog/wp-remote-users-sync-cve-2026-124997/
+- Tür: Yazı
+- Tarih: 2026-12-02
+- Etiketler: security, wordpress, wp-remote-users-sync, cve, privilege-escalation, account-takeover
+- Özet: Eklenti 2.3.0 ve altı, 2.4.0 kimlik kontrolü, CVSS 3.1 9.8, password sync zinciri, dört ön koşul ve güncelleme adımları.
+
+2 Aralık 2026 itibarıyla Wordfence CNA tarafından atanan CVE-2026-124997, 1 Aralık'ta yayımlandı; GitHub Advisory Database kaydı GHSA-v6c6-4h2q-v68c aynı gün Critical olarak göründü. NVD kaydı `Deferred` durumunda; 9.8 CVSS 3.1 skoru Wordfence CNA'dan geliyor. Eklenti 2.3.0 ve öncesini etkiliyor; düzeltme 2.4.0'da, WordPress.org'daki güncel sürüm 2.4.1 (29 Kasım 2026). CISA KEV 2026.11.30 kataloğunda bu CVE için kayıt yok. Aşağıdaki tablo NVD API kaydı, GitHub Advisory, Wordfence kaydı ve eklentinin 2.4.0 kaynak/readme dosyalarından okundu; PoC, payload, kurban veya IOC uydurulmadı.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-124997 |
+| Ürün | WP Remote Users Sync (WordPress eklentisi) |
+| Etkilenen | 2.3.0 ve öncesi |
+| Yama | 2.4.0; 2 Aralık itibarıyla güncel sürüm 2.4.1 |
+| Zayıflık | CWE-269, improper privilege management |
+| CVSS | 9.8 CRITICAL CVSS 3.1, Wordfence CNA |
+| Vektör | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` |
+| NVD durumu | 1 Aralık 2026 yayın, `Deferred`; NVD analizi tamamlanmadı |
+| GitHub Advisory | GHSA-v6c6-4h2q-v68c, Critical |
+| KEV | 2026.11.30 katalog sürümünde kayıt yok |
+| İstismar | Birincil kayıtlarda doğrulanmış aktif istismar iddiası yok |
+| Ön koşul | Trusted peer, Password sync, public Subscriber kaydı, aynı `user_login` |
+
+![Password sync sırasında kullanıcı adı çakışmasından admin hesabına giden zincir](/diagrams/wp-remote-users-sync-cve-2026-124997.svg)
+
+## Teknik görünüm
+
+Savunmasız akış Password sync action'ında başlıyor. Eklentinin 2.3.0 sürümünde `handle_notification()` gelen veriyi doğrulayıp temizledikten sonra aktif peer siteyi buluyor, hedef kullanıcıyı yalnızca `get_user_by('login', $data['username'])` ile çözüyor ve kullanıcı varsa gelen parolayı `wp_set_password($data['user_pass'], $user->ID)` ile uyguluyor. Bu noktada e-posta, sayısal kullanıcı ID'si veya UUID eşlemesi gibi siteler arası bir kimlik kanıtı aranmıyor; rol eşliği de kontrol edilmiyor. Bu nedenle kaynak sitedeki düşük yetkili bir hesabın `user_login` değeriyle aynı ada sahip hedef peer yöneticisinin parola hash'i ezilebiliyor.
+
+Burada kriptografi kırılmıyor. Eklenti iletişimi şifreli, HMAC imzalı, token ve IP kontrollü tutuyor; sorun, imzalı bir olayın hangi kimliğe ait olduğunun hedefte doğrulanmaması. Saldırgan sahte imza üretmiyor; kaynak sitede kendi düşük yetkili hesabı için meşru bir password-reset olayı tetikliyor. Hedef site bu imzalı olayı kabul ediyor ve aynı `user_login`'e sahip yönetici hesabına uyguluyor. Wordfence kaydındaki "unauthenticated" etiketi de buradan geliyor: source sitede public Subscriber kaydı açıksa saldırgan önce kendisi kayıt olabiliyor. Kayıt kapalıysa bu yol bir saldırgan için doğrudan açık değil; mevcut bir düşük yetkili hesap gerekir.
+
+Dört ön koşul birlikte sağlanmalı: iki sitenin bilinçli olarak trusted peer yapılandırılmış olması, Password sync yönünün açık olması, kaynak sitede public Subscriber kaydının açık olması ve hedef sitede saldırganın `user_login` değeriyle tam olarak aynı ada sahip bir yönetici hesabı bulunması. Başarılı istismar saldırganın kendi hesabını yükseltmiyor; zaten var olan ayrı bir yönetici hesabını ele geçiriyor. Bu nedenle "Subscriber admin oldu" değil, "Subscriber'ın tetiklediği olay mevcut admin hesabını ele geçirdi" demek daha doğru.
+
+2.4.0 yaması kimlik bağlamayı ekliyor. Gelen action'lar `handle_notification()` çalışmadan önce `Wprus_Api_Identity::verify_incoming_identity()` kontrolünden geçiyor; kaynak tarafından eklenen `identity_email` ile hedefteki kullanıcının e-postası büyük/küçük harf duyarsız karşılaştırılıyor, kullanıcı adı da eşleşmek zorunda. Uyuşmazlıkta tüm action HTTP 409 ile reddediliyor. 2.4.0 readme'si ayrıca profil, parola, rol, metadata, oturum ve silme dahil tüm gelen action'ların kullanıcı adı ve kimlik e-postası eşleşmesi gerektirdiğini; sıradan kayıtlarda da bağlı sitelerde aynı kullanıcı adı veya e-posta varsa kaydın reddedildiğini söylüyor.
+
+NVD kaydı `Deferred`; 9.8 skoru Wordfence CNA'dan geliyor ve NVD kendi analizini tamamlamadı. GitHub Advisory kaydı Critical ve CWE-269 diyor. CISA KEV 2026.11.30 kataloğunda kayıt yok; GHSA, NVD veya Wordfence metinlerinde doğrulanmış aktif istismar iddiası yok. Bu, ön koşulları olan bir hesap ele geçirme zinciri; her eklenti kurulumunda uzaktan herkesin admin olduğu bir açık değil.
+
+## Ne yapmalı?
+
+1. **Tüm bağlı siteleri 2.4.0 veya üstüne güncelleyin.** 2 Aralık itibarıyla güncel sürüm 2.4.1. Eklenti dokümantasyonu tüm peer'ların aynı sürümde olmasını öneriyor; yalnızca hedef siteyi güncellemek eksik kalabilir.
+2. **Sürümü doğrulayın.** Otomatik güncellemeye güvenip geçmeyin; her sitede eklenti sürümünü ve çalışan dosyaları kontrol edin.
+3. **Peer ve kayıt ayarlarını denetleyin.** Trusted site listesini, Password sync yönünü ve public Subscriber kaydını gözden geçirin. Gerekmeyen kayıt yolunu kapatın; bu yamayla birlikte derinlemesine savunma sağlar.
+4. **Activity log ve admin değişikliklerini inceleyin.** Düşük yetkili bir kaynaktan gelen password action'larını, beklenmeyen yönetici parola değişikliklerini, yeni admin hesaplarını ve oturumları arayın.
+5. **Yamayı hemen uygulayamıyorsanız maruziyeti kesin.** Hedef sitede gelen Password, Login, Update ve Delete sync'lerini geçici olarak kapatın; public kayıt varsa kısıtlayın. Bu özellikleri bozar ve yamanın yerine geçmez.
+6. **Şüphede kimlik bilgilerini döndürün.** Yama sonrası etkilenen yönetici hesaplarının parolalarını, oturumlarını ve uygulama parolalarını değiştirin; yetkisiz admin veya kullanıcı değişikliği varsa temiz kurulumu değerlendirin.
+
+## Ne yapmamalı?
+
+- "Her WP Remote Users Sync kurulumu etkileniyor" demeyin. Dört ön koşul birlikte sağlanmalı.
+- "Kayıt kapalıyken de kimlik doğrulamasız herkes admin olur" demeyin. Public Subscriber kaydı yoksa mevcut bir düşük yetkili hesap gerekir.
+- "Şifreleme veya HMAC kırıldı" demeyin. İmzalı olay kabul ediliyor; eksik olan siteler arası kimlik bağlama.
+- "Subscriber hesabı admin'e yükseltildi" demeyin. Zincir, aynı `user_login`'e sahip mevcut bir admin hesabını ele geçiriyor.
+- "KEV'de" veya "aktif istismar doğrulandı" demeyin. KEV 2026.11.30'da kayıt yok; birincil kaynaklarda doğrulanmış istismar iddiası yok.
+- "NVD 9.8 verdi" demeyin. 9.8 Wordfence CNA metriği; NVD kaydı `Deferred`.
+- "Yalnızca 2.3.0 etkilendi" demeyin. Aralık 2.3.0 ve öncesi.
+- "2.4.0 en son sürüm" demeyin. 2 Aralık itibarıyla WordPress.org'da güncel sürüm 2.4.1; düzeltme 2.4.0'da başlıyor.
+
+## Durum
+
+2 Aralık 2026 itibarıyla NVD API kaydı, GitHub Advisory GHSA-v6c6-4h2q-v68c, Wordfence kaydı, eklentinin 2.3.0 password handler kaynağı ve 2.4.0 readme/changeset'i okundu. Etkilenen aralık 2.3.0 ve öncesi; düzeltme 2.4.0, güncel sürüm 2.4.1 (29 Kasım 2026). NVD kaydı 1 Aralık'ta `Deferred` durumunda yayımlandı; 9.8 CVSS 3.1 Wordfence CNA'dan. KEV 2026.11.30 kataloğunda kayıt yok.
+
+Belirsizlikler: birincil kaynaklarda public PoC, payload, kurban listesi veya IOC yok. "Unauthenticated" etiketi public Subscriber kaydı açıkken geçerli; aksi halde düşük yetkili hesap gerekir. NVD kendi analizini tamamlamadı; bu yazı CNA skorunu NVD skoru gibi sunmuyor.
+
+## Bu seriden
+
+- [WordPress 7.1.5 güvenlik sürümü](/blog/wordpress-7-1-5-security-release)
+- [WP Rocket CVE-2026-125812](/blog/wp-rocket-cve-2026-125812)
+- [cPanel WP Toolkit proxy RCE](/blog/cpanel-wptk-proxy-rce)
+
+## Kaynaklar
+
+- [GitHub Advisory - GHSA-v6c6-4h2q-v68c](https://github.com/advisories/GHSA-v6c6-4h2q-v68c)
+- [NVD API - CVE-2026-124997](https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-124997)
+- [Wordfence - WP Remote Users Sync <= 2.3.0 account takeover](https://www.wordfence.com/threat-intel/vulnerabilities/id/3b619ffa-a18c-414e-a9ab-32aad1131676?source=cve)
+- [WordPress.org - WP Remote Users Sync](https://wordpress.org/plugins/wp-remote-users-sync/)
+- [WP Remote Users Sync 2.4.0 readme](https://plugins.svn.wordpress.org/wp-remote-users-sync/tags/2.4.0/readme.txt)
 - [CISA KEV JSON akışı](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
 
 ---
