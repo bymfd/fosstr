@@ -13,6 +13,319 @@ Bu dosya sitedeki tüm yazıların ve proje tanıtımlarının tam metnini, her 
 
 ---
 
+# Apache Struts S2-081 (CVE-2026-133637): Bean Validation mesajından RCE
+
+- Kaynak: https://fosstr.com/blog/apache-struts-cve-2026-133637/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, cve, apache, struts, rce, expression-injection
+- Özet: Bean Validation plugin’i kullanan Struts uygulamalarında, gönderilen değeri taşıyan doğrulama mesajı ifade olarak değerlendirilebiliyor. CVE-2026-133637 ve düzeltmeler.
+
+Apache Struts ekibi 20 Kasım 2026’da **S2-081** duyurusunu yayımladı. **CVE-2026-133637**, Bean Validation plugin’ini kullanan uygulamalarda doğrulama mesajının ifade olarak değerlendirilmesine ve olası **uzaktan kod çalıştırmaya** yol açıyor.
+
+Bu, “her Struts uygulaması uzaktan ele geçirilebilir” demek değil. Apache’nin kendi değerlendirmesi `Moderate`; etki Bean Validation plugin’i, gönderilen değeri mesajına koyan bir doğrulama kısıtı ve uygun yapılandırmayla sınırlı. Struts 7’nin varsayılan OGNL allowlist yapılandırması etkilenmiyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış bilgi |
+|---|---|
+| Kimlik | `CVE-2026-133637`; Apache Struts S2-081, 20 Kasım 2026 |
+| Tür | Expression Language injection; doğrulama mesajının ifade olarak değerlendirilmesi |
+| Etkilenen | Struts 2.5.0–2.5.33 (EOL), 6.0.0–6.12.0, 7.0.0–7.4.0 (yalnızca OGNL allowlist kapalıysa) |
+| Ön koşul | Bean Validation plugin; gönderilen değeri mesajına koyan doğrulama kısıtı |
+| Etki | Olası uzaktan kod çalıştırma |
+| Skor | Apache **Moderate**; NVD CVSS 3.1 **8.8 High** |
+| Düzeltme | Struts 7.5.0 veya sonrası; 6.x hattında 6.13.0 veya sonrası |
+| Geçici önlem | Değeri içeren her kısıta açık mesaj anahtarı verin ve metni uygulama kaynaklarında tanımlayın |
+| İstismar / KEV | Birincil kaynaklarda aktif istismar bildirimi yok; 30 Kasım 2026 KEV JSON’unda kayıt yok |
+
+![Bean Validation mesajından Struts ifade değerlendirmesi](/diagrams/apache-struts-cve-2026-133637.svg)
+
+## Teknik görünüm
+
+Apache’nin tanımı net: Uygulama Bean Validation plugin’ini kullanıyorsa, **gönderilen değeri metnine yerleştiren bir doğrulama mesajı** ifade olarak değerlendirilebiliyor. Yani kullanıcı girdisi düz metin olarak gösterilmek yerine Struts ifade dilinde çalıştırılabiliyor.
+
+Bu durum, geliştiricinin özel bir şey yapmasını gerektirmeden de oluşabiliyor: Bazı doğrulama kısıtlarının varsayılan mesajı doğrulanan değeri zaten içeriyor. Apache, bunun olası RCE’ye yol açabileceğini söylüyor.
+
+Kapsamı daraltan koşullar:
+
+1. **Bean Validation plugin kullanılmalı.** Plugin’i kullanmayan uygulamalar etkilenmiyor.
+2. **Struts 7 varsayılanı güvenli.** OGNL allowlist açık olan varsayılan Struts 7 yapılandırması etkilenmiyor. 7.0.0–7.4.0 yalnızca allowlist kapatıldığında kapsama giriyor.
+3. **6.x ve EOL 2.5 etkileniyor.** 6.0.0–6.12.0 ve 2.5.0–2.5.33 (EOL) kapsamda.
+4. **NVD ile Apache skoru farklı.** NVD `8.8 High` diyor; Apache’nin azami güvenlik derecesi `Moderate`. Bu fark, değerlendirme bağlamının aynı olmamasından kaynaklanıyor; iki kaynak da kayda değer.
+
+Düzeltme, doğrulama sağlayıcısının ürettiği mesajı artık düz metin olarak gösteriyor. Yalnızca uygulamanın mesaj kaynaklarında anahtar olarak tanımlanan mesajlar çözümleniyor. Bu nedenle yükseltme sonrası, sağlayıcı mesajını anahtar sanan uygulamalar açık anahtar tanımlamak zorunda kalabilir.
+
+## Ne yapmalı?
+
+1. **Bean Validation plugin’i kullanıyor musunuz?** Önce bunu doğrulayın. Kullanmıyorsanız bu CVE’nin bu yolu sizin için geçerli değil.
+2. **Struts 7.5.0 veya 6.13.0’a yükseltin.** 7.x hattında en az 7.5.0; 6.x bakım hattında en az 6.13.0. 2.5 hattı EOL; desteklenen sürüme geçin.
+3. **Yükseltme mümkün değilse mesajları sabitleyin.** Gönderilen değeri içeren her doğrulama kısıtına açık bir mesaj anahtarı verin ve metni uygulamanın mesaj kaynaklarında tanımlayın. Uygulama kaynağından çözümlenen mesaj etkilenmiyor.
+4. **Struts 7 yapılandırmasını kontrol edin.** OGNL allowlist’in açık olduğundan emin olun. Allowlist’i kapatan özel bir değişiklik varsa bunu gerekçelendirin ve yamayı uygulayın.
+5. **Doğrulama mesajlarını gözden geçirin.** Özellikle varsayılan mesajı doğrulanan değeri içeren kısıtları arayın; yükseltme sonrası mesaj anahtarı bekleyen yerleri test edin.
+
+## Ne yapmamalı?
+
+- “Tüm Struts uygulamaları etkileniyor” — Bean Validation plugin’i kullanmayan uygulamalar kapsam dışı.
+- “Struts 7 varsayılanı etkileniyor” — allowlist açık varsayılan yapılandırma etkilenmiyor.
+- “Apache kritik dedi” — Apache’nin azami derecesi `Moderate`; NVD `8.8 High`. İkisini birbirine karıştırmayın.
+- “Kimlik doğrulamasız RCE” — NVD vektörü `PR:L`; gerçek ön koşul uygulamanın doğrulama akışına bağlı.
+- “KEV’de yok, o yüzden istismar edilmiyor” — KEV yokluğu istismar olmadığını kanıtlamaz; birincil kaynaklarda aktif istismar bildirimi de yok.
+- “Sadece Struts sürümünü artırmak yeterli, mesajları test etmeyin” — düzeltme mesaj çözümleme davranışını değiştiriyor; anahtar kullanan uygulamaları test edin.
+
+## Durum
+
+3 Aralık 2026 itibarıyla Struts 7.5.0 ve 6.13.0 düzeltmesi mevcut. NVD kaydı `Analyzed` ve `8.8 High`; Apache’nin derecesi `Moderate`. Aktif istismar bildirimi ve KEV kaydı yok. Bean Validation plugin’i kullanan uygulamalarda öncelik, desteklenen hatta yükseltmek; yükseltme bekleniyorsa değeri içeren mesajları açık anahtarlarla sabitlemek.
+
+## Bu seriden
+
+- [Apache Roller CVE-2026-129448](/blog/apache-roller-cve-2026-129448)
+- [Spring SpEL CVE-2026-59273](/blog/spring-spel-cve-2026-59273)
+- [SAP NetWeaver CVE-2025-42884](/blog/sap-netweaver-cve-2025-42884)
+
+## Kaynaklar
+
+- [Apache Struts S2-081](https://cwiki.apache.org/confluence/display/WW/S2-081)
+- [NVD: CVE-2026-133637](https://nvd.nist.gov/vuln/detail/CVE-2026-133637)
+- [CVE Record: CVE-2026-133637](https://cve.org/CVERecord/?id=CVE-2026-133637)
+- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+
+---
+
+# Apache TinkerPop CVE-2026-134067: HTTP üzerinden authorizer atlatma
+
+- Kaynak: https://fosstr.com/blog/apache-tinkerpop-cve-2026-134067/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, cve, apache, tinkerpop, gremlin, authorization
+- Özet: Gremlin Server’da kimlik doğrulamasız bir HTTP isteği, belirli yapılandırmalarda yetkilendirmeyi atlatabiliyor. CVE-2026-134067 etkisi, koşulları ve düzeltmeleri.
+
+Apache TinkerPop, 3 Aralık 2026’da **CVE-2026-134067** duyurusunu yayımladı. Gremlin Server’a gönderilen kimlik doğrulamasız bir HTTP isteği, belirli yapılandırmalarda yapılandırılmış yetkilendirmeyi atlatabiliyor. Apache önem derecesini `important` olarak veriyor.
+
+Bu, “tüm Gremlin Server kurulumları uzaktan ele geçirilebilir” demek değil. Açık, yalnızca `AllowAllAuthenticator` kullanan veya Gremlin traversal içeriğine göre karar veren özel bir `Authorizer` uygulaması olan sunucuları kapsıyor. WebSocket yolu etkilenmiyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış bilgi |
+|---|---|
+| Kimlik | `CVE-2026-134067`; Apache TinkerPop, 3 Aralık 2026 |
+| Tür | Unprotected alternate channel / incorrect authorization |
+| Etkilenen | `gremlin-server` 3.5.0 – 3.7.8 öncesi; 3.8.0 – 3.8.3 öncesi |
+| Ön koşul | `AllowAllAuthenticator` veya traversal içeriğine bakan özel `Authorizer` |
+| Etki | Kimlik doğrulamasız HTTP isteğiyle yetkilendirme atlatma |
+| Skor | Apache önem derecesi `important`; 3 Aralık itibarıyla NVD kaydı yok |
+| Düzeltme | 3.7.8 veya 3.8.3 ve sonrası |
+| Geçici önlem | Duyuruda yok; HTTP maruziyetini güvenilir ağlarla sınırlayın |
+| İstismar / KEV | Birincil kaynaklarda aktif istismar bildirimi yok; 30 Kasım 2026 KEV JSON’unda kayıt yok |
+
+![Gremlin Server HTTP yolunda authorizer atlatma](/diagrams/apache-tinkerpop-cve-2026-134067.svg)
+
+## Teknik görünüm
+
+Apache’nin duyurusu hatayı “unprotected alternate channel, incorrect authorization” olarak sınıflandırıyor. HTTP yolu, sunucuda yapılandırılmış yetkilendirmeyi uygulamadan isteği işleyebiliyor. Saldırganın kimlik doğrulaması yapması gerekmiyor.
+
+Kapsamı belirleyen iki koşul var:
+
+1. **`AllowAllAuthenticator` kullanılıyor.** Bu yapılandırmada zaten kimlik doğrulama sınırı yok; HTTP yolu üzerinden yetkilendirme beklentisi ayrıca bozuluyor.
+2. **Özel `Authorizer` traversal içeriğine göre karar veriyor.** Authorizer, Gremlin traversal’ının ne yaptığını inceleyerek izin veriyorsa HTTP isteği bu değerlendirmeyi atlatabiliyor.
+
+Apache, bunların dışındaki yapılandırmaların etkilenmediğini açıkça söylüyor. **WebSocket yolu etkilenmiyor.** Bu nedenle açık, “tüm Gremlin sorguları yetkisiz çalışıyor” şeklinde genelleştirilmemeli.
+
+Duyuru 3 Aralık itibarıyla NVD’de kayıtlı değil; Apache’nin `important` derecesi dışında bir CVSS skoru yayımlanmadı. Bu, skorun olmadığı değil, birincil kaynakta sayısal skor bulunmadığı anlamına geliyor.
+
+## Ne yapmalı?
+
+1. **Sürümü ve yapılandırmayı birlikte kontrol edin.** Yalnızca sürüm yetmez; `AllowAllAuthenticator` veya traversal içeriğine bakan özel bir `Authorizer` kullanıp kullanmadığınızı da doğrulayın.
+2. **3.7.8 veya 3.8.3’e yükseltin.** 3.7 hattında en az 3.7.8; 3.8 hattında en az 3.8.3.
+3. **HTTP maruziyetini azaltın.** Düzeltme uygulanana kadar Gremlin Server’ın HTTP arayüzünü güvenilir ağlarla sınırlayın. Duyuru ayrı bir geçici çözüm listelemiyor.
+4. **Authorizer kararlarını gözden geçirin.** Traversal içeriğine göre izin veren özel bir Authorizer kullanıyorsanız HTTP ve WebSocket yollarının aynı kararları uyguladığını test edin.
+5. **Varsayılan kimlik doğrulamayı sorgulayın.** `AllowAllAuthenticator` üretimde bilinçli bir tercih değilse kaldırın; erişim kontrolünü ağ sınırına bırakmayın.
+
+## Ne yapmamalı?
+
+- “Tüm TinkerPop kümeleri etkileniyor” — yalnızca belirtilen iki yapılandırma kapsamda; diğerleri etkilenmiyor.
+- “WebSocket de aynı şekilde atlatılıyor” — Apache, WebSocket yolunun etkilenmediğini söylüyor.
+- “Uzaktan kod çalıştırma” — sorun yetkilendirme atlatma; doğrudan kod çalıştırma olarak tanımlanmıyor.
+- “CVSS 10.0” — birincil kaynakta sayısal CVSS skoru yok; yalnızca `important` derecesi var.
+- “KEV’de yok, o yüzden istismar edilmiyor” — KEV yokluğu istismar olmadığını kanıtlamaz; birincil kaynaklarda aktif istismar bildirimi de yok.
+- “Sürümü artırmak yeterli, yapılandırmayı kontrol etmeyin” — açık yapılandırmaya bağlı; yükseltmeden sonra Authorizer davranışını doğrulayın.
+
+## Durum
+
+3 Aralık 2026 itibarıyla düzeltilmiş sürümler 3.7.8 ve 3.8.3. Apache önem derecesi `important`; NVD kaydı ve sayısal CVSS skoru yok. Aktif istismar bildirimi ve KEV kaydı yok. Gremlin Server çalıştıran sistemlerde öncelik, sürümü ve Authorizer yapılandırmasını birlikte kontrol edip HTTP maruziyetini azaltmak.
+
+## Bu seriden
+
+- [Apache Axis CVE-2026-90436](/blog/apache-axis-cve-2026-90436)
+- [Traefik sanitizePath CVE-2026-137481](/blog/traefik-sanitizepath-cve-2026-137481)
+- [nginx2root CVE-2026-123007](/blog/nginx2root-cve-2026-123007)
+
+## Kaynaklar
+
+- [Apache TinkerPop CVE-2026-134067 duyurusu](https://www.openwall.com/lists/oss-security/2026/12/03/2)
+- [Apache TinkerPop](https://tinkerpop.apache.org/)
+- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+
+---
+
+# Langflow CVE-2026-115550 ve CVE-2026-115555: kimlik doğrulamalı RCE, 1.13.1 düzeltmesi
+
+- Kaynak: https://fosstr.com/blog/langflow-cve-2026-115550-115555/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, cve, langflow, rce, ai
+- Özet: IBM Langflow OSS’te iki kod çalıştırma açığı: AST sandbox kaçışı ve rastgele Python modülü içe aktarma. CVE-2026-115550, CVE-2026-115555 ve 1.13.1 düzeltmesi.
+
+IBM, 20 Kasım 2026’da Langflow OSS için çok sayıda güvenlik açığını kapsayan bir bülten yayımladı. Bunlardan ikisi **CVSS 3.1 9.9** ile öne çıkıyor: **CVE-2026-115550** ve **CVE-2026-115555**. İkisi de uzaktan kimlik doğrulaması yapmış bir saldırganın Langflow sürecinde rastgele kod çalıştırmasına yol açıyor.
+
+Bu, “internete açık her Langflow kimlik doğrulamasız ele geçirilebilir” demek değil. Bülten `PR:L` diyor: saldırganın önce kimlik doğrulaması yapması gerekiyor. Yine de çok kiracılı veya güvenilmeyen kullanıcılara flow oluşturma izni verilen kurulumlarda etki sunucu süreciyle sınırlı değil.
+
+## Kısa özet
+
+| Alan | Doğrulanmış bilgi |
+|---|---|
+| Kimlik | `CVE-2026-115550`, `CVE-2026-115555`; IBM, 20 Kasım 2026 |
+| Tür | Code injection / code generation (CWE-94) |
+| Etkilenen | Langflow OSS 1.0.0 – 1.13.0 |
+| Ön koşul | Uzaktan kimlik doğrulamış saldırgan |
+| Etki | Langflow sunucu sürecinde rastgele kod çalıştırma |
+| Skor | IBM CVSS 3.1 **9.9 Critical** (her iki CVE); NVD `Undergoing Analysis` |
+| Düzeltme | Langflow OSS 1.13.1; önceki düzeltmeler 1.11.2, 1.12.6, 1.12.7 ve 1.13.0’da |
+| Geçici önlem | IBM ayrı bir geçici çözüm vermiyor; yükseltme öneriliyor |
+| İstismar / KEV | Birincil kaynaklarda aktif istismar bildirimi yok; 30 Kasım 2026 KEV JSON’unda kayıt yok |
+
+![Langflow’da sandbox kaçışı ve kod çalıştırma](/diagrams/langflow-cve-2026-115550-115555.svg)
+
+## Teknik görünüm
+
+IBM bülteni iki hatayı ayrı ayrı tanımlıyor:
+
+- **CVE-2026-115550:** Kod içindeki özel öğelerin yetersiz etkisizleştirilmesi. AST filtresi atlatılarak süreç içi sandbox’tan kaçılıyor; sonuç rastgele kod çalıştırma.
+- **CVE-2026-115555:** Rastgele Python modülleri içe aktarılırken kod üretiminin yeterince kontrol edilmemesi. Bu da Langflow sürecinde kod çalıştırmaya yol açıyor.
+
+Her iki kayıt da `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H` vektörünü kullanıyor. Kritik görünmesinin nedeni yalnızca kod çalıştırma değil; `S:C` ile etkinin Langflow bileşeninin ötesine, barındırılan ortama taşabilmesi.
+
+IBM’in bülteni tek bir CVE’den oluşmuyor. Aynı sayfada SSRF, yetkilendirme atlatma, bilgi sızıntısı ve başka kod çalıştırma kayıtları da var. Bu yazı yalnızca 9.9’luk iki zinciri ele alıyor; yükseltme kararı için bültenin tamamı okunmalı.
+
+## Ne yapmalı?
+
+1. **Sürümü belirleyin.** Langflow OSS 1.0.0 – 1.13.0 aralığındaki bir sürüm etkilenen kapsamda. Python paketi ve Docker imajı için ayrı ayrı doğrulama yapın.
+2. **1.13.1’e yükseltin.** IBM, Python için `pip install --upgrade "langflow==1.13.1"`, Docker için `langflowai/langflow:1.13.1` öneriyor. Kalıcı veriyi koruyarak yükseltin.
+3. **Yükseltmeden önce yedek alın.** Veritabanı, secret key ve yüklenen dosyaları yedekleyin. Otomatik giriş kullanılıyorsa mevcut hesabı parola girişine hazırlayın.
+4. **Erişimi daraltın.** Langflow arayüzünü ve API’yi güvenilir ağlarla sınırlayın. Güvenilmeyen kullanıcıların flow veya özel bileşen oluşturmasına izin veriyorsanız sistemi maruz kabul edin.
+5. **Sırları gözden geçirin.** Langflow sürecinin erişebildiği API anahtarları, veritabanı kimlik bilgileri ve bulut yetkileri varsa yükseltmeden sonra bunları döndürmeyi değerlendirin.
+
+## Ne yapmamalı?
+
+- “Kimlik doğrulamasız RCE” — IBM vektörü `PR:L`; saldırganın önce oturum açması gerekiyor.
+- “Yalnızca CVE-2026-115550 var” — iki ayrı 9.9 kayıt var; 1.13.1 ikisini ve bültendeki diğer sorunları kapsıyor.
+- “1.13.0 güvenli” — etkilenen aralık 1.13.0’ı içeriyor; düzeltme 1.13.1.
+- “Sandbox kod çalıştırmayı tamamen engeller” — 115550 tam olarak sandbox’ın AST filtresinin atlatılmasıyla ilgili.
+- “KEV’de yok, o yüzden risk yok” — KEV yokluğu istismar olmadığını kanıtlamaz; birincil kaynaklarda aktif istismar bildirimi de yok.
+- “Tüm Langflow kurulumları aynı riskte” — etki, kimlik doğrulamış kullanıcıların kod veya flow yükleyebildiği kurulumlarda daha yüksek.
+
+## Durum
+
+3 Aralık 2026 itibarıyla düzeltilmiş sürüm Langflow OSS 1.13.1. NVD kayıtları `Undergoing Analysis`; `9.9` skorları IBM’in CNA değerlendirmesinden geliyor. IBM ayrı bir geçici çözüm vermiyor, aktif istismar bildirmiyor; KEV kaydı yok. Langflow çalıştıran sistemlerde öncelik, yedekli yükseltme ve arayüz/API maruziyetini azaltmak.
+
+## Bu seriden
+
+- [LiteLLM guardrail CVE-2026-40217](/blog/litellm-guardrail-cve-2026-40217)
+- [AutoGPT MCP CVE-2026-133462](/blog/autogpt-mcp-cve-2026-133462)
+- [OpenShell ve CNCF ajan güvenliği](/blog/openshell-cncf-ajan-guvenligi)
+
+## Kaynaklar
+
+- [IBM Security Bulletin: Langflow OSS is affected by multiple vulnerabilities](https://www.ibm.com/support/pages/node/7297616)
+- [NVD: CVE-2026-115550](https://nvd.nist.gov/vuln/detail/CVE-2026-115550)
+- [NVD: CVE-2026-115555](https://nvd.nist.gov/vuln/detail/CVE-2026-115555)
+- [CVE Record: CVE-2026-115550](https://cve.org/CVERecord/?id=CVE-2026-115550)
+- [CVE Record: CVE-2026-115555](https://cve.org/CVERecord/?id=CVE-2026-115555)
+- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+
+---
+
+# Movable Type CVE-2026-125615: mt-wizard.cgi üzerinden kimlik doğrulamasız OS komut çalıştırma
+
+- Kaynak: https://fosstr.com/blog/movable-type-cve-2026-125615/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, cve, movable-type, rce, os-command-injection
+- Özet: Movable Type’ta mt-wizard.cgi’ye gönderilen özel istek, OS komut çalıştırmaya yol açıyor. CVE-2026-125615 için etkilenen sürümler, düzeltmeler ve geçici önlem.
+
+1 Aralık 2026’da JVN, Movable Type’ta **CVE-2026-125615** için kritik bir uyarı yayımladı. Sorun, `mt-wizard.cgi`’ye gönderilen özel hazırlanmış bir istekle sunucuda **işletim sistemi komutu çalıştırılmasına** yol açıyor. JVN, bu açığın istismar edildiğinin gözlemlendiğini söylüyor.
+
+Bu, “Movable Type çalıştıran her site zaten ele geçirildi” demek değil. Etki, `mt-wizard.cgi` dosyasına ağdan erişilebilen kurulumlarla sınırlı; düzeltilmiş sürüm veya dosyanın kaldırılması bu yolu kapatıyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış bilgi |
+|---|---|
+| Kimlik | `CVE-2026-125615`; JVN#73624238, 1 Aralık 2026 |
+| Tür | `mt-wizard.cgi` üzerinden OS command injection (CWE-78) |
+| Etkilenen | Movable Type 9.3.1, 9.0.11, 8.8.7 ve öncesi; Premium 9.3.1, 9.0.11, 2.19 ve öncesi; Cloud Edition ve 3.3 ve sonrası EOL ürünler |
+| Ön koşul | `mt-wizard.cgi`’ye ağdan erişim; kimlik doğrulama gerekmiyor |
+| Etki | Sunucuda rastgele OS komutu çalıştırma |
+| Skor | CVSS 4.0 **9.3 Critical**; CVSS 3.0 **9.8 Critical** (JPCERT) |
+| Düzeltme | Movable Type 9.3.2, 9.0.12, 8.8.8; Premium 9.3.2, 9.0.12, 2.20 |
+| Geçici önlem | `mt-wizard.cgi` dosyasını sil |
+| İstismar / KEV | JVN istismar gözlemlendiğini söylüyor; 30 Kasım 2026 KEV JSON’unda kayıt yok |
+
+![Movable Type mt-wizard.cgi üzerinden komut çalıştırma](/diagrams/movable-type-cve-2026-125615.svg)
+
+## Teknik görünüm
+
+JVN’in tanımı kısa: Movable Type, `mt-wizard.cgi`’ye gönderilen özel bir istekteki girdiyi yeterince ayırmadan işletim sistemi komutuna aktarıyor. Sonuç, web sunucusunun çalıştığı kullanıcı bağlamında rastgele komut çalıştırma.
+
+JVN’in öne çıkardığı noktalar:
+
+1. **Kimlik doğrulama yok.** Uyarı, ağdan gelen kimlik doğrulamasız bir saldırganı tarif ediyor; yönetim paneline giriş yapılması gerekmiyor.
+2. **Hedef `mt-wizard.cgi`.** Kurulum sihirbazına ait bu CGI, normal içerik yönetimi akışının dışında ayrı bir saldırı yüzeyi.
+3. **Etki kritik.** Komut çalıştırma, veri erişimi ve kalıcılık için kullanılabilir. JVN’in CVSS 4.0 skoru `9.3`, CVSS 3.0 skoru `9.8`.
+4. **Cloud Edition da etkilendi.** JVN, Cloud Edition ve 3.3 ve sonrası EOL ürünlerin de etkilendiğini açıkça söylüyor. Cloud Edition tarafı 1 Aralık 2026 güncellemesiyle düzeltildi.
+
+NVD kaydı 3 Aralık itibarıyla `Deferred` durumunda; tablodaki skorlar JPCERT’in CNA değerlendirmesinden geliyor. JVN, kamuya açık bir PoC veya saldırı altyapısı ayrıntısı yayımlamıyor.
+
+## Ne yapmalı?
+
+1. **Sürümü belirleyin.** Movable Type, Movable Type Premium ve varsa Cloud Edition kurulumunuzun tam sürümünü öğrenin. EOL bir sürümdeyseniz bunu da kayda geçirin.
+2. **Düzeltilmiş sürüme geçin.** Movable Type 9.3.2, 9.0.12 veya 8.8.8; Premium 9.3.2, 9.0.12 veya 2.20. Cloud Edition kullanıyorsanız 1 Aralık 2026 güncellemesinin uygulandığını doğrulayın.
+3. **Yama uygulanana kadar `mt-wizard.cgi` dosyasını silin.** JVN’in önerdiği geçici önlem bu. Dosyayı yalnızca erişimi engellemekle bırakmayın; mümkünse kaldırın.
+4. **Maruziyeti kontrol edin.** Web sunucusu günlüklerinde `mt-wizard.cgi` isteklerini arayın. JVN bir IoC listesi yayımlamadı; bu nedenle şüpheli istekleri tek başına kanıt saymayın, diğer göstergelerle birlikte değerlendirin.
+5. **EOL kurulumları planlayın.** 3.3 ve sonrası EOL ürünler için yama yolu yok; desteklenen sürüme geçiş veya sistemi izole etme gerekiyor.
+
+## Ne yapmamalı?
+
+- “Movable Type’ın her sürümü aynı şekilde etkileniyor” — JVN, düzeltilmiş sürümleri ve EOL kapsamını ayrı ayrı listeliyor.
+- “Cloud Edition etkilenmez” — JVN, Cloud Edition’ın da etkilendiğini ve 1 Aralık güncellemesiyle düzeltildiğini söylüyor.
+- “Yönetim paneline giriş gerekir” — uyarı, `mt-wizard.cgi` üzerinden kimlik doğrulamasız saldırıyı tarif ediyor.
+- “KEV’de olmadığı için istismar yok” — JVN istismar gözlemlendiğini söylüyor. KEV kaydı ayrı bir gösterge; yokluğu saldırı olmadığı anlamına gelmez.
+- “`mt-wizard.cgi` erişimini engellemek yeterli” — JVN’in önerisi dosyayı silmek. Erişim engeli yanlış yapılandırılırsa yolu açık bırakabilir.
+- “Sadece eklentileri güncellemek yeterli” — düzeltme çekirdek Movable Type paketinde.
+
+## Durum
+
+3 Aralık 2026 itibarıyla düzeltilmiş sürümler ve JVN’in geçici önlemi mevcut. JVN istismarın gözlemlendiğini bildiriyor; CISA KEV kataloğunun 30 Kasım 2026 sürümünde kayıt yok. `mt-wizard.cgi` ağdan erişilebilir durumdaysa öncelik, sürüm yükseltmesi veya dosyanın kaldırılması.
+
+## Bu seriden
+
+- [WordPress 7.1.5 güvenlik sürümü](/blog/wordpress-7-1-5-security-release)
+- [Drupal installer CVE-2026-132165](/blog/drupal-installer-cve-2026-132165)
+- [Rejetto HFS CVE-2026-61500](/blog/rejetto-hfs-cve-2026-61500)
+
+## Kaynaklar
+
+- [JVN: Movable Type OS command injection](https://jvn.jp/en/jp/JVN73624238/)
+- [NVD: CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615)
+- [CVE Record: CVE-2026-125615](https://cve.org/CVERecord/?id=CVE-2026-125615)
+- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
+
+---
+
 # NFS2ROOT (CVE-2026-99362): Linux nfsd’de kimlik doğrulamasız heap taşması
 
 - Kaynak: https://fosstr.com/blog/nfs2root-cve-2026-99362/
@@ -109,6 +422,84 @@ Aynı gün yayımlanan diğer `nfsd` düzeltmeleri aynı saldırı yüzeyini gö
 - [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 - [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
 - [Linux stable fix commit](https://git.kernel.org/stable/c/1a5a227bca6a8a9f9d31230697aeb84c62a21da6)
+
+---
+
+# Synology MailPlus Server CVE-2026-13136: CVSS 10.0 yetkilendirme hatası
+
+- Kaynak: https://fosstr.com/blog/synology-mailplus-cve-2026-13136/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, cve, synology, mailplus, authorization
+- Özet: Synology MailPlus Server’daki yetkilendirme hatası, uzak saldırganın DSM’de rastgele dosya okumasına, yazmasına ve hizmet dışı bırakmasına yol açıyor. CVE-2026-13136 düzeltmeleri.
+
+Synology’nin **SA_26_11** güvenlik danışması 3 Aralık 2026’da güncellendi. Öne çıkan kayıt **CVE-2026-13136**: MailPlus Server’daki yanlış yetkilendirme, uzak bir saldırganın DSM içinde rastgele dosya okumasına, yazmasına ve hizmet dışı bırakma saldırısı yapmasına imkân veriyor. Synology’nin CVSS 3.1 skoru **10.0**.
+
+Bu, “tüm Synology NAS’lar uzaktan ele geçirilebilir” demek değil. Sorun MailPlus Server paketinde ve düzeltilmiş paket sürümüne geçilerek kapatılıyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış bilgi |
+|---|---|
+| Kimlik | `CVE-2026-13136`; Synology SA_26_11 |
+| Tür | Yanlış yetkilendirme (CWE-863) |
+| Etkilenen | MailPlus Server, `4.0.1-21663` ve `4.0.1-31663` öncesi sürümler |
+| Ön koşul | MailPlus Server’a ağdan erişim; kimlik doğrulama gerekmiyor |
+| Etki | DSM’de rastgele dosya okuma/yazma ve hizmet dışı bırakma |
+| Skor | Synology CVSS 3.1 **10.0 Critical**; NVD durumu `Awaiting Analysis` |
+| Düzeltme | DSM 7.3: `4.0.1-31663`; DSM 7.2.2/7.2.1: `4.0.1-21663` ve sonrası |
+| Geçici önlem | Synology danışmasında yok |
+| İstismar / KEV | Birincil kaynaklarda aktif istismar bildirimi yok; 30 Kasım 2026 KEV JSON’unda kayıt yok |
+
+![MailPlus Server yetkilendirme hatası](/diagrams/synology-mailplus-cve-2026-13136.svg)
+
+## Teknik görünüm
+
+Synology’nin danışması hatayı “remote service içinde incorrect authorization” olarak tanımlıyor. CVSS vektörü `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`: ağdan erişim, düşük karmaşıklık, kimlik doğrulama ve kullanıcı etkileşimi yok, kapsam değişiyor, gizlilik/bütünlük/erişilebilirlik etkisi yüksek.
+
+Bu vektörün pratik anlamı:
+
+1. **Saldırganın MailPlus hesabı olması gerekmiyor.** `PR:N`, kimlik doğrulama ön koşulu olmadığını gösteriyor.
+2. **Etki DSM’ye taşıyor.** `S:C` ve dosya okuma/yazma etkisi, MailPlus Server sürecinin ötesine geçen bir sonuç tarif ediyor.
+3. **Hizmet dışı bırakma da kapsamda.** Synology yalnızca dosya erişiminden değil, DoS etkisinden de söz ediyor.
+4. **Ayrıntı seviyesi sınırlı.** Danışma, hatalı yetkilendirmenin tam kod yolunu veya bir PoC’yi yayımlamıyor.
+
+NVD kaydı 3 Aralık 2026’da `Awaiting Analysis` durumunda; `10.0` skoru Synology’nin CNA değerlendirmesinden geliyor. Aynı danışmada `CVE-2025-15660` (CVSS 9.6, CWE-338) ve `CVE-2026-13135` de listeleniyor; bu yazı `CVE-2026-13136` üzerine odaklanıyor.
+
+## Ne yapmalı?
+
+1. **Paket sürümünü kontrol edin.** DSM Paket Merkezi’nde MailPlus Server’ın yüklü sürümünü doğrulayın. `4.0.1-21663` veya `4.0.1-31663` öncesi bir sürüm etkilenen kapsamda.
+2. **DSM dalınıza uygun düzeltmeye geçin.** DSM 7.3 için `4.0.1-31663` veya sonrası; DSM 7.2.2/7.2.1 için `4.0.1-21663` veya sonrası.
+3. **DSM güncellemesini tek başına yeterli sanmayın.** Düzeltme MailPlus Server paketinde; Paket Merkezi’nden paket güncellemesini de uygulayın.
+4. **Maruziyeti azaltın.** MailPlus Server’ın yönetim ve web arayüzlerini güvenilir ağlarla sınırlayın; doğrudan internet erişimi gerekiyorsa ters proxy, erişim kontrolü ve güncel yapılandırma kullanın.
+5. **Yedek alın.** Paket yükseltmesinden önce DSM yapılandırmasını ve MailPlus verisini doğrulanmış bir yedekle koruyun.
+
+## Ne yapmamalı?
+
+- “DSM çekirdeğinde uzaktan kod çalıştırma var” — sorun MailPlus Server paketindeki yetkilendirme hatası.
+- “CVSS 10.0 tüm DSM kurulumlarını kapsıyor” — etki MailPlus Server çalışan ve erişilebilir sistemlerle sınırlı.
+- “Sadece yerel ağdan saldırılabilir” — CVSS vektörü `AV:N`, yani ağdan erişim gerekiyor; güvenilir ağ varsayımı yapılmamalı.
+- “Yama beklerken Synology’nin geçici çözümü var” — danışmada geçici önlem listelenmiyor.
+- “KEV’de yok, o yüzden istismar edilmiyor” — KEV yokluğu istismar olmadığını kanıtlamaz; birincil kaynaklarda aktif istismar bildirimi de yok.
+- “NAS’ı internete açmak sorun değil” — MailPlus arayüzünü gereksiz yere dışarı açmak saldırı yüzeyini büyütür.
+
+## Durum
+
+3 Aralık 2026 itibarıyla Synology düzeltilmiş MailPlus Server paketlerini yayımladı. NVD kaydı `Awaiting Analysis`; skor Synology’den. Danışmada geçici önlem ve aktif istismar bildirimi yok, KEV kaydı da yok. MailPlus Server çalıştıran sistemlerde öncelik, doğru DSM dalına karşılık gelen paket sürümüne geçmek ve arayüz maruziyetini azaltmak.
+
+## Bu seriden
+
+- [Synology DSM CVE-2024-10441](/blog/synology-dsm-cve-2024-10441)
+- [NFS2ROOT CVE-2026-99362](/blog/nfs2root-cve-2026-99362)
+- [nginx2root CVE-2026-123007](/blog/nginx2root-cve-2026-123007)
+
+## Kaynaklar
+
+- [Synology Security Advisory SA_26_11](https://www.synology.com/en-global/security/advisory/Synology_SA_26_11)
+- [NVD: CVE-2026-13136](https://nvd.nist.gov/vuln/detail/CVE-2026-13136)
+- [CVE Record: CVE-2026-13136](https://cve.org/CVERecord/?id=CVE-2026-13136)
+- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)
 
 ---
 
