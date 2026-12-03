@@ -21,9 +21,7 @@ In December 2023 at the office someone said "let's buy a Christmas tree". I said
 
 An interactive, customizable Christmas tree rendered in terminal or a window. Colors, ornaments, star — all yours.
 
-![The lit Christmas tree displayed by tree.py](/images/tree-py/tree.webp)
-
-![A larger view of the tree.py Christmas tree](/images/tree-py/treeq.webp)
+![Screenshot of tree.py running on the desktop with its lights and snow](/images/tree-py/tree-py-desktop.webp)
 
 ## Install
 

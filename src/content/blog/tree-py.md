@@ -20,9 +20,7 @@ Noel zamanı geldi ve masaüstüne biraz renk mi istiyorsun? `tree.py` ile Pytho
 
 Terminal veya pencere içinde gösterilen, özelleştirilebilir bir Noel ağacı. Renkler, süsler, yıldız — hepsi senin elinde.
 
-![tree.py tarafından gösterilen ışıklı Noel ağacı](/images/tree-py/tree.webp)
-
-![tree.py ağacının daha büyük görünümü](/images/tree-py/treeq.webp)
+![tree.py’nin masaüstünde ışıkları ve karıyla çalışırken ekran görüntüsü](/images/tree-py/tree-py-desktop.webp)
 
 ## Kurulum
 
