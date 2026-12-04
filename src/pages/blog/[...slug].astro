@@ -4,7 +4,7 @@ import BlogPost from '../../layouts/BlogPost.astro';
 import { SITE_URL } from '../../consts';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog', (post) => post.data.type === 'post');
+	const posts = await getCollection('blog', (post) => !post.data.draft && post.data.type === 'post');
 	return posts.map((post) => ({
 		params: { slug: post.id },
 		props: post,
@@ -14,7 +14,7 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
-const enPosts = await getCollection('blogEn', (p) => p.data.type === 'post');
+const enPosts = await getCollection('blogEn', (p) => !p.data.draft && p.data.type === 'post');
 const hasEn = enPosts.some((p) => p.id === post.id);
 const trHref = `${SITE_URL}/blog/${post.id}/`;
 const enHref = `${SITE_URL}/en/blog/${post.id}/`;

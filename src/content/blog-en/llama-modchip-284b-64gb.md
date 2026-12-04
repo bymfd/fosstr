@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'llama-modchip: run a 284B model on 64 GB RAM without a GPU'
 description: 'DeepSeek-V4-Flash 284B won’t fit in 64 GB DDR5? llama-modchip claims 1.71 bpw quantization down to ~56 GB: ~9–14 tok/s, no swap.'
 pubDate: '2026-11-09'

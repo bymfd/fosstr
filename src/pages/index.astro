@@ -9,14 +9,14 @@ import Section from '../components/Section.astro';
 import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../consts';
 import { buildAlternates } from '../i18n';
 
-const posts = (await getCollection('blog', (post) => post.data.type === 'post'))
+const posts = (await getCollection('blog', (post) => !post.data.draft && post.data.type === 'post'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 5);
-const postCount = (await getCollection('blog', (post) => post.data.type === 'post')).length;
-const projects = (await getCollection('blog', (post) => post.data.type === 'project'))
+const postCount = (await getCollection('blog', (post) => !post.data.draft && post.data.type === 'post')).length;
+const projects = (await getCollection('blog', (post) => !post.data.draft && post.data.type === 'project'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 4);
-const projectCount = (await getCollection('blog', (post) => post.data.type === 'project')).length;
+const projectCount = (await getCollection('blog', (post) => !post.data.draft && post.data.type === 'project')).length;
 
 const { alternates, xDefault } = buildAlternates('/', Astro.site);
 const jsonLd = [
@@ -32,7 +32,7 @@ const jsonLd = [
 		'@context': 'https://schema.org',
 		'@type': 'Person',
 		name: SITE_AUTHOR,
-		url: SITE_URL,
+		url: `${SITE_URL}/about/`,
 		sameAs: ['https://github.com/bymfd'],
 	},
 ];

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'Old Bitly links in Burger King and McDonald’s tweets were hijacked'
 description: 'On November 15, 2026, back-halves of old bit.ly URLs were re-registered. 2011 tweets pointed to Nazi camp and 9/11 pages; Bitly confirmed the issue and suspended accounts.'
 pubDate: '2026-11-16'

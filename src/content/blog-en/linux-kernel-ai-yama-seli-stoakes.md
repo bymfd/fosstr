@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'AI patch flood in the Linux kernel: Lorenzo Stoakes steps back from some review roles'
 description: 'Linux MM expert Lorenzo Stoakes stepped down from core/reclaim/Rust/THP/misc review duties amid an influx of AI-generated patches—highlighting a bottleneck in the kernel’s development model.'
 pubDate: '2026-11-12'

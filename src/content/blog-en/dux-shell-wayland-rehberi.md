@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'Dux Shell: unify a fragmented Wayland setup into one package'
 description: 'Tired of assembling panel, launcher, lock screen, and notifications piece by piece on Wayland? A Dux Shell guide: setup with niri, Hyprland, and Sway, v2.1 highlights, pros and cons.'
 pubDate: '2026-11-09'

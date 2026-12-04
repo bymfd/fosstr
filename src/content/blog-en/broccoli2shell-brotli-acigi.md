@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'Broccoli2Shell: Brotli decoder bug hits Node.js, Python, and 20+ projects'
 description: 'CVE-2026-111497, an out-of-bounds write in Google’s Brotli C decoder that lingered for months. Node.js, Python, and 20+ projects carrying embedded copies were affected.'
 pubDate: '2026-10-26'

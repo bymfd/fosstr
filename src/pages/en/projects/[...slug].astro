@@ -4,7 +4,7 @@ import BlogPost from '../../../layouts/BlogPost.astro';
 import { SITE_URL } from '../../../consts';
 
 export async function getStaticPaths() {
-	const projects = await getCollection('projectsEn', (post) => post.data.type === 'project');
+	const projects = await getCollection('projectsEn', (post) => !post.data.draft && post.data.type === 'project');
 	return projects.map((project) => ({
 		params: { slug: project.id },
 		props: project,

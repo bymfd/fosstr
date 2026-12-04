@@ -8,7 +8,7 @@ import { SITE_TITLE } from '../../../consts';
 import { slugify } from '../../../utils';
 
 export async function getStaticPaths() {
-	const entries = await getCollection('blog');
+	const entries = await getCollection('blog', (post) => !post.data.draft);
 	const byTag = new Map<string, string[]>();
 
 	for (const post of entries) {
@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 		}
 	}
 
-	return [...byTag.entries()].map(([tag, ids]) => ({
+	return [...byTag.entries()].filter(([, ids]) => ids.length >= 3).map(([tag, ids]) => ({
 		params: { tag: slugify(tag) },
 		props: { tag, ids },
 	}));
@@ -28,7 +28,7 @@ export async function getStaticPaths() {
 type Props = { tag: string; ids: string[] };
 
 const { tag, ids } = Astro.props;
-const entries = (await getCollection('blog'))
+const entries = (await getCollection('blog', (post) => !post.data.draft))
 	.filter((post) => ids.includes(post.id))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 

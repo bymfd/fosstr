@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'NTP was unsigned for 40 years: Meta makes time verifiable with nts.meta.com'
 description: 'Meta added RFC 8915 NTS support to its public time service. Time packets can now be authenticated; servers are stateless. Delay attacks and mobile clients remain open challenges.'
 pubDate: '2026-11-12'

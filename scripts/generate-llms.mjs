@@ -57,6 +57,7 @@ const entries = fs
 		return {
 			id,
 			type,
+			draft: data.draft === 'true',
 			title: data.title ?? id,
 			description: data.description ?? '',
 			pubDate: data.pubDate ?? '',
@@ -69,18 +70,19 @@ const entries = fs
 	})
 	.sort((a, b) => (a.pubDate < b.pubDate ? 1 : a.pubDate > b.pubDate ? -1 : a.id.localeCompare(b.id)));
 
-const posts = entries.filter((e) => e.type === 'post');
-const projects = entries.filter((e) => e.type === 'project');
+const publishedEntries = entries.filter((entry) => !entry.draft);
+const posts = publishedEntries.filter((e) => e.type === 'post');
+const projects = publishedEntries.filter((e) => e.type === 'project');
 
 const tagCounts = new Map();
-for (const entry of entries) {
+for (const entry of publishedEntries) {
 	for (const tag of entry.tags) {
 		tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
 	}
 }
-const tags = [...tagCounts.entries()].sort(
-	(a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
-);
+const tags = [...tagCounts.entries()]
+	.filter(([, count]) => count >= 3)
+	.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
 const llmsTxt = [
 	'# fosstr',
@@ -137,7 +139,7 @@ const llmsFullTxt = [
 	'',
 	'---',
 	'',
-	...entries.map((p) =>
+	...publishedEntries.map((p) =>
 		[
 			`# ${p.title}`,
 			'',

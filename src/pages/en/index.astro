@@ -10,19 +10,19 @@ import { SITE_AUTHOR, SITE_TITLE, SITE_URL } from '../../consts';
 import { buildAlternates } from '../../i18n';
 
 const description = 'Turkish and English notes on cybersecurity, CVE analysis, open-source tools and systems programming.';
-const posts = (await getCollection('blog', (post) => post.data.type === 'post'))
+const posts = (await getCollection('blogEn', (post) => !post.data.draft && post.data.type === 'post'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 5);
-const postCount = (await getCollection('blog', (post) => post.data.type === 'post')).length;
-const projects = (await getCollection('projectsEn', (post) => post.data.type === 'project'))
+const postCount = (await getCollection('blogEn', (post) => !post.data.draft && post.data.type === 'post')).length;
+const projects = (await getCollection('projectsEn', (post) => !post.data.draft && post.data.type === 'project'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 4);
-const projectCount = (await getCollection('projectsEn', (post) => post.data.type === 'project')).length;
+const projectCount = (await getCollection('projectsEn', (post) => !post.data.draft && post.data.type === 'project')).length;
 const { alternates, xDefault } = buildAlternates('/en/', Astro.site);
 
 const jsonLd = [
 	{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_TITLE, url: `${SITE_URL}/en/`, description, inLanguage: 'en' },
-	{ '@context': 'https://schema.org', '@type': 'Person', name: SITE_AUTHOR, url: SITE_URL, sameAs: ['https://github.com/bymfd'] },
+	{ '@context': 'https://schema.org', '@type': 'Person', name: SITE_AUTHOR, url: `${SITE_URL}/en/about/`, sameAs: ['https://github.com/bymfd'] },
 ];
 ---
 
@@ -56,11 +56,10 @@ const jsonLd = [
 				<Section label="Posts" id="posts">
 					<ul class="divide-y divide-line">
 						{posts.map((post) => (
-							<PostRow href={`/blog/${post.id}/`} title={post.data.title} description={post.data.description} date={post.data.pubDate} />
+							<PostRow href={`/en/blog/${post.id}/`} title={post.data.title} description={post.data.description} date={post.data.pubDate} />
 						))}
 					</ul>
 					<a href="/en/blog/" class="link-accent mt-4 inline-flex">All posts ({postCount}) <span aria-hidden="true">→</span></a>
-					<p class="t-sm mt-2 text-faint">Posts are currently in Turkish; English posts will be added over time.</p>
 				</Section>
 
 				<Section label="Projects" id="projects" contentClass="lg:py-10 pb-10 pt-6">

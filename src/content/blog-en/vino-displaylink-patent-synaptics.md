@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'Vino: how Synaptics patent letters shut down an open-source DisplayLink driver'
 description: 'The Rust-based open-source Vino driver for DisplayLink DL3 was taken down from GitHub after Synaptics patent letters. Timeline, legal debate, and implications for Linux users.'
 pubDate: '2026-11-11'

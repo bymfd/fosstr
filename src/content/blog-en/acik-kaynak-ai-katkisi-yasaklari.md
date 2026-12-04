@@ -1,4 +1,5 @@
 ---
+draft: true
 title: '22 open-source projects that reject AI contributions: reasons and consequences'
 description: 'From immich to QEMU, Zig to Gentoo, 22 projects ban AI-generated contributions. Common themes in their policies, motivations, and practical implications for contributors.'
 pubDate: '2026-11-11'

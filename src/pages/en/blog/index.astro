@@ -7,7 +7,7 @@ import PostRow from '../../../components/PostRow.astro';
 import { SITE_TITLE } from '../../../consts';
 import { buildAlternates } from '../../../i18n';
 
-const posts = (await getCollection('blogEn', (post) => post.data.type === 'post')).sort(
+const posts = (await getCollection('blogEn', (post) => !post.data.draft && post.data.type === 'post')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const title = `Posts | ${SITE_TITLE}`;

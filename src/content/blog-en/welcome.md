@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'fosstr: in-depth writing on software, cybersecurity, and systems programming'
 description: 'Technical analysis, security vulnerabilities, kernel development, and AI tooling experiences: every post focused on problems and solutions, without clichés.'
 pubDate: '2026-09-09'

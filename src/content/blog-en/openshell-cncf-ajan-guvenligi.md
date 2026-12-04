@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'OpenShell: NVIDIA’s agent sandbox moves to the CNCF'
 description: 'NVIDIA donated OpenShell—policy-constrained runtime for autonomous AI agents—to the CNCF Sandbox. Kernel-level isolation, Cedar policies, and setup overview.'
 pubDate: '2026-11-11'

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'XRAID: declustered parity RAID embedded in XFS'
 description: 'Christoph Hellwig unveiled XRAID for zoned XFS. Parity RAID applies only to file data; metadata stays on existing MD RAID. Writes can be up to 20x faster than mdraid.'
 pubDate: '2026-11-16'

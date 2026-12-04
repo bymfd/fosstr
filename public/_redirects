@@ -10,3 +10,45 @@
 
 /it-tools/* / 301
 /cdn-cgi/l/email-protection / 301
+
+# Drafted English summaries redirect to the full Turkish analysis
+/en/blog/acik-kaynak-ai-katkisi-yasaklari /blog/acik-kaynak-ai-katkisi-yasaklari/ 301
+/en/blog/acik-kaynak-ai-katkisi-yasaklari/ /blog/acik-kaynak-ai-katkisi-yasaklari/ 301
+/en/blog/eylul-2026-siber-guvenlik-analizi /blog/eylul-2026-siber-guvenlik-analizi/ 301
+/en/blog/eylul-2026-siber-guvenlik-analizi/ /blog/eylul-2026-siber-guvenlik-analizi/ 301
+/en/blog/hn-bulteni-ekim-2026 /blog/hn-bulteni-ekim-2026/ 301
+/en/blog/hn-bulteni-ekim-2026/ /blog/hn-bulteni-ekim-2026/ 301
+/en/blog/haftanin-8-teknoloji-haberi /blog/haftanin-8-teknoloji-haberi/ 301
+/en/blog/haftanin-8-teknoloji-haberi/ /blog/haftanin-8-teknoloji-haberi/ 301
+/en/blog/broccoli2shell-brotli-acigi /blog/broccoli2shell-brotli-acigi/ 301
+/en/blog/broccoli2shell-brotli-acigi/ /blog/broccoli2shell-brotli-acigi/ 301
+/en/blog/iphone-duo-jailbreak-crackgate /blog/iphone-duo-jailbreak-crackgate/ 301
+/en/blog/iphone-duo-jailbreak-crackgate/ /blog/iphone-duo-jailbreak-crackgate/ 301
+/en/blog/meta-nts-dogrulanabilir-saat /blog/meta-nts-dogrulanabilir-saat/ 301
+/en/blog/meta-nts-dogrulanabilir-saat/ /blog/meta-nts-dogrulanabilir-saat/ 301
+/en/blog/linux-kernel-ai-yama-seli-stoakes /blog/linux-kernel-ai-yama-seli-stoakes/ 301
+/en/blog/linux-kernel-ai-yama-seli-stoakes/ /blog/linux-kernel-ai-yama-seli-stoakes/ 301
+/en/blog/vino-displaylink-patent-synaptics /blog/vino-displaylink-patent-synaptics/ 301
+/en/blog/vino-displaylink-patent-synaptics/ /blog/vino-displaylink-patent-synaptics/ 301
+/en/blog/llama-modchip-284b-64gb /blog/llama-modchip-284b-64gb/ 301
+/en/blog/llama-modchip-284b-64gb/ /blog/llama-modchip-284b-64gb/ 301
+/en/blog/openshell-cncf-ajan-guvenligi /blog/openshell-cncf-ajan-guvenligi/ 301
+/en/blog/openshell-cncf-ajan-guvenligi/ /blog/openshell-cncf-ajan-guvenligi/ 301
+/en/blog/cairn-otonom-ai-saldirilari /blog/cairn-otonom-ai-saldirilari/ 301
+/en/blog/cairn-otonom-ai-saldirilari/ /blog/cairn-otonom-ai-saldirilari/ 301
+/en/blog/dux-shell-wayland-rehberi /blog/dux-shell-wayland-rehberi/ 301
+/en/blog/dux-shell-wayland-rehberi/ /blog/dux-shell-wayland-rehberi/ 301
+/en/blog/bitly-eski-linklerin-ele-gecirilmesi /blog/bitly-eski-linklerin-ele-gecirilmesi/ 301
+/en/blog/bitly-eski-linklerin-ele-gecirilmesi/ /blog/bitly-eski-linklerin-ele-gecirilmesi/ 301
+/en/blog/xraid-xfs-declustered-raid /blog/xraid-xfs-declustered-raid/ 301
+/en/blog/xraid-xfs-declustered-raid/ /blog/xraid-xfs-declustered-raid/ 301
+/en/blog/gpustack-cve-2026-102895 /blog/gpustack-cve-2026-102895/ 301
+/en/blog/gpustack-cve-2026-102895/ /blog/gpustack-cve-2026-102895/ 301
+/en/blog/apache-mod-http2-cve-2026-119618 /blog/apache-mod-http2-cve-2026-119618/ 301
+/en/blog/apache-mod-http2-cve-2026-119618/ /blog/apache-mod-http2-cve-2026-119618/ 301
+
+# Placeholder welcome posts
+/blog/welcome /blog/ 301
+/blog/welcome/ /blog/ 301
+/en/blog/welcome /en/blog/ 301
+/en/blog/welcome/ /en/blog/ 301

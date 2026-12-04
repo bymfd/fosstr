@@ -10,6 +10,7 @@ const schema = ({ image }: { image: any }) =>
 		updatedDate: z.coerce.date().optional(),
 		heroImage: z.optional(image()),
 		tags: z.array(z.string()).optional(),
+		draft: z.boolean().optional(),
 		type: z.enum(['post', 'project']).default('post'),
 		repo: z.string().url().optional(),
 		translationOf: z.string().optional(),

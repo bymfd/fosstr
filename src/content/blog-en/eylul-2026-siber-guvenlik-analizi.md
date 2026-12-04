@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'September 2026 Cybersecurity Analysis: FBI hacked, AI agents attacked, 284M patient records leaked'
 description: 'A detailed analysis of the most critical cybersecurity events of the month: AI-driven attacks, espionage campaigns, and major data breaches.'
 pubDate: '2026-09-12'

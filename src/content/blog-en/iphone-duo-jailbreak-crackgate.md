@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'iPhone Duo “cracked” twice on day one: screen crack reports and a jailbreak demo'
 description: 'On launch day, Calif demoed a jailbreak on iPhone Duo while screen cracks were reported (“Crackgate”). What iOS 27.x patches and iFixit’s hinge analysis imply.'
 pubDate: '2026-10-26'

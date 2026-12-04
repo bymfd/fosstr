@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'Cairn and CL-STA-1238: autonomous AI attacks on 19 organizations'
 description: 'Unit 42 reports that China-linked CL-STA-1238 combined the open-source Cairn framework with Zhipu GLM and DeepSeek to run 25 autonomous operations. Unauthorized access was confirmed at 10 organizations.'
 pubDate: '2026-11-16'
