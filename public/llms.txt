@@ -17,6 +17,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Yazılar
 
+- [Acronis Backup eklentilerinde yetkilendirme hatası: CVE-2026-87887 KEV'de](https://fosstr.com/blog/acronis-backup-cve-2026-87887/) — CISA, Acronis Backup cPanel/WHM ve Plesk eklentilerindeki CVE-2026-87887 için aktif istismar kanıtı gördü. Etkilenen sürümler, yamalar ve doğrulanmış sınırlar.
 - [Apache Struts S2-081 (CVE-2026-133637): Bean Validation mesajından RCE](https://fosstr.com/blog/apache-struts-cve-2026-133637/) — Bean Validation plugin’i kullanan Struts uygulamalarında, gönderilen değeri taşıyan doğrulama mesajı ifade olarak değerlendirilebiliyor. CVE-2026-133637 ve düzeltmeler.
 - [Apache TinkerPop CVE-2026-134067: HTTP üzerinden authorizer atlatma](https://fosstr.com/blog/apache-tinkerpop-cve-2026-134067/) — Gremlin Server’da kimlik doğrulamasız bir HTTP isteği, belirli yapılandırmalarda yetkilendirmeyi atlatabiliyor. CVE-2026-134067 etkisi, koşulları ve düzeltmeleri.
 - [Langflow CVE-2026-115550 ve CVE-2026-115555: kimlik doğrulamalı RCE, 1.13.1 düzeltmesi](https://fosstr.com/blog/langflow-cve-2026-115550-115555/) — IBM Langflow OSS’te iki kod çalıştırma açığı: AST sandbox kaçışı ve rastgele Python modülü içe aktarma. CVE-2026-115550, CVE-2026-115555 ve 1.13.1 düzeltmesi.
@@ -110,21 +111,21 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 74 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 57 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 21 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 75 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 58 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 22 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 19 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
 - [apache](https://fosstr.com/blog/tags/apache/) — 5 içerik
 - [kernel](https://fosstr.com/blog/tags/kernel/) — 5 içerik
+- [authorization](https://fosstr.com/blog/tags/authorization/) — 4 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 4 içerik
 - [deserialization](https://fosstr.com/blog/tags/deserialization/) — 4 içerik
 - [llm](https://fosstr.com/blog/tags/llm/) — 4 içerik
 - [wordpress](https://fosstr.com/blog/tags/wordpress/) — 4 içerik
 - [authentication-bypass](https://fosstr.com/blog/tags/authentication-bypass/) — 3 içerik
-- [authorization](https://fosstr.com/blog/tags/authorization/) — 3 içerik
 - [cms](https://fosstr.com/blog/tags/cms/) — 3 içerik
 - [github](https://fosstr.com/blog/tags/github/) — 3 içerik
 - [ios](https://fosstr.com/blog/tags/ios/) — 3 içerik
@@ -162,6 +163,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [windows](https://fosstr.com/blog/tags/windows/) — 2 içerik
 - [zero-day](https://fosstr.com/blog/tags/zero-day/) — 2 içerik
 - [account-takeover](https://fosstr.com/blog/tags/account-takeover/) — 1 içerik
+- [acronis](https://fosstr.com/blog/tags/acronis/) — 1 içerik
 - [advisory](https://fosstr.com/blog/tags/advisory/) — 1 içerik
 - [ai-agents](https://fosstr.com/blog/tags/ai-agents/) — 1 içerik
 - [airwave](https://fosstr.com/blog/tags/airwave/) — 1 içerik
@@ -179,6 +181,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [automation](https://fosstr.com/blog/tags/automation/) — 1 içerik
 - [axis](https://fosstr.com/blog/tags/axis/) — 1 içerik
 - [axum](https://fosstr.com/blog/tags/axum/) — 1 içerik
+- [backup](https://fosstr.com/blog/tags/backup/) — 1 içerik
 - [bash](https://fosstr.com/blog/tags/bash/) — 1 içerik
 - [bisiklet](https://fosstr.com/blog/tags/bisiklet/) — 1 içerik
 - [bitly](https://fosstr.com/blog/tags/bitly/) — 1 içerik
