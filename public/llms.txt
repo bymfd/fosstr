@@ -23,6 +23,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [Langflow CVE-2026-115550 ve CVE-2026-115555: kimlik doğrulamalı RCE, 1.13.1 düzeltmesi](https://fosstr.com/blog/langflow-cve-2026-115550-115555/) — IBM Langflow OSS’te iki kod çalıştırma açığı: AST sandbox kaçışı ve rastgele Python modülü içe aktarma. CVE-2026-115550, CVE-2026-115555 ve 1.13.1 düzeltmesi.
 - [Movable Type CVE-2026-125615: mt-wizard.cgi üzerinden kimlik doğrulamasız OS komut çalıştırma](https://fosstr.com/blog/movable-type-cve-2026-125615/) — Movable Type’ta mt-wizard.cgi’ye gönderilen özel istek, OS komut çalıştırmaya yol açıyor. CVE-2026-125615 için etkilenen sürümler, düzeltmeler ve geçici önlem.
 - [NFS2ROOT (CVE-2026-99362): Linux nfsd’de kimlik doğrulamasız heap taşması](https://fosstr.com/blog/nfs2root-cve-2026-99362/) — Linux NFS sunucusu nfsd’de SEQUENCE yanıtındaki sınır hatası, NFSv4.1/4.2 açık sistemlerde uzak bellek bozulmasına yol açıyor. CVE-2026-99362, düzeltme sürümleri ve geçici önlemler.
+- [PingIDM iki açık: CVE-2026-80325/80326 KEV'de, yama tek başına yetmiyor](https://fosstr.com/blog/pingidm-cve-2026-80325-80326/) — Ping Identity, PingIDM için iki 9.3 CVSS v4.0 açığı yayımladı. Her ikisi de kimlik doğrulamalı; CISA KEV'e eklendi ve yükseltme sonrası yapılandırma güncellemesi gerekiyor.
 - [Synology MailPlus Server CVE-2026-13136: CVSS 10.0 yetkilendirme hatası](https://fosstr.com/blog/synology-mailplus-cve-2026-13136/) — Synology MailPlus Server’daki yetkilendirme hatası, uzak saldırganın DSM’de rastgele dosya okumasına, yazmasına ve hizmet dışı bırakmasına yol açıyor. CVE-2026-13136 düzeltmeleri.
 - [HPE Networking Central COP CVE-2026-137289: deserialization ile kimlik doğrulama atlatma](https://fosstr.com/blog/hpe-networking-central-cop-cve-2026-137289/) — COP 2.5.8.12 ve altı, 2.5.8.13 yaması, HPE CNA 9.8 CVSS 3.1, API deserialization zinciri, KEV durumu ve sertleştirme adımları.
 - [Laravel Rust beta: Laravel felsefesi Rust’ta, 18× throughput’un bedeli ne?](https://fosstr.com/blog/laravel-rust-beta/) — Laravel Rust 1 Aralık 2026’da beta çıktı. Axum/Tokio mimarisi, compile-time model ve validation, durable workflow, kurulum ve 18× benchmark’ın sınırları.
@@ -110,9 +111,9 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 75 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 58 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 22 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 76 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 59 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 23 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 19 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
