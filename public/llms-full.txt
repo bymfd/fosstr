@@ -13,6 +13,77 @@ Bu dosya sitedeki tüm yazıların ve proje tanıtımlarının tam metnini, her 
 
 ---
 
+# Cisco Secure Email Gateway kod enjeksiyonu: CVE-2026-131530 KEV kataloğunda
+
+- Kaynak: https://fosstr.com/blog/cisco-secure-email-cve-2026-131530/
+- Tür: Yazı
+- Tarih: 2026-12-11
+- Etiketler: security, cisco, email, cve, kev, rce
+- Özet: Cisco, AsyncOS Anti-Spam motorundaki SMTP başlık ayrıştırma açığı için acil güncelleme yayımladı. Kimliği doğrulanmamış saldırgan özel e-postayla root komut çalıştırabilir; KEV due date 12 Aralık 2026.
+
+CISA, **CVE-2026-131530**'u 9 Aralık 2026'da Known Exploited Vulnerabilities kataloğuna ekledi. Cisco, Secure Email Gateway (ESA) üzerindeki AsyncOS Anti-Spam motorunda kimliği doğrulanmamış uzaktan kod enjeksiyonu açığı bildirdi. Saldırgan, özel hazırlanmış SMTP başlıkları içeren bir e-postayı etkilenen cihazdan geçirerek Anti-Spam motorunun ayrıştırma mantığını tetikliyor; başarılı istismarda komutlar işletim sistemi üzerinde *root* ayrıcalığıyla çalışabiliyor. Cisco PSIRT Aralık 2026'da aktif istismarın farkına vardı.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-131530, CWE-95 | Cisco bug: CSCwy13840 |
+| Ürün | Cisco Secure Email Gateway (fiziksel/sanal), Anti-Spam motoru < 3.13.3-118 | Secure Email and Web Manager / Secure Web Appliance etkilenmiyor |
+| Etki | Kimliği doğrulanmamış uzaktan kod enjeksiyonu; root komut çalıştırma | E-posta teslimi üzerinden tetiklenir |
+| CVSS | 3.1: 6.5 Medium, `AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N`, kaynak: Cisco PSIRT | Cisco SIR: Critical (zayıflık zinciri root'a ulaşabiliyor) |
+| SSVC (CISA ADP) | exploitation: active, automatable: yes, technicalImpact: total | KEV kaydıyla tutarlı |
+| Düzeltme | Anti-Spam motoru 3.13.3-118 ve sonrası | `antispamupdate ironport force` veya `antispamupdate multiscan force` |
+| Workaround | Yok | Otomatik güncelleme açıksa ek işlem gerekmeyebilir |
+| KEV | 2026-12-09 eklendi, due 2026-12-12, ransomware: Unknown, forensicTriage: Yes | FCEB ajansları için BOD 26-04 kapsamında |
+| İstismar | Cisco PSIRT: Aralık 2026'da aktif istismar biliniyor; KEV: aktif | Kamuya açık PoC ayrıntısı bu kayıtlarda yok |
+
+![Cisco Secure Email Gateway CVE-2026-131530 saldırı ve düzeltme akışı](/diagrams/cisco-secure-email-cve-2026-131530.svg)
+
+## Teknik görünüm
+
+Zayıflık Anti-Spam motorunun e-posta başlığı ayrıştırma mantığında. Cisco açıklamasına göre SMTP başlıklarının belirli alanlarına gizlenmiş keyfi kod içeren bir e-posta, etkilenen cihazdan geçtiğinde bu ayrıştırma yolunu tetikliyor. Sonuç, alttaki işletim sisteminde *root* ayrıcalığıyla komut çalıştırma. Bu bir "kullanıcı bağlantıya tıkladı" hikâyesi değil; saldırı yüzeyi, cihazın işlediği e-posta akışı ve SMTP başlıkları.
+
+CVSS taban skoru 6.5 Medium görünüyor ama bunu tek başına okumak yanıltıcı. Cisco, danışman notunda SIR'ı Critical olarak atadığını özellikle belirtiyor: tekil zayıflıklar en fazla Medium değerlendirilse de zincir birleştiğinde root ayrıcalık yükseltmesine yol açabiliyor. NVD/CISA ADP SSVC tarafı da `exploitation: active`, `automatable: yes`, `technicalImpact: total` veriyor. KEV'e girmiş, aktif istismarı bilinen ve forensic triage gerektiren bir açıkta "skor düşük" cümlesi önceliği düşürmemeli.
+
+Kapsam nettir: etkilenen ürün Cisco Secure Email Gateway (fiziksel ve sanal), cihaz yapılandırmasından bağımsız, Anti-Spam motoru 3.13.3-118'den eskiyse. Cisco, Secure Email and Web Manager ile Secure Web Appliance'ın etkilenmediğini doğruluyor. Cisco Secure Email Cloud müşterileri için Cisco altyapı tarafında aksiyon aldığını ve sabit sürümün standart güncelleme süreciyle dağıtıldığını söylüyor; yine de bulut müşterileri Cisco'nun iletişimlerini kontrol etmeli.
+
+## Ne yapmalı?
+
+1. **Anti-Spam motor sürümünü kontrol edin.** CLI'da IronPort için `antispamstatus ironport`, Cisco Intelligent Multi-Scan için `antispamstatus multiscan` çalıştırın. 3.13.3-118'den eskiyse savunmasız kabul edin.
+2. **Motoru güncelleyin.** Otomatik güncelleme kapalıysa `antispamupdate ironport force` veya `antispamupdate multiscan force` uygulayın. Bu güncelleme ürün restart'ı gerektirmiyor.
+3. **IoC kontrolü yapın.** `grep "System Security" system_logs` çıktısını inceleyin. "Suspected compromise indicator was found" görürseniz Cisco TAC ile iletişime geçin; cluster varsa her üyeyi kontrol edin.
+4. **Kompromize şüphesinde forensics sırasını koruyun.** Fiziksel cihazda TAC yönlendirmesi izleyin. Sanal cihazda yeniden başlatma/yükseltme öncesi forensics verisini alın; gerekirse yeni VM kurun, motoru güncelleyin, yapılandırmayı yeniden oluşturun ve kimlik bilgileri/kriptografik malzemeyi yenileyin.
+5. **Cluster etkisini düşünün.** Başarılı istismarda SSH anahtarlarına erişilmiş olabilir; tek bir üye kompromize olduysa diğer üyeleri de güvenli duruma döndürmeyi planlayın.
+6. **FCEB iseniz 12 Aralık 2026 tarihini kaçırmayın.** KEV due date 12 Aralık 2026; uygulanan aksiyonu BOD 26-04 kapsamında belgeleyin.
+
+## Ne yapmamalı?
+
+- "CVSS 6.5, kritik değil" demeyin. Cisco SIR Critical, SSVC technicalImpact total ve KEV'de aktif istismar var.
+- "Workaround uygulayıp bekleyelim" demeyin. Cisco workaround olmadığını söylüyor; düzeltme Anti-Spam motor güncellemesi.
+- "Sadece web yönetim arayüzünü kapatmak yeter" demeyin. Tetikleyici e-posta işleme/SMTP başlık ayrıştırma yolu; yönetim arayüzü tek başına kök neden değil.
+- "Cloud müşterisinin yapacağı bir şey yok" demeyin. Cisco altyapıyı koruduğunu söylüyor ama etkilenen bulut müşterileriyle ayrıca iletişime geçti; kendi bildirimlerinizi ve kimlik bilgisi yenileme önerisini kontrol edin.
+- "Ransomware ile kullanıldı" demeyin. KEV alanı Unknown.
+- "Kompromize cihazı hemen reboot edip geçin" demeyin. Cisco, yeniden başlatma/yükseltmenin forensic veriyi yok edebileceğini uyarıyor.
+
+## Durum
+
+11 Aralık 2026 itibarıyla CVE-2026-131530, Cisco advisory, NVD ve CISA KEV kayıtlarıyla doğrulanıyor. Doğrulananlar: etkilenen ürün (ESA, fiziksel/sanal), Anti-Spam < 3.13.3-118, CWE-95, kimliği doğrulanmamış SMTP başlığı üzerinden root komut çalıştırma zinciri, Cisco PSIRT aktif istismar farkındalığı (Aralık 2026), Anti-Spam 3.13.3-118+ düzeltmesi, workaround yokluğu, KEV eklenme 2026-12-09, due 2026-12-12, forensicTriage: Yes, ransomware: Unknown, SSVC `active/automatable/total`. Belirsiz kalanlar: istismarın ölçeği, ilk erişim kampanyalarının ayrıntısı ve bulut dışı ortamlarda kaç cihazın hâlâ eski motor sürümünde olduğu. Bu yazı "hemen motoru güncelleyin ve IoC/log triage yapın" diyor.
+
+## Bu seriden
+
+- [Exchange OWA XSS açığı: CVE-2026-145693 KEV kataloğunda](/blog/exchange-owa-cve-2026-145693)
+- [Acronis Backup eklentilerinde yetkilendirme hatası: CVE-2026-87887 KEV kataloğunda](/blog/acronis-backup-cve-2026-87887)
+- [CISA BOD 26-04: CVSS etiketi yerine SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+
+## Kaynaklar
+
+- [Cisco Security Advisory: cisco-sa-esa-code-inj-8zUTerfW](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW)
+- [CISA KEV Catalog: CVE-2026-131530](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131530)
+- [NVD: CVE-2026-131530](https://nvd.nist.gov/vuln/detail/CVE-2026-131530)
+- [CISA BOD 26-04: Prioritizing Security Updates Based on Risk](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk)
+
+---
+
 # Azure API Management yetki atlatma: CVE-2026-139934 KEV kataloğunda
 
 - Kaynak: https://fosstr.com/blog/azure-apim-cve-2026-139934/
