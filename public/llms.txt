@@ -17,6 +17,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Yazılar
 
+- [Vite dev sunucusunda RCE: CVE-2026-140097 KEV kataloğunda](https://fosstr.com/blog/vite-browser-external-cve-2026-140097/) — Vite'ın ağa açık geliştirme sunucusundaki __vite-browser-external modül enjeksiyonu yerel dosya ifşasına ve sunucu tarafında kod çalıştırmaya yol açıyor. Düzeltme 6.4.6, 7.3.8, 8.1.7, 8.2.5 ve 8.3.7; KEV due date 14 Aralık 2026.
 - [Cisco Secure Email Gateway kod enjeksiyonu: CVE-2026-131530 KEV kataloğunda](https://fosstr.com/blog/cisco-secure-email-cve-2026-131530/) — Cisco, AsyncOS Anti-Spam motorundaki SMTP başlık ayrıştırma açığı için acil güncelleme yayımladı. Kimliği doğrulanmamış saldırgan özel e-postayla root komut çalıştırabilir; KEV due date 12 Aralık 2026.
 - [Azure API Management yetki atlatma: CVE-2026-139934 KEV kataloğunda](https://fosstr.com/blog/azure-apim-cve-2026-139934/) — Microsoft, APIM Classic katmanlarındaki yanlış yetkilendirmeyi 19 Kasım 2026 tarihinde platformda düzeltti. KEV kaydının asıl mesajı: indirilecek yama yok, APIM ve Key Vault sırlarını döndürmek gerekiyor.
 - [Exchange OWA XSS açığı: CVE-2026-145693 KEV kataloğunda, kalıcı yama yok](https://fosstr.com/blog/exchange-owa-cve-2026-145693/) — CISA, Outlook on the web üzerinden oturum içi script çalıştıran Exchange Server açığını KEV kataloğuna ekledi. Kalıcı güncelleme henüz yok; acil hafifletme ve tarayıcı sınırı önemli.
@@ -114,10 +115,10 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 79 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 62 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 26 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 20 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 80 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 63 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 27 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 21 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik

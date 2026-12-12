@@ -13,6 +13,82 @@ Bu dosya sitedeki tüm yazıların ve proje tanıtımlarının tam metnini, her 
 
 ---
 
+# Vite dev sunucusunda RCE: CVE-2026-140097 KEV kataloğunda
+
+- Kaynak: https://fosstr.com/blog/vite-browser-external-cve-2026-140097/
+- Tür: Yazı
+- Tarih: 2026-12-12
+- Etiketler: security, vite, javascript, cve, kev, rce
+- Özet: Vite'ın ağa açık geliştirme sunucusundaki __vite-browser-external modül enjeksiyonu yerel dosya ifşasına ve sunucu tarafında kod çalıştırmaya yol açıyor. Düzeltme 6.4.6, 7.3.8, 8.1.7, 8.2.5 ve 8.3.7; KEV due date 14 Aralık 2026.
+
+CISA, **CVE-2026-140097**'yi 11 Aralık 2026'da Known Exploited Vulnerabilities kataloğuna ekledi. Vite'ın GitHub güvenlik danışmanlığı **GHSA-p4f5-76q4-ffq7**, sorunu `__vite-browser-external` ve `__vite-optional-peer-dep` sanal modüllerinin URL'den türetilen modül kimliğini kaçışsız gömerek uzaktan kod çalıştırmaya izin vermesi olarak tanımlıyor. Kritik nokta kapsam: yalnızca **ağa açık** geliştirme sunucuları etkileniyor. Saldırgan, dev sunucusuna bir HTTP isteği gönderir; kurbanın bir bağlantıya tıklaması gerekmez. Üretimdeki statik build çıktısı bu zafiyetin yolu değil.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-140097, CWE-116 | GitHub danışmanlığı: GHSA-p4f5-76q4-ffq7 |
+| Ürün | npm `vite`: 4.0.0–6.4.5, 7.0.0–7.3.7, 8.0.0–8.1.6, 8.2.0–8.2.4, 8.3.0–8.3.6; `vite-plus` 1.5.0 ve öncesi | Yalnızca `--host` veya `server.host` ile ağa açılan dev sunucusu |
+| Etki | URL kaynaklı modül kimliği enjeksiyonu; yerel dosya ifşası ve dev-server sürecinde kod çalıştırma | Üretim/statik `dist` çıktısı kapsam dışı |
+| CVSS | 4.0: 9.1 Critical, `AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N`, kaynak: GitHub CNA | `AT:P`: ağa açık dev sunucusu önkoşulu; NVD durumu "Received", NVD analizi yok |
+| SSVC (CISA ADP) | exploitation: active, automatable: yes, technicalImpact: total | KEV kaydıyla tutarlı |
+| Düzeltme | Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7; vite-plus 1.5.1 | v8 düzeltmesi Rolldown 1.2.17 (8.3.7/8.2.5) ve 1.1.7 (8.1.7) sürümlerine dayanıyor |
+| Workaround | Dev sunucusunu ağa açmayın; `--host`/`server.host` kaldırın, loopback'e bağlayın, güvenlik duvarıyla sınırlayın | Kalıcı çözüm yükseltme; kapatma tek başına yeterli değil |
+| KEV | 2026-12-11 eklendi, due 2026-12-14, ransomware: Unknown, forensicTriage: Yes | FCEB ajansları için BOD 26-04 kapsamında |
+| İstismar | KEV: active; SSVC: active | Kampanya/ölçek ve danışmanlık PoC'si ötesinde silahlandırılmış exploit ayrıntısı bu kayıtlarda yok |
+
+![Vite CVE-2026-140097 modül enjeksiyonundan kod çalıştırmaya giden akış](/diagrams/vite-browser-external-cve-2026-140097.svg)
+
+## Teknik görünüm
+
+Vite'ın resolver eklentisi, iki sanal modül ailesi üretiyor: `__vite-browser-external:<suffix>` ve `__vite-optional-peer-dep:<suffix>`. Bu modüller, `<suffix>` değerini URL'den alıp ürettikleri JavaScript'in içine **kaçışsız** gömüyordu. `<suffix>` serbest bir değer olduğu için saldırgan, güvenilen modül kodunun içine kendi `import` ifadesini ve JavaScript parçacıklarını enjekte edebiliyordu. Danışmanlık bunu tek bir zayıflıkta iki sonuç olarak açıklıyor:
+
+1. **Dosya ifşası.** Vite, bir modülün referans verdiği dosyaları `server.fs` izin listesi kontrolünden geçiriyor. Enjekte edilen `import '/path/to/file'` sayesinde izin listesi dışındaki bir dosya modül grafiğine ekleniyor ve `/@fs/...` üzerinden okunabiliyor. Danışmanlığın PoC'si, proje dışındaki `/tmp/decoy-secret.txt` dosyasının önce 403 döndüğünü, enjeksiyondan sonra içeriğinin sızdığını gösteriyor.
+2. **Sunucu tarafında kod çalıştırma.** Vite, `new Worker` ve `import.meta.glob` için modül kodundaki değeri çıkarmak üzere `eval` kullanıyor. Bu, güvenlik sınırı olarak tasarlanmamış; `exports` ve `require` gibi bazı global adlar engellense de `globalThis.process.getBuiltinModule` benzeri bir bypass ile enjekte edilen kod dev-server sürecinde çalıştırılabiliyor.
+
+Bu yüzden CVSS 4.0 vektöründe `AT:P` (Attack Requirements: Present) var: saldırı, dev sunucusunun ağdan erişilebilir olmasına bağlı. Bir geliştiricinin makinesinde yalnızca `localhost`'a bağlı bir Vite örneği bu koşulu sağlamaz. Öte yandan `--host 0.0.0.0`, Docker'da `-p 0.0.0.0:5173`, uzak geliştirme kutuları, paylaşılan önizleme ortamları ve ters proxy arkasına konan dev sunucuları tam olarak bu koşulu sağlar. Etki alanı, dev sunucusunu çalıştıran kullanıcının dosya sistemi erişimi ve ortam değişkenleridir; yani süreç hangi sırlara erişebiliyorsa saldırgan da erişebilir.
+
+Düzeltmeler sürüm dallarına göre dağıtıldı. Danışmanlık notuna göre v8'deki zafiyetli kod Rolldown ikili dosyasında yaşıyor; bu nedenle Vite 8.3.7 ve 8.2.5, Rolldown 1.2.17 düzeltmesine, Vite 8.1.7 ise Rolldown 1.1.7 düzeltmesine dayanıyor. Bu, yalnızca Vite paket sürümünü değil, altındaki araç zincirini de güncellemek gerekebileceği anlamına gelir.
+
+## Ne yapmalı?
+
+1. **Sürümü tespit edin.** `npm ls vite vite-plus` ve kilit dosyasında `vite` girişini kontrol edin. Vite'ı dolaylı kullanan framework'lerde (örneğin bir meta-framework) doğrudan bağımlılık listesinde görünmese de `npm why vite` ile ağaçtaki sürümü doğrulayın.
+2. **Düzeltilmiş sürüme yükseltin.** Etkilenen aralıktaysanız Vite'ı 6.4.6, 7.3.8, 8.1.7, 8.2.5 veya 8.3.7'ye; `vite-plus` kullanıyorsanız 1.5.1'e çıkarın. Alt bağımlılık kilitliyse ilgili framework'ün yönergesiyle birlikte yükseltin.
+3. **Dev sunucusunu ağa açmayı bırakın.** `--host` bayrağını ve `server.host: '0.0.0.0'`/`true` yapılandırmasını kaldırın; varsayılan loopback bağlamayı koruyun. Uzak erişim gerekiyorsa SSH tüneli veya kimlik doğrulamalı bir ters proxy kullanın, doğrudan port açmayın.
+4. **Açık kalan örnekleri maruz kalmış sayın.** Ağa açık dev sunucusu çalıştırdıysanız `/@id/__vite-browser-external:` ve `/@fs/` isteklerini erişim loglarında arayın; o süreçte okunabilen `.env`, token ve anahtarları döndürün. Dev sunucusu kullanıcının yetkileriyle çalıştığı için etkiyi o kullanıcının erişimiyle sınırlayın.
+5. **Önizleme ve CI ortamlarını gözden geçirin.** Konteyner port eşlemeleri, bulut geliştirme ortamları ve paylaşılan önizleme URL'leri sık unutulan maruziyet noktalarıdır; düzeltilmiş sürüm dışında hiçbirini ağa açık bırakmayın.
+6. **FCEB: 14 Aralık 2026'yı kaçırmayın.** KEV due date 14 Aralık 2026; aksiyonu BOD 26-04 kapsamında belgeleyin.
+
+## Ne yapmamalı?
+
+- "Tüm Vite uygulamaları etkilendi" demeyin. Koşul, dev sunucusunun açıkça ağa açılmış olmasıdır; `localhost`'a bağlı ve ağa kapalı bir dev sunucusu bu saldırıya uzaktan açık değildir.
+- "Üretim build'i ele geçirilebilir" demeyin. Etki, geliştirme sunucusu sürecinde kod çalıştırmadır; dağıtılmış statik `dist` çıktısı bu zafiyetin yolu değildir.
+- "Zero-click, son kullanıcıya saldırı" demeyin. Saldırgan doğrudan dev sunucusuna HTTP isteği gönderir; son kullanıcı etkileşimi gerekmez ama hedef uygulamanın kendisi değil, dev sunucusudur.
+- "Kamuya açık silahlandırılmış exploit var" veya "PoC yok" gibi kesin cümleler kurmayın. Danışmanlıkta istek düzeyinde bir PoC var; KEV aktif istismar diyor, ancak ölçek ve kampanya ayrıntısı bu kayıtlarda yok.
+- "Ransomware doğrulandı" demeyin. KEV alanı `Unknown`.
+- "NVD 9.1 verdi" demeyin. 9.1 skoru GitHub CNA'nın; NVD kaydı "Received" durumunda ve NVD analizi henüz yok.
+- Yalnızca dev sunucusunu kapatıp yükseltmeyi ertelemeyin. Maruz kaldıysa sırların döndürülmesi gerekir.
+
+## Durum
+
+12 Aralık 2026 itibarıyla CVE-2026-140097, GitHub güvenlik danışmanlığı (GHSA-p4f5-76q4-ffq7), NVD ve CISA KEV kayıtlarına karşı doğrulandı. Doğrulananlar: etkilenen ve düzeltilmiş sürüm aralıkları, `--host`/`server.host` ile ağa açık dev sunucusu koşulu, `__vite-browser-external`/`__vite-optional-peer-dep` modül enjeksiyonu, dosya ifşası ve `eval` yolundan kod çalıştırma, CVSS 4.0 9.1'in GitHub CNA kaynaklı olduğu, SSVC `active/automatable/total`, KEV ekleme tarihi 2026-12-11, due 2026-12-14, `forensicTriage: Yes` ve `ransomware: Unknown`. Belirsiz kalanlar: aktif istismarın ölçeği, kampanya detayları, internete açık kaç dev sunucusu bulunduğu ve danışmanlık PoC'si dışında silahlandırılmış bir exploit olup olmadığı. Aksiyon net: yükseltin, dev sunucusunu ağa açmayın ve maruz kaldıysanız sırları döndürün.
+
+## Bu seriden
+
+- [Dependabot'un sessiz repolarda durması](/blog/dependabot-inactive-repositories)
+- [GitHub security advisory izinleri](/blog/github-security-advisory-permissions)
+- [CISA BOD 26-04: SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+
+## Kaynaklar
+
+- [GitHub Advisory: Vite remote code execution using `__vite-browser-external` virtual module (GHSA-p4f5-76q4-ffq7)](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7)
+- [NVD: CVE-2026-140097](https://nvd.nist.gov/vuln/detail/CVE-2026-140097)
+- [CISA KEV Catalog: CVE-2026-140097](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097)
+- [Vite release v8.3.7](https://github.com/vitejs/vite/releases/tag/v8.3.7)
+- [CISA BOD 26-04: Prioritizing Security Updates Based on Risk](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk)
+
+---
+
 # Cisco Secure Email Gateway kod enjeksiyonu: CVE-2026-131530 KEV kataloğunda
 
 - Kaynak: https://fosstr.com/blog/cisco-secure-email-cve-2026-131530/
