@@ -13,6 +13,84 @@ Bu dosya sitedeki tüm yazıların ve proje tanıtımlarının tam metnini, her 
 
 ---
 
+# NemesIIS: .NET Framework ASP.NET derleme hattında uzaktan kod çalıştırma (CVE-2026-142748)
+
+- Kaynak: https://fosstr.com/blog/dotnet-nemesiis-cve-2026-142748/
+- Tür: Yazı
+- Tarih: 2026-12-13
+- Etiketler: security, microsoft, dotnet, iis, cve, kev, rce
+- Özet: ASP.NET dinamik derleme hattındaki kod enjeksiyonu, IIS üzerinde kimlik doğrulaması gerektirmeyen uzaktan kod çalıştırmaya izin veriyor. Düzeltme 8 Aralık 2026 .NET Framework güncellemesinde; KEV eklendi 9 Aralık, due 12 Aralık, ransomware Known.
+
+CISA, **CVE-2026-142748** kod enjeksiyonu açığını 9 Aralık 2026'da Known Exploited Vulnerabilities kataloğuna ekledi. Microsoft'un danışmanlığı açığı .NET Framework üzerindeki ASP.NET dinamik derleme hattında, CWE-94 olarak tanımlıyor; CERT-EU ve CISA aynı sorunu "NemesIIS" adıyla anıyor. Saldırgan, IIS üzerinde çalışan etkilenen bir ASP.NET uygulamasına özel hazırlanmış bir HTTP isteği göndererek kimlik doğrulaması olmadan kod çalıştırabiliyor. Kritik ayrım: bu, istemci tarafında bir "zero-click" değil, ağdan erişilebilen bir IIS/ASP.NET servisine yapılan sunucu tarafı istektir. Düzeltme 8 Aralık 2026 .NET Framework güncellemesinde yayımlandı; .NET 5+, .NET Core ve ASP.NET Core etkilenmiyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-142748, CWE-94; "NemesIIS" | Microsoft CNA kaydı; CVE.org ve NVD ile eşleşiyor |
+| Ürün | .NET Framework 3.5 ve 4.6.2–4.8.1; IIS altında ASP.NET (Windows 10/11, Server 2016–2025) | .NET 5+/Core/ASP.NET Core kapsam dışı; Server 2012/2012 R2 EOL, listelenen düzeltme yok |
+| Etki | Kimlik doğrulaması gerektirmeyen uzaktan kod çalıştırma; kod uygulama havuzu (w3wp.exe) yetkisiyle çalışır | Runtime compilation kullanan üçüncü taraf ASP.NET uygulamaları ve framework'leri de kapsamda |
+| CVSS | 3.1 base 9.8 Critical, `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`, kaynak: Microsoft CNA | NVD durumu "Analyzed"; 9.8 NVD analiz skoru değil, NVD bu vektörü "Secondary" olarak listeliyor |
+| SSVC (CISA ADP) | exploitation: active, automatable: yes, technicalImpact: total | KEV kaydıyla tutarlı |
+| Düzeltme | 8 Aralık 2026 .NET Framework güvenlik güncellemesi + ilgili Windows/Server güncellemesi; yeniden başlatma | KB numarası Windows ve .NET sürümüne göre değişir; MSRC ve .NET release notes tablosundan seçin |
+| Workaround | Hemen yamalanamıyorsa WAF kuralı (Azure Front Door/App Gateway veya sağlayıcı mitigasyonu); ASP.NET gerekmiyorsa IIS'ten kaldırma | WAF geçici telafidir, yamayı ikame etmez; bilinen desenleri kaçırabilir |
+| KEV | 2026-12-09 eklendi, due 2026-12-12, ransomware: Known, forensicTriage: Yes | FCEB için BOD 26-04; belirli fidye yazılımı ailesi birincil kayıtlarda adlandırılmıyor |
+| İstismar | KEV ve SSVC: active; CISA acil yama çağrısı yaptı; PoC yayımlandı (CERT-EU/Searchlight) | Huntress telemetrisi ikincil; ölçek burada bağımsız doğrulanmadı |
+
+![NemesIIS CVE-2026-142748 istek yolundan ASP.NET derleme hattına ve kod çalıştırmaya giden akış](/diagrams/dotnet-nemesiis-cve-2026-142748.svg)
+
+## Teknik görünüm
+
+Sorun, .NET Framework üzerindeki ASP.NET'in **dinamik derleme (runtime compilation) hattında**. ASP.NET, `.aspx` ve benzeri istekleri işlerken çalışma zamanında kaynak kod ve derleyici yönergeleri üretiyor, sonra bunları derliyor. CERT-EU'nun aktardığı kök neden analizine göre URL yolundaki özel karakterler — örneğin kodlanmış tırnak işaretleri veya satır ayırıcıları — üretilen kaynaktaki derleyici yönergelerinin dışına çıkabiliyor. Böylece saldırganın kontrol ettiği parça, sunucuda derlenip çalıştırılan koda dönüşüyor. Etki, uygulama havuzunun çalıştığı hesapla sınırlı: `w3wp.exe` hangi dosya, ortam değişkeni ve sırlara erişebiliyorsa saldırgan da erişebilir.
+
+Bu zafiyet uygulamaya özgü değil. CISA, açığın "default applications" dahil etkilenen IIS/ASP.NET sunucularında kullanılabildiğini yazıyor. CERT-EU ise araştırmacıların standart bir Windows kurulumunda bulunan `.aspx` dosyalarıyla, özel bir ASP.NET sitesi çalışmasa bile zincirin kurulabildiğini ve varsayılan IIS kurulumunda istismarın doğrulandığını aktarıyor. Microsoft'un SSS metni de zafiyetin ASP.NET runtime compilation pipeline'ında olduğunu, bu hattı kullanan üçüncü taraf uygulama ve framework'lerin de etkilenebileceğini söylüyor. Exchange Server ve SharePoint gibi .NET Framework üzerindeki iş yükleri aynı platformda çalıştığı için .NET Framework güncellemesiyle korunuyor. Buna karşılık .NET 5+, .NET Core ve ASP.NET Core etkilenmiyor.
+
+CVSS 3.1 vektörü `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` ve base skor 9.8. Bu skorun kaynağı **Microsoft CNA**; NVD kaydı "Analyzed" durumunda olsa da 9.8'lik vektörü "Secondary" olarak taşıyor, yani NVD'nin kendi bağımsız analiz skoru değil. Zaman içinde exploit olgunluğu değiştikçe temporal skor da değişti; MSRC ilk yayında `E:U` ile 8.5, güncel CVE.org kaydı `E:F` ile 9.1 gösteriyor. Bu yüzden "NVD 9.8 verdi" demek yanıltıcı olur.
+
+## Ne yapmalı?
+
+1. **Envanteri çıkarın.** IIS üzerinde ASP.NET (.NET Framework) barındıran, özellikle internetten erişilebilen sunucuları listeleyin. `w3wp.exe` süreçlerini, kurulu .NET Framework sürümünü ve runtime compilation kullanan üçüncü taraf uygulamaları (örneğin Exchange, SharePoint ve özel ASP.NET uygulamaları) tespit edin.
+2. **8 Aralık 2026 güncellemesini uygulayın.** Windows ve .NET sürümünüze uyan .NET Framework cumulative update'i ve ilgili Windows/Server güncellemesini kurun, ardından sunucuyu yeniden başlatın. Doğru KB'yi MSRC güvenlik güncellemesi tablosundan ve .NET Framework Aralık 2026 sürüm notlarından seçin. Varsayılan IIS/ASP.NET yapılandırmalarını da kapsama alın.
+3. **Hemen yamalayamıyorsanız telafi edin.** Azure Front Door veya Application Gateway üzerinde Microsoft'un yayımladığı WAF kurallarını, bulut sağlayıcınız varsa araştırmacıların paylaştığı Cloudflare/Akamai mitigasyonlarını devreye alın. ASP.NET gerekmiyorsa IIS'ten kaldırmak maruziyeti doğrudan azaltır. WAF'ın geçici olduğunu ve yamayı ikame etmediğini unutmayın.
+4. **Maruz kaldıysanız önce uzlaşma arayın.** Yalnızca anahtar döndürmekle yetinmeyin; web shell, `w3wp.exe` altında beklenmeyen alt süreçler ve yeni dosyalar arayın. IIS, reverse proxy ve HTTPERR loglarında uzun URL yolları, `/.../` veya `\..\` dizileri, `(X(A))` benzeri cookieless token'lar ve `%E2%80%A8` gibi kodlanmış Unicode tırnak/satır ayırıcılarına bakın. Bu izler zayıf sinyaldir; güçlü sinyal EDR'de beklenmeyen `w3wp.exe` alt süreçleridir.
+5. **Sırları döndürün.** Uzlaşma kontrolünden sonra ASP.NET machine key'lerini, `web.config` içindeki bağlantı dizesi parolalarını ve uygulama havuzunun okuyabildiği diğer sırları yenileyin; ardından IIS'i veya ana makineyi yeniden başlatın. Anahtar rotasyonu mevcut oturumları geçersiz kılar ve eski anahtarla şifrelenmiş veriyi okunamaz hale getirebilir; web farm'lerde yeni anahtar tüm düğümlere aynı şekilde uygulanmalı.
+6. **EOL platformları izole edin.** Windows Server 2012 ve 2012 R2 için listelenen bir düzeltme yok; bu sunucuları izole edin veya devre dışı bırakın. FCEB ajansları için KEV due date 12 Aralık 2026 idi; BOD 26-04 kapsamında aksiyonu ve gecikmeyi belgeleyin.
+
+## Ne yapmamalı?
+
+- ".NET 5+, .NET Core ve ASP.NET Core etkilendi" demeyin. Microsoft ve CERT-EU bu platformların kapsam dışı olduğunu açıkça yazıyor.
+- "Her Windows makinesi uzaktan ele geçirilebilir" demeyin. Koşul, IIS üzerinde .NET Framework tabanlı ASP.NET/runtime compilation çalışması ve servisin saldırgandan erişilebilir olmasıdır.
+- "Yalnızca özel uygulamalar etkilenir" demeyin. Zafiyet platform seviyesinde; varsayılan IIS/ASP.NET yapılandırmaları ve Exchange/SharePoint gibi iş yükleri de kapsamda, framework güncellemesiyle korunuyor.
+- "Microsoft istismar yok dedi" cümlesini tek başına alıntılamayın. Yayın anındaki değerlendirme "Exploited: No / Publicly disclosed: No / Exploitation More Likely" idi; sonrasında PoC yayımlandı ve KEV, CERT-EU/GreyNoise ve Huntress saha kanıtına işaret etti. Satıcının ilk beyanı ile sonraki saha kanıtını ayrı tutun.
+- "Zero-click istemci saldırısı" demeyin. İstek sunucuya gider; kullanıcı etkileşimi gerekmez ama hedef, açık bir IIS/ASP.NET servisidir, son kullanıcı tarayıcısı değil.
+- "NVD 9.8 verdi" demeyin. 9.8 Microsoft CNA vektörüdür; NVD bunu "Secondary" olarak listeliyor.
+- "Şu fidye yazılımı ailesi doğrulandı" demeyin. KEV alanı `Known` diyor; belirli bir aile bu birincil kayıtlarda adlandırılmıyor.
+- Yama sonrası yalnızca anahtar döndürüp uzlaşma kontrolünü atlamayın; kod çalıştırma yolu kullanılmış olabilir.
+
+## Durum
+
+13 Aralık 2026 itibarıyla CVE-2026-142748; Microsoft MSRC danışmanlığı, NVD API kaydı, CISA KEV JSON, CISA alert (10 Aralık, 11 Aralık güncellemesi), CERT-EU 2026-024 ve .NET Framework Aralık 2026 sürüm notlarına karşı doğrulandı. Doğrulananlar: dinamik derleme hattındaki kod enjeksiyonu, URL yolundaki kodlanmış tırnak/satır ayırıcılarının derleyici yönergelerinden kaçması, kimlik doğrulaması gerektirmeyen RCE ve uygulama havuzu yetkisi, varsayılan IIS/ASP.NET maruziyeti, etkilenen .NET Framework sürümleri (3.5, 4.6.2–4.8.1), .NET 5+/Core/ASP.NET Core'un etkilenmemesi, Exchange/SharePoint'in framework güncellemesiyle korunması, CVSS 3.1 9.8'in Microsoft CNA kaynaklı olduğu, SSVC `active/automatable/total`, KEV ekleme 2026-12-09, due 2026-12-12, `forensicTriage: Yes`, `ransomware: Known`. Belirsiz kalanlar: aktif istismarın ölçeği (Huntress telemetrisi ikincil), belirli fidye yazılımı ailesi, Windows/.NET kombinasyonuna göre kesin KB eşlemesi ve tüm üçüncü taraf framework'lerin düzeltilip düzeltilmediği. Aksiyon net: yamalayın ve yeniden başlatın; maruz kaldıysanız uzlaşma arayın, machine key ve sırları döndürün.
+
+## Bu seriden
+
+- [Exchange OWA XSS: CVE-2026-145693](/blog/exchange-owa-cve-2026-145693)
+- [Cisco Secure Email KEV: CVE-2026-131530](/blog/cisco-secure-email-cve-2026-131530)
+- [CISA BOD 26-04: SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+
+## Kaynaklar
+
+- [Microsoft MSRC: .NET Framework Remote Code Execution Vulnerability (CVE-2026-142748)](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748)
+- [NVD: CVE-2026-142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748)
+- [CISA KEV Catalog: CVE-2026-142748](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748)
+- [CISA Alert: Critical Vulnerabilities Impacting ASP.NET and .NET Framework Require Immediate Patching](https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching)
+- [CERT-EU Security Advisory 2026-024: Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys](https://www.cert.europa.eu/publications/security-advisories/2026-024)
+- [Microsoft Learn: December 2026 cumulative update - .NET Framework](https://learn.microsoft.com/en-us/dotnet/framework/release-notes/2026/12-08-december-cumulative-update)
+- [Microsoft Tech Community: Addressing CVE-2026-142748 (upgrade guidance and Azure WAF mitigations)](https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359)
+- [CVE.org: CVE-2026-142748](https://www.cve.org/CVERecord?id=CVE-2026-142748)
+- [Huntress: Exploitation of NemesIIS (CVE-2026-142748) - ikincil, doğrulanmadı](https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet)
+
+---
+
 # Vite dev sunucusunda RCE: CVE-2026-140097 KEV kataloğunda
 
 - Kaynak: https://fosstr.com/blog/vite-browser-external-cve-2026-140097/

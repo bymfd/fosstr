@@ -17,6 +17,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Yazılar
 
+- [NemesIIS: .NET Framework ASP.NET derleme hattında uzaktan kod çalıştırma (CVE-2026-142748)](https://fosstr.com/blog/dotnet-nemesiis-cve-2026-142748/) — ASP.NET dinamik derleme hattındaki kod enjeksiyonu, IIS üzerinde kimlik doğrulaması gerektirmeyen uzaktan kod çalıştırmaya izin veriyor. Düzeltme 8 Aralık 2026 .NET Framework güncellemesinde; KEV eklendi 9 Aralık, due 12 Aralık, ransomware Known.
 - [Vite dev sunucusunda RCE: CVE-2026-140097 KEV kataloğunda](https://fosstr.com/blog/vite-browser-external-cve-2026-140097/) — Vite'ın ağa açık geliştirme sunucusundaki __vite-browser-external modül enjeksiyonu yerel dosya ifşasına ve sunucu tarafında kod çalıştırmaya yol açıyor. Düzeltme 6.4.6, 7.3.8, 8.1.7, 8.2.5 ve 8.3.7; KEV due date 14 Aralık 2026.
 - [Cisco Secure Email Gateway kod enjeksiyonu: CVE-2026-131530 KEV kataloğunda](https://fosstr.com/blog/cisco-secure-email-cve-2026-131530/) — Cisco, AsyncOS Anti-Spam motorundaki SMTP başlık ayrıştırma açığı için acil güncelleme yayımladı. Kimliği doğrulanmamış saldırgan özel e-postayla root komut çalıştırabilir; KEV due date 12 Aralık 2026.
 - [Azure API Management yetki atlatma: CVE-2026-139934 KEV kataloğunda](https://fosstr.com/blog/azure-apim-cve-2026-139934/) — Microsoft, APIM Classic katmanlarındaki yanlış yetkilendirmeyi 19 Kasım 2026 tarihinde platformda düzeltti. KEV kaydının asıl mesajı: indirilecek yama yok, APIM ve Key Vault sırlarını döndürmek gerekiyor.
@@ -115,10 +116,10 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 80 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 63 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 27 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 21 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 81 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 64 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 28 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 22 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
@@ -133,6 +134,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [cms](https://fosstr.com/blog/tags/cms/) — 3 içerik
 - [github](https://fosstr.com/blog/tags/github/) — 3 içerik
 - [ios](https://fosstr.com/blog/tags/ios/) — 3 içerik
+- [microsoft](https://fosstr.com/blog/tags/microsoft/) — 3 içerik
 - [privilege-escalation](https://fosstr.com/blog/tags/privilege-escalation/) — 3 içerik
 - [supply-chain](https://fosstr.com/blog/tags/supply-chain/) — 3 içerik
 - [tech-industry](https://fosstr.com/blog/tags/tech-industry/) — 3 içerik
