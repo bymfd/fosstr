@@ -1083,6 +1083,73 @@ NVD kaydı 3 Aralık 2026’da `Awaiting Analysis` durumunda; `10.0` skoru Synol
 
 ---
 
+# JetBrains TeamCity: CVE-2026-136858 agent kayıt bypassı KEV listesinde
+
+- Kaynak: https://fosstr.com/blog/teamcity-cve-2026-136858/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, jetbrains, teamcity, cve, kev, ci-cd
+- Özet: TeamCity On-Premises build agent kaydındaki yetkilendirme bypassı, kimliği doğrulanmamış saldırgana ajan devralma ve build sırlarını ele geçirme yolu açabiliyor. 2026.1.7/2026.2.3/2026.3 ve yama eklentisi var.
+
+JetBrains, 2 Aralık 2026'da TeamCity On-Premises için **CVE-2026-136858** güvenlik uyarısını yayımladı. Zayıflık, build agent kaydı sırasında yapılan yetkilendirme kontrolündeki bypass nedeniyle kimliği doğrulanmamış bir saldırganın yetkili bir build agent'ı taklit edip devralmasına olanak tanıyor. CISA, 10 Aralık 2026'da açığı KEV kataloğuna ekledi.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-136858, CWE-639 (Authorization Bypass Through User-Controlled Key) | — |
+| Ürün | JetBrains TeamCity On-Premises, tüm sürümler etkileniyor | TeamCity Cloud etkilenmiyor (JetBrains) |
+| Etki | Kimliği doğrulanmamış uzaktan agent devralma; build sırları, sonuçları ve artifact'lar riskte | Gerçek etki, ajanlara verilen sır ve dağıtım zincirine bağlı |
+| CVSS | 3.1: 9.1 Critical, `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N`, kaynak: JetBrains (Secondary) | NVD kendi skoru üretmedi; kayıt Analyzed |
+| SSVC (CISA ADP, NVD) | exploitation: active, automatable: yes, technicalImpact: total | JetBrains blogu yayın anında aktif istismar görmediklerini yazdı |
+| KEV | 2026-12-10 eklendi, due 2026-12-13, `knownRansomwareCampaignUse: Unknown`, `forensicTriage: Yes` | requiredAction metni BOD 26-04/forensics şablonunu içerir; bu tek başına forensicTriage=Yes anlamına gelmez, alan ayrıca Yes |
+| Düzeltme | 2026.1.7, 2026.2.3 veya 2026.3; 2021.2+ için güvenlik yama eklentisi | Yama eklentisi yalnızca bu CVE'yi kapsar |
+
+![TeamCity CVE-2026-136858 agent kayıt bypassı akışı](/diagrams/teamcity-cve-2026-136858.svg)
+
+## Teknik görünüm
+
+JetBrains açıklamasına göre sorun TeamCity sunucusuna HTTP(S) üzerinden erişebilen, kimliği doğrulanmamış bir saldırganın mevcut yetkili bir build agent'ı taklit etmesine izin veriyor. Bu, bir TeamCity kullanıcı hesabı gerektirmiyor. Başarılı istismar, meşru agent'ın yerini alıp o ajana atanan build'leri yakalayabilir; böylece build'e aktarılan kimlik bilgileri ve diğer sırlar açığa çıkabilir, build sonuçları sahte üretilebilir veya kötü amaçlı artifact yayımlanabilir.
+
+NVD kaydı sorunu "authentication bypass during agent registration allowed takeover of authorized build agents" olarak özetliyor ve etkilenen aralığı 2026.1.7, 2026.2.3, 2026.3 öncesi sürümler şeklinde veriyor. CVSS vektörü ağdan erişim, düşük karmaşıklık, kimlik doğrulama/kullanıcı etkileşimi yok ve gizlilik/bütünlük etkisi yüksek; erişilebilirlik etkisi yok.
+
+Burada sınırı doğru çizmek önemli: JetBrains blogu, yayın sırasında aktif istismarın farkında olmadıklarını yazdı. Buna karşılık CISA KEV 10 Aralık'ta bu CVE'yi "aktif istismar kanıtı" temelinde kataloğa ekledi ve NVD'deki CISA ADP SSVC kaydı `exploitation: active` değerini taşıyor. Bu iki ifade farklı zaman noktalarına ait; "JetBrains asla istismar görmedi" ya da "kesin ransomware" sonucu çıkarılmaz.
+
+## Ne yapmalı?
+
+1. **Sunucuyu güncelleyin.** En doğrudan düzeltme 2026.1.7, 2026.2.3 veya 2026.3 sürümlerine geçmek.
+2. **Güncelleyemiyorsanız yama eklentisini kurun.** JetBrains, 2021.2 ve sonrası için CVE-2026-136858 güvenlik yama eklentisi yayımladı. 2026.2.2+ ve otomatik güvenlik yaması açıksa sunucu yamayı kendi çekebilir; yine de uygulandığını doğrulayın.
+3. **Log avı yapın.** `teamcity-server.log` içinde boş olmayan token ile görünen `of the existing agent, but different authorization token "<token>"` satırlarını arayın. Boş token (`""`) bu kontrol için beklenen gürültüdür.
+4. **Şüphe varsa sırları döndürün.** Etkilenen build'lere aktarılan kimlik bilgilerini yenileyin; ilgili artifact'ları doğrulanana kadar güvenilmez kabul edin.
+5. **Erişimi daraltın.** `/app/agents` ve alt yollarını yalnızca beklenen agent IP'leri/NAT çıkışlarına açın. TeamCity sunucusunu mümkünse güvenilir ağlarla sınırlayın.
+
+## Ne yapmamalı?
+
+- "TeamCity Cloud da etkilendi" demeyin. JetBrains, düzeltmeyi Cloud'a uyguladığını ve Cloud tarafında istismar kanıtı görmediğini yazdı.
+- "Ransomware ile kullanılıyor" demeyin. KEV kaydı `knownRansomwareCampaignUse: Unknown`.
+- "Yama eklentisi her şeyi düzeltir" demeyin. JetBrains, eklentinin yalnızca bu CVE'yi kapsadığını ve en güncel sürüme geçmenin yine önerildiğini belirtiyor.
+- "İstismar hiç olmadı" demeyin. JetBrains blogu yayın anında farkındalık olmadığını söylüyor; KEV ve CISA ADP SSVC ise aktif istismarı işaret ediyor. Zaman çizgisini koruyun.
+- Yalnızca VPN/ağ kısıtlamasıyla bırakmayın. Erişim kısıtı riski azaltır; 2026.1.7/2026.2.3/2026.3 veya yama eklentisinin yerini tutmaz.
+
+## Durum
+
+3 Aralık 2026 itibarıyla CVE-2026-136858, JetBrains güvenlik duyurusu, NVD kaydı ve CISA KEV kaydıyla doğrulanıyor. Doğrulananlar: tüm TeamCity On-Premises sürümleri etkili, kimliği doğrulanmamış agent devralma, CWE-639, CVSS 9.1 (JetBrains), düzeltmeler 2026.1.7/2026.2.3/2026.3 ve 2021.2+ yama eklentisi, KEV eklenme tarihi 10 Aralık 2026 ve son tarih 13 Aralık 2026. Belirsiz/çelişkili görünen nokta: JetBrains'ın yayın anındaki "aktif istismar görmedik" ifadesi ile KEV/SSVC'nin sonraki "active exploitation" işareti; bu, zaman farkıyla okunmalı. Aksiyon net: güncelleyin veya yamayı uygulayın, logları kontrol edin.
+
+## Bu seriden
+
+- [Azure APIM CVE-2026-139934: Classic APIM gizli anahtar sızıntısı ve KEV](/blog/azure-apim-cve-2026-139934)
+- [PingIDM CVE-2026-80325/80326: KEV'e giren iki yetki hatası](/blog/pingidm-cve-2026-80325-80326)
+- [CISA BOD 26-04 ve SSVC: KEV düzeltme saatleri nasıl okunur?](/blog/cisa-bod-26-04-ssvc)
+
+## Kaynaklar
+
+- [JetBrains TeamCity: CVE-2026-136858 advisory](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858)
+- [JetBrains issues fixed / privacy & security](https://www.jetbrains.com/privacy-security/issues-fixed/)
+- [NVD: CVE-2026-136858](https://nvd.nist.gov/vuln/detail/CVE-2026-136858)
+- [CISA KEV: CVE-2026-136858](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858)
+
+---
+
 # HPE Networking Central COP CVE-2026-137289: deserialization ile kimlik doğrulama atlatma
 
 - Kaynak: https://fosstr.com/blog/hpe-networking-central-cop-cve-2026-137289/
