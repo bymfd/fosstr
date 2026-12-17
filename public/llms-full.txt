@@ -681,6 +681,68 @@ Bu tür bulgularda "komut çalıştırma" ifadesi kolayca abartılır. Doğrulan
 
 ---
 
+# IBM i Advanced Job Scheduler: CVE-2026-108183 kritik RCE
+
+- Kaynak: https://fosstr.com/blog/ibm-i-advanced-job-scheduler-cve-2026-108183/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, ibm, ibm-i, cve, rce, job-scheduler
+- Özet: IBM i 7.3-7.6 üzerindeki Advanced Job Scheduler (5770-JS1) için kimlik doğrulamasız uzaktan komut çalıştırma açığı. PTF SJ12224 ile düzeltme.
+
+IBM, 24 Kasım 2026 tarihli bültende **CVE-2026-108183** için düzeltme yayımladı. IBM i 7.3, 7.4, 7.5 ve 7.6 sistemlerinde çalışan **Advanced Job Scheduler for i** (5770-JS1), özel hazırlanmış ağ istekleriyle kimlik doğrulaması olmadan işletim sistemi komutu çalıştırılmasına izin verebiliyor. Zayıflık sınıfı **CWE-862** (Missing Authorization); IBM'in CVSS 3.1 taban skoru **9.8 Critical**.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-108183, CWE-862 | — |
+| Ürün | IBM i 7.3, 7.4, 7.5, 7.6 + Advanced Job Scheduler for i (5770-JS1) | Etkilenen lisanslı program 5770-JS1; ana OS sürümü bültende listeleniyor |
+| Etki | Kimlik doğrulamasız uzaktan keyfi OS komutu çalıştırma | Bülten "arbitrary operating system commands" diyor; servis hesabı ayrıntısı yok |
+| CVSS | 3.1: 9.8 Critical, `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`, kaynak: IBM | NVD kendi vektörünü aynı değerle kaydetmiş; NVD kaydı Analyzed |
+| SSVC (CISA ADP) | exploitation: none, automatable: yes, technicalImpact: total | KEV kaydı yok |
+| Düzeltme | 5770-JS1 PTF SJ12224 (7.3/7.4/7.5/7.6) | PTF bazı AJS işlemlerini kısıtlar; cover letter okunmalı |
+| Workaround | Yok | Bülten "None" diyor |
+| İstismar | Doğrulanmış aktif istismar bildirimi yok; KEV'de değil | SSVC exploitation: none |
+
+![IBM i Advanced Job Scheduler CVE-2026-108183 uzaktan komut çalıştırma akışı](/diagrams/ibm-i-advanced-job-scheduler-cve-2026-108183.svg)
+
+## Teknik görünüm
+
+IBM açıklaması net: Advanced Job Scheduler servisine gönderilen özel hazırlanmış ağ istekleri, kimlik doğrulama olmadan keyfi işletim sistemi komutu çalıştırılmasına yol açabiliyor. Kök neden eksik yetkilendirme (CWE-862). CVSS vektörü ağdan erişim, düşük karmaşıklık, ayrıcalık/kullanıcı etkileşimi yok ve gizlilik/bütünlük/erişilebilirlik etkisi yüksek.
+
+Bu kayıt, "IBM i etkilendi" demek için yeterli değil; etkilenen bileşen 5770-JS1 lisanslı programıdır. Ortamınızda AJS kurulu değilse bu bülten uygulanmaz. Kuruluysa, düzeltme yalnızca sürüm yükseltmek değil, PTF uygulamaktır. IBM ayrıca PTF'nin bazı Advanced Job Scheduler işlemlerini kısıtlayabileceğini belirtiyor; bu yüzden cover letter iş etkisi için okunmalı.
+
+## Ne yapmalı?
+
+1. **5770-JS1 kurulu mu kontrol edin.** IBM i 7.3-7.6 sistemlerinde Advanced Job Scheduler lisanslı programının kurulu ve aktif olup olmadığını envanterden doğrulayın.
+2. **SJ12224 PTF'ini uygulayın.** IBM bültenindeki sürümünüze uygun bağlantıdan PTF'i alın, bakım penceresinde yükleyin ve cover letter notlarını okuyun.
+3. **AJS ağ erişimini daraltın.** Yama uygulanana kadar AJS servisine yalnızca gereken yönetim ağlarından erişim verin; servisi gereksiz yere geniş ağlara açmayın.
+4. **Komut/işlem kayıtlarını gözden geçirin.** AJS üzerinden beklenmeyen iş tanımları, olağandışı ağ istekleri veya servis hesabı altında anormal komut çalışmaları için sistem kayıtlarını kontrol edin.
+5. **Yama sonrası doğrulayın.** PTF seviyesini ve AJS iş akışlarının beklenen şekilde çalıştığını doğrulayın.
+
+## Ne yapmamalı?
+
+- "IBM i'nin kendisinde RCE var" demeyin. Kayıt Advanced Job Scheduler (5770-JS1) bileşeni içindir.
+- "Aktif istismar var" demeyin. IBM bülteni, NVD kaydı veya CISA ADP SSVC aktif istismar bildirmiyor; KEV kaydı yok.
+- "Workaround var" demeyin. IBM bülteni `Workarounds and Mitigations: None` diyor.
+- PTF cover letter'ını atlamayın. IBM, PTF'nin bazı AJS işlemlerini kısıtlayabileceğini belirtiyor.
+
+## Durum
+
+3 Aralık 2026 itibarıyla CVE-2026-108183 IBM Security Bulletin ve NVD kaydıyla doğrulanıyor. Doğrulananlar: IBM i 7.3-7.6 + 5770-JS1 kapsamı, CWE-862, kimlik doğrulamasız uzaktan komut çalıştırma, IBM CVSS 3.1 9.8, SJ12224 PTF düzeltmesi, workaround yok. Belirsiz kalanlar: etkilenen ağ yüzeyinin tam protokol/port ayrıntısı ve saha istismar durumu. Aksiyon net: AJS kullanıyorsanız SJ12224 uygulayın.
+
+## Bu seriden
+
+- [IBM Aspera HTTP Gateway: CVE-2026-125618 kritik komut enjeksiyonu](/blog/ibm-aspera-http-gateway-cve-2026-125618)
+- [IBM Guardium CVE-2026-84236: yanlış yetkilendirme ve v2.0 yamaları](/blog/ibm-guardium-cve-2026-84236)
+
+## Kaynaklar
+
+- [IBM Security Bulletin: IBM i Advanced Job Scheduler RCE (CVE-2026-108183)](https://www.ibm.com/support/pages/node/7298070)
+- [NVD: CVE-2026-108183](https://nvd.nist.gov/vuln/detail/CVE-2026-108183)
+
+---
+
 # Langflow CVE-2026-115550 ve CVE-2026-115555: kimlik doğrulamalı RCE, 1.13.1 düzeltmesi
 
 - Kaynak: https://fosstr.com/blog/langflow-cve-2026-115550-115555/
