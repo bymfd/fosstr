@@ -17,6 +17,9 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Yazılar
 
+- [Barracuda ESG CVE-2026-151754: KEV'deki kimlik doğrulamasız komut enjeksiyonu](https://fosstr.com/blog/barracuda-esg-cve-2026-151754/) — CVE-2026-151754, Barracuda ESG web arayüzünde kimlik doğrulamasız OS komut enjeksiyonu. KEV'e 17 Aralık 2026'da eklendi; yama BNSF-40690 ve sürüm kontrolü şart.
+- [Drupal Core CVE-2026-154269: JSON:API erişim kontrolü ve KEV kaydı](https://fosstr.com/blog/drupal-core-cve-2026-154269/) — CVE-2026-154269, Drupal JSON:API modülünde erişim kontrolü eksikliği. 17 Aralık 2026'da KEV'e girdi; etkilenen sürümler ve düzeltmeler net.
+- [PingAM CVE-2026-133146: self-service kayıt yoluyla yetki yükselme ve KEV](https://fosstr.com/blog/pingam-cve-2026-133146/) — CVE-2026-133146, PingAM'de ayrılmış kimlik adıyla self-service kayıt üzerinden yetki yükselme. KEV'e 17 Aralık 2026'da eklendi; yama ve yapılandırma koşulları kritik.
 - [NemesIIS: .NET Framework ASP.NET derleme hattında uzaktan kod çalıştırma (CVE-2026-142748)](https://fosstr.com/blog/dotnet-nemesiis-cve-2026-142748/) — ASP.NET dinamik derleme hattındaki kod enjeksiyonu, IIS üzerinde kimlik doğrulaması gerektirmeyen uzaktan kod çalıştırmaya izin veriyor. Düzeltme 8 Aralık 2026 .NET Framework güncellemesinde; KEV eklendi 9 Aralık, due 12 Aralık, ransomware Known.
 - [Vite dev sunucusunda RCE: CVE-2026-140097 KEV kataloğunda](https://fosstr.com/blog/vite-browser-external-cve-2026-140097/) — Vite'ın ağa açık geliştirme sunucusundaki __vite-browser-external modül enjeksiyonu yerel dosya ifşasına ve sunucu tarafında kod çalıştırmaya yol açıyor. Düzeltme 6.4.6, 7.3.8, 8.1.7, 8.2.5 ve 8.3.7; KEV due date 14 Aralık 2026.
 - [Cisco Secure Email Gateway kod enjeksiyonu: CVE-2026-131530 KEV kataloğunda](https://fosstr.com/blog/cisco-secure-email-cve-2026-131530/) — Cisco, AsyncOS Anti-Spam motorundaki SMTP başlık ayrıştırma açığı için acil güncelleme yayımladı. Kimliği doğrulanmamış saldırgan özel e-postayla root komut çalıştırabilir; KEV due date 12 Aralık 2026.
@@ -119,10 +122,10 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 84 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 67 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 29 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 24 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 87 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 70 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 32 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 25 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
@@ -135,6 +138,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [wordpress](https://fosstr.com/blog/tags/wordpress/) — 4 içerik
 - [authentication-bypass](https://fosstr.com/blog/tags/authentication-bypass/) — 3 içerik
 - [cms](https://fosstr.com/blog/tags/cms/) — 3 içerik
+- [drupal](https://fosstr.com/blog/tags/drupal/) — 3 içerik
 - [github](https://fosstr.com/blog/tags/github/) — 3 içerik
 - [ibm](https://fosstr.com/blog/tags/ibm/) — 3 içerik
 - [ios](https://fosstr.com/blog/tags/ios/) — 3 içerik

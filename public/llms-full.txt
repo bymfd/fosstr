@@ -13,6 +13,202 @@ Bu dosya sitedeki tüm yazıların ve proje tanıtımlarının tam metnini, her 
 
 ---
 
+# Barracuda ESG CVE-2026-151754: KEV'deki kimlik doğrulamasız komut enjeksiyonu
+
+- Kaynak: https://fosstr.com/blog/barracuda-esg-cve-2026-151754/
+- Tür: Yazı
+- Tarih: 2026-12-18
+- Etiketler: security, cve, kev, email-security, barracuda, rce
+- Özet: CVE-2026-151754, Barracuda ESG web arayüzünde kimlik doğrulamasız OS komut enjeksiyonu. KEV'e 17 Aralık 2026'da eklendi; yama BNSF-40690 ve sürüm kontrolü şart.
+
+CISA, 17 Aralık 2026'da Barracuda Email Security Gateway (ESG) için **CVE-2026-151754** kaydını Known Exploited Vulnerabilities kataloğuna ekledi. Barracuda advisory'si açığın sınırlı sayıda ESG cihazında istismar edildiğini yazıyor. Bu yazı, KEV'e girdi diye "her yerde aktif kampanya var" demek için değil; doğru sürümü, doğru yamayı ve yamadan önceki izleri ayırmak için.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-151754 |
+| Ürün | Barracuda Email Security Gateway (ESG) |
+| Sınıf | CWE-306 (kimlik doğrulama eksik) + CWE-78 (OS komut enjeksiyonu) |
+| NVD CVSS v3.1 | 9.8 Critical (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`, nvd@nist.gov) |
+| Barracuda advisory | Critical, CVSS 9.2; kimlik doğrulama gerekmez, web arayüzü erişimi gerekir |
+| KEV | 2026-12-17 eklendi, due 2026-12-20, forensicTriage: Yes, ransomware: Unknown |
+| Düzeltme | Patch BNSF-40690 (9.4.x/9.3.x/9.2.x); 9.1.x ve öncesi için 9.4.0.033'e yükseltme |
+
+## Teknik görünüm
+
+Barracuda'ya göre sorun ESG web arayüzündeki bir bileşende iki hatanın birleşmesi: bileşen kimlik doğrulamayı zorunlu kılmıyor ve cihazın kendi log dosyalarından gelen veriyi yeterli koruma olmadan işliyor. Web arayüzüne ulaşabilen saldırgan, loglara özel hazırlanmış içerik yerleştirip savunmasız bileşeni tetikleyerek cihazda komut çalıştırabiliyor.
+
+Advisory'nin etkisi daha somut: geçerli kimlik bilgisi gerekmiyor; başarılı istismar uzaktan komut çalıştırmaya, root erişimine, kalıcı kötü amaçlı dosya kurulumuna ve log kayıtlarının silinmesine yol açabiliyor. Bu, "web arayüzü internete açık mı?" sorusunu doğrudan önceliklendirme sorusuna çeviriyor.
+
+![Barracuda ESG CVE-2026-151754 akışı](/diagrams/barracuda-esg-cve-2026-151754.svg)
+
+NVD kaydı Analyzed durumunda ve NVD skoru 9.8 Critical. Barracuda advisory'sindeki 9.2 skoru satıcı tarafı değerlendirmedir; aynı açık için iki farklı CVSS değeri görmek normaldir, hangisinin yazıldığı ayrıca belirtilmelidir.
+
+## Ne yapmalı?
+
+1. **Yamayı doğrulayın.** 9.4.x/9.3.x/9.2.x çalışan ESG cihazlarında BNSF-40690 uygulanmış olmalı. Otomatik yama kapalıysa manuel uygulayın.
+2. **Eski sürümleri yükseltin.** 9.1.x ve öncesi için yama yok; Barracuda 9.4.0.033'e yükseltmeyi istiyor.
+3. **Web arayüzünü daraltın.** ESG yönetim arayüzünü internete açık bırakmayın; güvenilir ağlar ve erişim kontrolleri uygulayın.
+4. **Kompromis izlerini arayın.** Yama, önceki kalıcılığı temizlemez. Beklenmeyen dosyalar, beklenmeyen zamanlanmış görevler veya açıklanamayan log boşlukları varsa Barracuda Support ile olay incelemesi yapın.
+5. **CISA takvimine göre planlayın.** KEV `dueDate` 2026-12-20 ve `forensicTriage: Yes`; BOD 26-04 kapsamındaki kuruluşlar adli triage gereksinimini de değerlendirmeli.
+
+## Ne yapmamalı?
+
+- "Patch uygulandıysa cihaz temizdir" demeyin. Barracuda, yamanın önceki dosya/konfigürasyon değişikliklerini kaldırmadığını açıkça yazıyor.
+- "Bu CVE-2026-116606/111560 ile aynı" demeyin. Barracuda advisory'si bu açığın ayrı olduğunu ve önceki yamaların bunu düzeltmediğini belirtiyor.
+- "Tüm ESG'ler ele geçirildi" gibi sayı uydurmayın. Barracuda yalnızca sınırlı sayıda cihazda istismar gözlemlediğini söylüyor.
+- KEV listesindeki genel BOD 26-04 metnini cihaz başına "forensics gerekli değil" kanıtı gibi okumayın; kayıtta `forensicTriage: Yes` açıkça var.
+
+## Durum
+
+18 Aralık 2026 itibarıyla CVE-2026-151754 CISA KEV kataloğunda (2026-12-17 ekleme, due 2026-12-20, forensicTriage: Yes, ransomware: Unknown) yer alıyor. NVD kaydı Analyzed ve 9.8 Critical; Barracuda satıcı skoru 9.2 Critical. Birincil kaynaklar istismarın gözlemlendiğini söylüyor, ancak kapsamı "sınırlı sayıda cihaz" ile sınırlıyor.
+
+## Bu seriden
+
+- [Cisco Expressway CVE-2026-76466: KEV'e giren yönetim arayüzü açığı](/blog/cisco-expressway-cve-2026-76466)
+- [N-able Mail Assure CVE-2026-134624: KEV'e giren kimlik doğrulama atlama](/blog/nable-mailassure-cve-2026-134624)
+- [CISA BOD 26-04: KEV yamalarını SSVC ile önceliklendirme](/blog/cisa-bod-26-04-ssvc)
+
+## Kaynaklar
+
+- [Barracuda: CVE-2026-151754 advisory](https://trust.barracuda.com/security/cve-2026-151754)
+- [NVD: CVE-2026-151754](https://nvd.nist.gov/vuln/detail/CVE-2026-151754)
+- [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754)
+- [Mandiant Vulnerability Disclosures: MNDT-2026-0059](https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md)
+
+---
+
+# Drupal Core CVE-2026-154269: JSON:API erişim kontrolü ve KEV kaydı
+
+- Kaynak: https://fosstr.com/blog/drupal-core-cve-2026-154269/
+- Tür: Yazı
+- Tarih: 2026-12-18
+- Etiketler: security, cve, kev, drupal, jsonapi, web
+- Özet: CVE-2026-154269, Drupal JSON:API modülünde erişim kontrolü eksikliği. 17 Aralık 2026'da KEV'e girdi; etkilenen sürümler ve düzeltmeler net.
+
+CISA, 17 Aralık 2026'da Drupal Core için **CVE-2026-154269** kaydını KEV kataloğuna ekledi. Drupal'ın SA-CORE-2026-020 advisory'si bu açığın JSON:API modülünde kısıtlı verilere erişim kontrolünün yetersiz kaldığını ve vahşi ortamda istismar edildiğini söylüyor. JSON:API kurulu değilse saldırı yüzeyi farklıdır; kuruluysa güncelleme planı net olmalı.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-154269 (SA-CORE-2026-020) |
+| Bileşen | Drupal Core JSON:API |
+| Sınıf | Erişim kontrolü eksikliği (NVD: CWE-863, KEV: CWE-862) |
+| NVD durumu / skor | Received; CISA-ADP CVSS v3.1 5.3 Medium (`AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N`) |
+| KEV | 2026-12-17 eklendi, due 2026-12-20, forensicTriage: No, ransomware: Unknown |
+| Etkilenen | `<10.6.24`, `>=11.0.0 <11.4.15`, `>=11.5.0 <11.5.1`, `>=12.0.0 <12.0.1` |
+| Düzeltme | 12.0.1, 11.5.1, 11.4.15, 10.6.24 (10.x EOL ama bu açık için yama yayımlandı) |
+
+## Teknik görünüm
+
+Drupal advisory'sine göre JSON:API modülü, Drupal verisini web servisleri üzerinden sunan bir JSON:API sunucusu üretir. Sorun, modülün kısıtlı veri ve değerlere erişimi yeterince denetlememesidir. Bu, uzaktan ve kimlik doğrulamasız erişilebilen bir bilgi ifşası yüzeyi oluşturur; CISA-ADP CVSS vektörü de gizlilik etkisini `C:L`, bütünlük ve erişilebilirliği `N` olarak işaretliyor.
+
+Advisory ayrıca iki önemli sınır çiziyor: JSON:API modülü kurulu değilse site bu açıktan etkilenmiyor. Hemen güncelleyemeyen siteler için geçici azaltma olarak JSON:API modülü kaldırılabilir. GraphQL gibi başka web servis modülleri kullanan sitelerin de kendi güvenlik güncellemelerini uygulaması gerekiyor.
+
+![Drupal Core CVE-2026-154269 JSON:API erişim kontrolü](/diagrams/drupal-core-cve-2026-154269.svg)
+
+NVD kaydı 18 Aralık 2026 itibarıyla `Received` durumunda; NVD'nin kendi zenginleştirmesi tamamlanmamış. Bu yüzden skor satırı "CISA-ADP CVSS v3.1" olarak yazılmalı, NVD ana skoru gibi sunulmamalı. CWE tarafında NVD kaydı CWE-863, KEV kaydı CWE-862 gösteriyor; ikisi de yetkilendirme/erişim kontrolü ailesinde, ama kaynak farkı metinde saklanmalı.
+
+## Ne yapmalı?
+
+1. **Sürümü hedefleyin.** 12.0.x ise 12.0.1, 11.5.x ise 11.5.1, 11.4.x ise 11.4.15, 10.x ise 10.6.24 kurun. 11.3.x ve altı güvenlik kapsamı dışındadır.
+2. **JSON:API yoksa panik etmeyin, ama doğrulayın.** Modül kurulu değilse bu CVE doğrudan uygulanmaz; modülün gerçekten kapalı olduğunu envanterden teyit edin.
+3. **Güncelleme gecikecekse modülü geçici kapatın.** Drupal advisory'si bunu açık bir azaltma olarak veriyor.
+4. **Web servis yüzeyini gözden geçirin.** GraphQL veya başka servis modülleri kullanıyorsanız onların advisory'lerini de kontrol edin.
+5. **KEV takvimini not edin.** CISA due date 2026-12-20; forensicTriage `No` olarak listelenmiş. Bu, log/triage gereksiz demek değildir; sadece KEV kaydının forensicTriage alanı böyle.
+
+## Ne yapmamalı?
+
+- "Drupal 10 güvende, EOL olduğu için etkilenmez" demeyin. 10.x EOL ama Drupal bu açık için 10.6.24 yayımladı.
+- "Sadece Drupal 12 etkileniyor" demeyin. 10.6 öncesi, 11.4.15 öncesi, 11.5.1 öncesi ve 12.0.1 öncesi aralıklar etkileniyor.
+- "CISA 5.3 verdi, kritik değil" diye ertelemeyin. Advisory riski Critical olarak sınıflıyor ve KEV'e girmiş; ayrıca "vahşi ortamda istismar ediliyor" notu var.
+- Açığı kimliği doğrulanmış kullanıcı gerektiriyormuş gibi yazmayın; CVSS vektörü `PR:N/UI:N`.
+
+## Durum
+
+18 Aralık 2026 itibarıyla CVE-2026-154269 CISA KEV kataloğunda (2026-12-17 ekleme, due 2026-12-20, forensicTriage: No, ransomware: Unknown). Drupal SA-CORE-2026-020 düzeltmeleri yayımlanmış durumda. NVD kaydı Received; CISA-ADP vektörü 5.3 Medium, Drupal advisory riski Critical. Birincil kaynaklar vahşi istismarı doğruluyor.
+
+## Bu seriden
+
+- [Drupal Installer CVE-2026-132165: kurulum sihirbazı erişim sorunu](/blog/drupal-installer-cve-2026-132165)
+- [Apache Struts S2-069: HTTP header PUT yolu ve CVE-2026-133637](/blog/apache-struts-cve-2026-133637)
+- [CISA BOD 26-04: KEV yamalarını SSVC ile önceliklendirme](/blog/cisa-bod-26-04-ssvc)
+
+## Kaynaklar
+
+- [Drupal SA-CORE-2026-020](https://www.drupal.org/sa-core-2026-020)
+- [NVD: CVE-2026-154269](https://nvd.nist.gov/vuln/detail/CVE-2026-154269)
+- [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269)
+
+---
+
+# PingAM CVE-2026-133146: self-service kayıt yoluyla yetki yükselme ve KEV
+
+- Kaynak: https://fosstr.com/blog/pingam-cve-2026-133146/
+- Tür: Yazı
+- Tarih: 2026-12-18
+- Etiketler: security, cve, kev, identity, pingam, auth
+- Özet: CVE-2026-133146, PingAM'de ayrılmış kimlik adıyla self-service kayıt üzerinden yetki yükselme. KEV'e 17 Aralık 2026'da eklendi; yama ve yapılandırma koşulları kritik.
+
+CISA, 17 Aralık 2026'da Ping Identity PingAM için **CVE-2026-133146** kaydını KEV kataloğuna ekledi. Kayıt, varsayılan/harden edilmemiş self-hosted kurulumlarda self-service registration top-level realm'de açıkken, saldırganın ayrılmış bir kimlik adıyla kayıt olup geçici ve istenmeyen yükseltilmiş erişim kazanabildiğini söylüyor. Etki, "PingAM var" cümlesinden çok kurulum biçimine bağlı.
+
+## Kısa özet
+
+| Alan | Değer |
+|---|---|
+| CVE | CVE-2026-133146 |
+| Ürün | Ping Identity PingAM (self-hosted / bazı ForgeOps/PingIDM kurulumları) |
+| Sınıf | CWE-184 (eksik yasaklı girdiler listesi) |
+| NVD durumu / skor | Received; Ping CVSS v4.0 9.5 Critical (`AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A`) |
+| KEV | 2026-12-17 eklendi, due 2026-12-20, forensicTriage: Yes, ransomware: Unknown |
+| Koşul | Self-service registration top-level realm'de açık + default/unhardened kurulum |
+
+## Teknik görünüm
+
+KEV açıklamasına göre sorun, ayrılmış (reserved) bir kimlik adıyla eşleşen kullanıcı adının kaydını engelleyen yasaklı girdiler listesinin eksik olması. Bu liste atlandığında saldırgan, normalde sistem tarafından ayrılmış bir adla self-service kayıt akışını tamamlayabiliyor ve sonuç geçici ama istenmeyen yükseltilmiş erişim oluyor.
+
+KEV kaydı etki alanını daraltıyor: default, unhardened self-hosted deployment'lar; self-service registration top-level realm'de açık; bazı PingIDM veya ForgeOps kullanan kurulumlar dahil. Bu, her PingAM kurulumunun aynı şekilde açık olduğu anlamına gelmez. Ping'in advisory sayfası JavaScript ile render edildiği için bu yazıdaki teknik ayrıntılar KEV kaydı, NVD kaydı ve Ping'in resmi advisory/download uç noktalarıyla sınırlandırıldı.
+
+![PingAM CVE-2026-133146 self-service kayıt akışı](/diagrams/pingam-cve-2026-133146.svg)
+
+NVD kaydı Received durumunda. Skor, Ping Identity'nin kendi CVSS v4.0 değerlendirmesidir (9.5 Critical). v4.0 vektöründeki `E:A` alanı exploit olgunluğu sinyali taşır; ancak bu alan tek başına "her yerde otomatik exploit var" iddiası değildir.
+
+## Ne yapmalı?
+
+1. **Ping advisory'sini uygulayın.** Resmi Ping destek makalesi ve ürün indirme sayfasındaki düzeltmeleri/önerilen yamaları temel alın.
+2. **Self-service registration yüzeyini kontrol edin.** Top-level realm'de self-service registration açık mı, hangi kimlik adları ayrılmış, kayıt akışı hangi politikalara bağlı?
+3. **Kurulum tipini doğrulayın.** Self-hosted, unhardened, ForgeOps veya PingIDM ile ilişkili kurulumlar KEV açıklamasında özellikle anılıyor.
+4. **Ayrılmış kimlik adlarını gözden geçirin.** Şüpheli self-service kayıtları, özellikle ayrıcalıklı/rezerv adlara benzeyen hesaplar için logları inceleyin.
+5. **KEV takvimini uygulayın.** Due date 2026-12-20, forensicTriage: Yes. BOD 26-04 kapsamındaki kurumlar forensic triage gereksinimini atlamamalı.
+
+## Ne yapmamalı?
+
+- "Tüm PingAM bulutları/kurulumları kompromize" demeyin. KEV koşulu belirli kurulum ve yapılandırma durumlarını sayıyor.
+- "Kalıcı root/admin erişimi garanti" diye yazmayın. KEV dili "temporary, unintended elevated access" diyor.
+- NVD'de CVSS v3.1 yok diye skoru yok saymayın; Ping'in CVSS v4.0 kaydı mevcut ve kaynağı belli.
+- "Ransomware ile kullanılıyor" demeyin. KEV alanı `Known` değil, `Unknown`.
+
+## Durum
+
+18 Aralık 2026 itibarıyla CVE-2026-133146 CISA KEV kataloğunda (2026-12-17 ekleme, due 2026-12-20, forensicTriage: Yes, ransomware: Unknown). NVD kaydı Received; Ping'in CVSS v4.0 skoru 9.5 Critical. Resmi Ping advisory sayfası bu oturumda doğrudan render edilmediği için teknik ayrıntılar KEV/NVD ve Ping'in resmi uç noktalarıyla sınırlandı.
+
+## Bu seriden
+
+- [N-able Mail Assure CVE-2026-134624: KEV'e giren kimlik doğrulama atlama](/blog/nable-mailassure-cve-2026-134624)
+- [CISA BOD 26-04: KEV yamalarını SSVC ile önceliklendirme](/blog/cisa-bod-26-04-ssvc)
+- [ManageEngine DDI Central: iki CVE, iki farklı risk](/blog/manageengine-ddi-central-cves)
+
+## Kaynaklar
+
+- [Ping Identity SECADV202609 advisory](https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments)
+- [PingAM product downloads](https://product-downloads.pingidentity.com/browse/am/all/productId:am)
+- [NVD: CVE-2026-133146](https://nvd.nist.gov/vuln/detail/CVE-2026-133146)
+- [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146)
+
+---
+
 # NemesIIS: .NET Framework ASP.NET derleme hattında uzaktan kod çalıştırma (CVE-2026-142748)
 
 - Kaynak: https://fosstr.com/blog/dotnet-nemesiis-cve-2026-142748/
