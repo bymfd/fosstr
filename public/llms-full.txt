@@ -1263,6 +1263,80 @@ Ping Identity, 2 Aralık 2026'da PingIDM için iki kritik açık yayımladı: **
 
 ---
 
+# Synology Central Management System: SA_26_24'te 8 CVE, biri kimlik doğrulamasız
+
+- Kaynak: https://fosstr.com/blog/synology-central-management-cve-2026-19690/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, cve, synology, dsm, authorization
+- Özet: Synology SA_26_24, DSM Central Management System paketindeki 8 açığı kapatıyor. CVE-2026-19690 ağdan kimlik doğrulamasız dosya okuma/yazma etkisi bildiriyor.
+
+Synology, 3 Aralık 2026'da yayımladığı **SA_26_24** danışmasında DSM Central Management System paketindeki 8 güvenlik açığını düzeltti. Öne çıkan kayıt **CVE-2026-19690**: yanlış yetkilendirme (CWE-863) nedeniyle uzak saldırganın kimlik doğrulaması olmadan rastgele dosya okuması ve sınırlı dosya yazması mümkün. Diğer açıkların çoğu kimlik doğrulanmış kullanıcı gerektiriyor; etkiler SQL injection, missing authorization ve path traversal üzerinden dosya okuma/yazma ile DoS'a uzanıyor.
+
+Bu, "her Synology NAS uzaktan ele geçirildi" demek değil. Etki Central Management System paketi kurulu ve erişilebilir DSM sistemleriyle sınırlı; düzeltme paket güncellemesiyle geliyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış bilgi |
+|---|---|
+| Danışma | Synology SA_26_24, yayın/güncelleme 2026-12-03 |
+| Paket | Central Management System (DSM 6.2 / 7.1 / 7.2 / 7.3 / 7.4) |
+| Öne çıkan CVE | `CVE-2026-19690`, CWE-863, Synology CVSS 3.1 **8.2** (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N`) |
+| Diğer CVE'ler | `CVE-2026-18919/19214/19215/19216` (SQLi, 9.9, PR:L), `CVE-2026-13660` (missing auth, 9.6, PR:L), `CVE-2026-16549` (missing auth, 8.8, PR:L), `CVE-2026-19689` (path traversal, 8.7, PR:H) |
+| Düzeltme | DSM 7.2/7.3/7.4: `3.2.1-1259+`; DSM 7.1: `3.1.2-1025+`; DSM 6.2: `2.1.5-0744+` |
+| Geçici önlem | Synology: "None" |
+| İstismar / KEV | Synology aktif istismar bildirmiyor; CISA KEV'de yok (3 Aralık 2026 kontrolü) |
+
+![Synology Central Management System SA_26_24 şeması](/diagrams/synology-central-management-cve-2026-19690.svg)
+
+## Teknik görünüm
+
+SA_26_24 sekiz CVE'yi tek pakette topluyor. Ön koşullar aynı değil:
+
+- **CVE-2026-19690 (8.2, CWE-863):** Kimlik doğrulaması gerektirmiyor (`PR:N`). Synology etkisini "read arbitrary files and write limited files" olarak tanımlıyor. "Sınırlı yazma" ifadesi tam keyfi yazma anlamına gelmez; danışma daha fazla teknik ayrıntı vermiyor.
+- **CVE-2026-18919 / 19214 / 19215 / 19216 (9.9, CWE-89):** SQL injection. Dört kayıt da `PR:L` ve `S:C`; etki dosya okuma/yazma ve DoS. Yüksek skor, kapsam değişimini yansıtıyor; kimlik doğrulanmış erişim ön koşulu var.
+- **CVE-2026-13660 (9.6, CWE-862):** Missing authorization, `PR:L`. DSM'de dosya yazma ve DoS. Düzeltme sürümü yalnızca `3.2.0-1257+` olarak listelenmiş; diğer dallar için SA_26_24'te aynı satırda ayrı sürüm belirtilmiyor, paket güncellemesini DSM dalınıza göre doğrulayın.
+- **CVE-2026-16549 (8.8, CWE-862):** Missing authorization, `PR:L`. Dosya okuma/yazma ve DoS.
+- **CVE-2026-19689 (8.7, CWE-22):** Path traversal, `PR:H` (admin). Dosya yazma ve DoS.
+
+NVD kayıtları 3 Aralık 2026 itibarıyla `Awaiting Analysis`; CVSS değerleri Synology'nin CNA değerlendirmesinden geliyor. Bu nedenle "NVD 10/10 verdi" gibi bir ifade doğru değil.
+
+## Ne yapmalı?
+
+1. **Paket kurulu mu kontrol edin.** DSM Paket Merkezi'nde Central Management System sürümünü doğrulayın; paket yoksa bu danışma doğrudan uygulanmaz.
+2. **DSM dalınıza uygun sürüme güncelleyin.** 7.2/7.3/7.4 için `3.2.1-1259+`, 7.1 için `3.1.2-1025+`, 6.2 için `2.1.5-0744+`.
+3. **Yönetim arayüzünü daraltın.** CMS ve DSM yönetim yüzeylerini güvenilir ağlarla sınırlayın; internet'e açık bırakmayın.
+4. **Hesapları gözden geçirin.** PR:L/PR:H gerektiren CVE'ler için gereksiz DSM hesaplarını ve admin yetkilerini kaldırın.
+5. **Güncellemeden önce yedek alın.** Paket yükseltmesi öncesi DSM yapılandırması ve kritik veriler için doğrulanmış yedek tutun.
+
+## Ne yapmamalı?
+
+- "CVE-2026-19690 ile uzaktan root/RCE geldi" demeyin; danışma dosya okuma ve sınırlı yazma tanımlıyor, RCE değil.
+- "Tüm 8 CVE kimlik doğrulamasız" demeyin; yalnızca 19690 `PR:N`.
+- "9.9 skorları en acil çünkü unauth" demeyin; SQLi kayıtları `PR:L`.
+- "DSM güncel ise paket de günceldir" varsaymayın; düzeltme CMS paketinde.
+- "KEV'de yok, risk yok" demeyin; KEV yokluğu istismar olmadığını kanıtlamaz, ama Synology de aktif istismar bildirmiyor.
+
+## Durum
+
+3 Aralık 2026 itibarıyla Synology SA_26_24 yayınlandı ve düzeltilmiş paket sürümleri listelendi. NVD kayıtları `Awaiting Analysis`; skorlar Synology CNA kaynağı. CISA KEV'de bu CVE'ler yok. Bilinen aktif istismar veya kamuya açık PoC birincil kaynaklarda görünmüyor; bu durum değişebilir.
+
+## Bu seriden
+
+- [Synology MailPlus Server CVE-2026-13136](/blog/synology-mailplus-cve-2026-13136)
+- [Synology DSM CVE-2024-10441](/blog/synology-dsm-cve-2024-10441)
+- [NFS2ROOT CVE-2026-99362](/blog/nfs2root-cve-2026-99362)
+
+## Kaynaklar
+
+- [Synology Security Advisory SA_26_24](https://www.synology.com/en-us/security/advisory/Synology_SA_26_24)
+- [NVD: CVE-2026-19690](https://nvd.nist.gov/vuln/detail/CVE-2026-19690)
+- [NVD: CVE-2026-18919](https://nvd.nist.gov/vuln/detail/CVE-2026-18919)
+- [NVD: CVE-2026-13660](https://nvd.nist.gov/vuln/detail/CVE-2026-13660)
+- [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
+---
+
 # Synology MailPlus Server CVE-2026-13136: CVSS 10.0 yetkilendirme hatası
 
 - Kaynak: https://fosstr.com/blog/synology-mailplus-cve-2026-13136/

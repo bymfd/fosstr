@@ -34,6 +34,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [Movable Type CVE-2026-125615: mt-wizard.cgi üzerinden kimlik doğrulamasız OS komut çalıştırma](https://fosstr.com/blog/movable-type-cve-2026-125615/) — Movable Type’ta mt-wizard.cgi’ye gönderilen özel istek, OS komut çalıştırmaya yol açıyor. CVE-2026-125615 için etkilenen sürümler, düzeltmeler ve geçici önlem.
 - [NFS2ROOT (CVE-2026-99362): Linux nfsd’de kimlik doğrulamasız heap taşması](https://fosstr.com/blog/nfs2root-cve-2026-99362/) — Linux NFS sunucusu nfsd’de SEQUENCE yanıtındaki sınır hatası, NFSv4.1/4.2 açık sistemlerde uzak bellek bozulmasına yol açıyor. CVE-2026-99362, düzeltme sürümleri ve geçici önlemler.
 - [PingIDM iki açık: CVE-2026-80325/80326 KEV'de, yama tek başına yetmiyor](https://fosstr.com/blog/pingidm-cve-2026-80325-80326/) — Ping Identity, PingIDM için iki 9.3 CVSS v4.0 açığı yayımladı. Her ikisi de kimlik doğrulamalı; CISA KEV'e eklendi ve yükseltme sonrası yapılandırma güncellemesi gerekiyor.
+- [Synology Central Management System: SA_26_24'te 8 CVE, biri kimlik doğrulamasız](https://fosstr.com/blog/synology-central-management-cve-2026-19690/) — Synology SA_26_24, DSM Central Management System paketindeki 8 açığı kapatıyor. CVE-2026-19690 ağdan kimlik doğrulamasız dosya okuma/yazma etkisi bildiriyor.
 - [Synology MailPlus Server CVE-2026-13136: CVSS 10.0 yetkilendirme hatası](https://fosstr.com/blog/synology-mailplus-cve-2026-13136/) — Synology MailPlus Server’daki yetkilendirme hatası, uzak saldırganın DSM’de rastgele dosya okumasına, yazmasına ve hizmet dışı bırakmasına yol açıyor. CVE-2026-13136 düzeltmeleri.
 - [JetBrains TeamCity: CVE-2026-136858 agent kayıt bypassı KEV listesinde](https://fosstr.com/blog/teamcity-cve-2026-136858/) — TeamCity On-Premises build agent kaydındaki yetkilendirme bypassı, kimliği doğrulanmamış saldırgana ajan devralma ve build sırlarını ele geçirme yolu açabiliyor. 2026.1.7/2026.2.3/2026.3 ve yama eklentisi var.
 - [HPE Networking Central COP CVE-2026-137289: deserialization ile kimlik doğrulama atlatma](https://fosstr.com/blog/hpe-networking-central-cop-cve-2026-137289/) — COP 2.5.8.12 ve altı, 2.5.8.13 yaması, HPE CNA 9.8 CVSS 3.1, API deserialization zinciri, KEV durumu ve sertleştirme adımları.
@@ -122,15 +123,15 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 87 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 70 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 88 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 71 içerik
 - [kev](https://fosstr.com/blog/tags/kev/) — 32 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 25 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
+- [authorization](https://fosstr.com/blog/tags/authorization/) — 6 içerik
 - [apache](https://fosstr.com/blog/tags/apache/) — 5 içerik
-- [authorization](https://fosstr.com/blog/tags/authorization/) — 5 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 5 içerik
 - [kernel](https://fosstr.com/blog/tags/kernel/) — 5 içerik
 - [deserialization](https://fosstr.com/blog/tags/deserialization/) — 4 içerik
@@ -145,6 +146,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [microsoft](https://fosstr.com/blog/tags/microsoft/) — 3 içerik
 - [privilege-escalation](https://fosstr.com/blog/tags/privilege-escalation/) — 3 içerik
 - [supply-chain](https://fosstr.com/blog/tags/supply-chain/) — 3 içerik
+- [synology](https://fosstr.com/blog/tags/synology/) — 3 içerik
 - [tech-industry](https://fosstr.com/blog/tags/tech-industry/) — 3 içerik
 - [teknoloji-haberleri](https://fosstr.com/blog/tags/teknoloji-haberleri/) — 3 içerik
 
