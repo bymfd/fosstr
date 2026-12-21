@@ -877,6 +877,80 @@ Bu tür bulgularda "komut çalıştırma" ifadesi kolayca abartılır. Doğrulan
 
 ---
 
+# IBM Financial Transaction Manager: 4 kritik CVE, 4.0.11.2 ile yamalayın
+
+- Kaynak: https://fosstr.com/blog/ibm-ftm-cve-2026-18168/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, ibm, ftm, cve, rce, deserialization
+- Özet: IBM FTM 4.0.6.0-4.0.11.1 için dört kritik açık yayımlandı: üçü deserialization/code injection, biri eksik kimlik doğrulama. Düzeltme 4.0.11.2.
+
+IBM, 2 Aralık 2026 tarihli güvenlik bülteninde Financial Transaction Manager (FTM) for Red Hat OpenShift sürümleri için dört kritik açığı duyurdu. En yüksek skor **CVE-2026-18168** (CVSS 3.1 9.8, CWE-94): kullanıcı girdisinin JavaScript değerlendirmesi sırasında yeterince nötralize edilmemesi nedeniyle kimlik doğrulaması gerektirmeyen uzak kod çalıştırma. Diğer üç açık 9.6 skorla deserialization (CVE-2026-18155, CVE-2026-18158) ve kritik fonksiyonlarda eksik kimlik doğrulama (CVE-2026-18160).
+
+## Kısa özet
+
+| Alan | Doğrulanmış |
+|---|---|
+| Ürün | IBM Financial Transaction Manager (FTM) for Red Hat OpenShift |
+| Etkilenen sürümler | 4.0.6.0 - 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0 (refresh dahil), 4.0.11.0 - 4.0.11.1 |
+| CVE-2026-18168 | CWE-94, CVSS 3.1 9.8 `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`, IBM kaynağı |
+| CVE-2026-18155 | CWE-502, CVSS 3.1 9.6 `AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`, IBM kaynağı |
+| CVE-2026-18158 | CWE-502, CVSS 3.1 9.6 `AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`, IBM kaynağı |
+| CVE-2026-18160 | CWE-306, CVSS 3.1 9.6 `AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`, IBM kaynağı |
+| Düzeltme | FTM 4.0.11.2 (Red Hat OpenShift) |
+| Geçici önlem | IBM: "None" |
+| İstismar / KEV | NVD/CISA ADP SSVC: exploitation none; CISA KEV'de yok (3 Aralık 2026 kontrolü) |
+
+![IBM FTM 4 kritik CVE şeması](/diagrams/ibm-ftm-cve-2026-18168.svg)
+
+## Teknik görünüm
+
+Dört CVE aynı sürüm aralığını etkiliyor ama saldırı yüzeyi aynı değil:
+
+- **CVE-2026-18168 (9.8, CWE-94):** JavaScript değerlendirmesi sırasında kullanıcı kontrollü girdinin uygunsuz nötralizasyonu. Vektör ağdan (`AV:N`), kimlik doğrulama yok (`PR:N`), kullanıcı etkileşimi yok. Bu kayıtta en geniş maruziyet bu.
+- **CVE-2026-18155 / CVE-2026-18158 (9.6, CWE-502):** Güvenilmeyen verinin deserialization'ı. Vektör bitişik ağ (`AV:A`) ve kapsam değişimi (`S:C`) içeriyor; kimlik doğrulama gerektirmiyor ama saldırganın ağ komşuluğu gerekiyor.
+- **CVE-2026-18160 (9.6, CWE-306):** Kritik fonksiyonlarda eksik kimlik doğrulama. Vektör yine `AV:A/PR:N/UI:N/S:C`; ağ komşuluğu ön koşulu.
+
+NVD kayıtları 3 Aralık 2026 itibarıyla `Awaiting Analysis`. CVSS değerleri IBM PSIRT kaynağı (Secondary). CISA ADP SSVC değerlendirmeleri dört kayıt için de `exploitation: none`; 18168 için `automatable: yes, technicalImpact: partial`, diğer üçü için `automatable: no, technicalImpact: total` görünüyor.
+
+IBM bülteni etkilenen ürün satırını FTM for Red Hat OpenShift olarak listeliyor. Diğer FTM dağıtım biçimleriniz varsa aynı sürüm aralığını IBM bülteniyle karşılaştırın; bu yazı bültende doğrulanan satırın dışını iddia etmez.
+
+## Ne yapmalı?
+
+1. **Sürümü envanterleyin.** FTM for Red Hat OpenShift kurulumlarında 4.0.6.0-4.0.11.1 aralığını kontrol edin.
+2. **4.0.11.2'ye yükseltin.** IBM'in önerdiği düzeltme bu. Workaround yok.
+3. **Ağ erişimini daraltın.** Özellikle 18168 için ağdan erişim yüzeyini kısıtlayın; 18155/18158/18160 için bitişik ağ segmentlerini ve FTM servis portlarına erişebilen host'ları gözden geçirin.
+4. **Güncelleme öncesi/sonrası doğrulayın.** Pod/servis sürümlerini, beklenmeyen process oluşturma ve yönetim arayüzü erişim loglarını kontrol edin.
+5. **Bülteni abonelikle izleyin.** IBM My Notifications, aynı ürün ailesindeki ek düzeltmeleri yakalamak için faydalı.
+
+## Ne yapmamalı?
+
+- "Dört CVE de internete açık her FTM'de kimlik doğrulamasız RCE" demeyin. 18168 ağdan (`AV:N`); 18155/18158/18160 bitişik ağ (`AV:A`) gerektiriyor.
+- "Aktif istismar var" demeyin. Birincil kayıtlar exploitation none/KEV yok diyor.
+- "NVD 9.8 verdi" demeyin. Skorlar IBM PSIRT kaynağı; NVD `Awaiting Analysis`.
+- "Workaround var" demeyin. IBM bülteni `None`.
+- Yalnızca ağ kısıtlamasıyla bırakmayın. Düzeltme 4.0.11.2.
+
+## Durum
+
+3 Aralık 2026 itibarıyla IBM bülteni yayımlanmış, NVD kayıtları `Awaiting Analysis` ve CISA KEV'de bu dört CVE yok. Doğrulanan düzeltme: FTM for Red Hat OpenShift 4.0.11.2. Belirsiz kalan: NVD'nin bağımsız skoru ve etkilenen bileşenlerin ayrıntılı teknik açıklaması; IBM bülteni sınırlı detay veriyor.
+
+## Bu seriden
+
+- [IBM Aspera HTTP Gateway: CVE-2026-125618 kritik komut enjeksiyonu](/blog/ibm-aspera-http-gateway-cve-2026-125618)
+- [IBM Guardium CVE-2026-84236: yanlış yetkilendirme ve v2.0 yamaları](/blog/ibm-guardium-cve-2026-84236)
+
+## Kaynaklar
+
+- [IBM Security Bulletin: FTM Multiple Vulnerabilities (node/7299007)](https://www.ibm.com/support/pages/node/7299007)
+- [NVD: CVE-2026-18168](https://nvd.nist.gov/vuln/detail/CVE-2026-18168)
+- [NVD: CVE-2026-18155](https://nvd.nist.gov/vuln/detail/CVE-2026-18155)
+- [NVD: CVE-2026-18158](https://nvd.nist.gov/vuln/detail/CVE-2026-18158)
+- [NVD: CVE-2026-18160](https://nvd.nist.gov/vuln/detail/CVE-2026-18160)
+- [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
+---
+
 # IBM i Advanced Job Scheduler: CVE-2026-108183 kritik RCE
 
 - Kaynak: https://fosstr.com/blog/ibm-i-advanced-job-scheduler-cve-2026-108183/
