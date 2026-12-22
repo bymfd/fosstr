@@ -28,6 +28,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [Acronis Backup eklentilerinde yetkilendirme hatası: CVE-2026-87887 KEV'de](https://fosstr.com/blog/acronis-backup-cve-2026-87887/) — CISA, Acronis Backup cPanel/WHM ve Plesk eklentilerindeki CVE-2026-87887 için aktif istismar kanıtı gördü. Etkilenen sürümler, yamalar ve doğrulanmış sınırlar.
 - [Apache Struts S2-081 (CVE-2026-133637): Bean Validation mesajından RCE](https://fosstr.com/blog/apache-struts-cve-2026-133637/) — Bean Validation plugin’i kullanan Struts uygulamalarında, gönderilen değeri taşıyan doğrulama mesajı ifade olarak değerlendirilebiliyor. CVE-2026-133637 ve düzeltmeler.
 - [Apache TinkerPop CVE-2026-134067: HTTP üzerinden authorizer atlatma](https://fosstr.com/blog/apache-tinkerpop-cve-2026-134067/) — Gremlin Server’da kimlik doğrulamasız bir HTTP isteği, belirli yapılandırmalarda yetkilendirmeyi atlatabiliyor. CVE-2026-134067 etkisi, koşulları ve düzeltmeleri.
+- [Azure Center for SAP Solutions: CVE-2026-133300 kritik RCE, müşteri aksiyonu yok](https://fosstr.com/blog/azure-center-sap-cve-2026-133300/) — Microsoft, Azure Center for SAP Solutions'taki yanlış yetkilendirme (CVE-2026-133300) için müşteri aksiyonu gerekmediğini bildirdi. CVSS 10.0 skoru var ama etki yalnızca bu hosted Azure hizmetiyle sınırlı.
 - [IBM Aspera HTTP Gateway: CVE-2026-125618 kritik komut enjeksiyonu](https://fosstr.com/blog/ibm-aspera-http-gateway-cve-2026-125618/) — IBM Aspera HTTP Gateway 1.4.1-2.3.5 sürümlerinde kimlik doğrulamasız kullanıcı girdisi doğrulama hatası uzaktan komut çalıştırmaya yol açabiliyor. Düzeltme 2.3.6.
 - [IBM Financial Transaction Manager: 4 kritik CVE, 4.0.11.2 ile yamalayın](https://fosstr.com/blog/ibm-ftm-cve-2026-18168/) — IBM FTM 4.0.6.0-4.0.11.1 için dört kritik açık yayımlandı: üçü deserialization/code injection, biri eksik kimlik doğrulama. Düzeltme 4.0.11.2.
 - [IBM i Advanced Job Scheduler: CVE-2026-108183 kritik RCE](https://fosstr.com/blog/ibm-i-advanced-job-scheduler-cve-2026-108183/) — IBM i 7.3-7.6 üzerindeki Advanced Job Scheduler (5770-JS1) için kimlik doğrulamasız uzaktan komut çalıştırma açığı. PTF SJ12224 ile düzeltme.
@@ -124,27 +125,27 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 89 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 72 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 90 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 73 içerik
 - [kev](https://fosstr.com/blog/tags/kev/) — 32 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 26 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 27 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
-- [authorization](https://fosstr.com/blog/tags/authorization/) — 6 içerik
+- [authorization](https://fosstr.com/blog/tags/authorization/) — 7 içerik
 - [apache](https://fosstr.com/blog/tags/apache/) — 5 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 5 içerik
 - [deserialization](https://fosstr.com/blog/tags/deserialization/) — 5 içerik
 - [kernel](https://fosstr.com/blog/tags/kernel/) — 5 içerik
 - [ibm](https://fosstr.com/blog/tags/ibm/) — 4 içerik
 - [llm](https://fosstr.com/blog/tags/llm/) — 4 içerik
+- [microsoft](https://fosstr.com/blog/tags/microsoft/) — 4 içerik
 - [wordpress](https://fosstr.com/blog/tags/wordpress/) — 4 içerik
 - [authentication-bypass](https://fosstr.com/blog/tags/authentication-bypass/) — 3 içerik
 - [cms](https://fosstr.com/blog/tags/cms/) — 3 içerik
 - [drupal](https://fosstr.com/blog/tags/drupal/) — 3 içerik
 - [github](https://fosstr.com/blog/tags/github/) — 3 içerik
 - [ios](https://fosstr.com/blog/tags/ios/) — 3 içerik
-- [microsoft](https://fosstr.com/blog/tags/microsoft/) — 3 içerik
 - [privilege-escalation](https://fosstr.com/blog/tags/privilege-escalation/) — 3 içerik
 - [supply-chain](https://fosstr.com/blog/tags/supply-chain/) — 3 içerik
 - [synology](https://fosstr.com/blog/tags/synology/) — 3 içerik

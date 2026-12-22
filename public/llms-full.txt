@@ -811,6 +811,74 @@ Duyuru 3 Aralık itibarıyla NVD’de kayıtlı değil; Apache’nin `important`
 
 ---
 
+# Azure Center for SAP Solutions: CVE-2026-133300 kritik RCE, müşteri aksiyonu yok
+
+- Kaynak: https://fosstr.com/blog/azure-center-sap-cve-2026-133300/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, microsoft, azure, sap, cve, rce, authorization
+- Özet: Microsoft, Azure Center for SAP Solutions'taki yanlış yetkilendirme (CVE-2026-133300) için müşteri aksiyonu gerekmediğini bildirdi. CVSS 10.0 skoru var ama etki yalnızca bu hosted Azure hizmetiyle sınırlı.
+
+Microsoft, 3 Aralık 2026'da yayımlanan **CVE-2026-133300** için Azure Center for SAP Solutions'ta uzaktan kod çalıştırmaya yol açabilen bir yanlış yetkilendirme açığını kayda aldı. Kritik kısım başlıkta değil ayrıntıda: MSRC ve CSAF kaydı "Customer Action: Not required" diyor. Bu, tamamen Microsoft tarafından yönetilen bir Azure hizmeti; düzeltme servis tarafında uygulanıyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-133300, CWE-863 | — |
+| Ürün | Azure Center for SAP Solutions (yalnızca hosted Azure hizmeti) | On-prem SAP / müşterinin SAP workload'u ayrı şey |
+| Etki | Kimlik doğrulamasız uzaktan kod çalıştırma (RCE) | Microsoft etki sınıfı: Remote Code Execution |
+| CVSS | Microsoft CNA: 3.1 `AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`, 10.0 Critical | NVD Primary: 9.8 (`S:U`); NVD kaydı Analyzed |
+| İstismar / açıklama | MSRC/CSAF: Publicly Disclosed No, Exploited No | KEV kaydı yok (9 Aralık 2026 kontrolü) |
+| Müşteri aksiyonu | Gerekli değil (MSRC/CSAF) | Yine de SAP bağlantılı Azure kaynaklarında olağandışı aktiviteyi izlemek makul |
+| Düzeltme | Microsoft servis tarafında düzeltti | İndirilebilir yama yok |
+
+![Azure Center for SAP Solutions CVE-2026-133300 akışı](/diagrams/azure-center-sap-cve-2026-133300.svg)
+
+## Teknik görünüm
+
+MSRC açıklaması kısa: "Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network." NVD açıklaması aynı cümleyi taşıyor. Zayıflık sınıfı CWE-863 (Incorrect Authorization). Saldırı yüzeyi ağ üzerinden; ön koşul olarak kimlik doğrulama veya kullanıcı etkileşimi gerekmiyor (`PR:N`, `UI:N`, `AC:L`).
+
+Skorlamada küçük ama önemli bir fark var. Microsoft CNA vektörü scope'u `Changed` (`S:C`) veriyor ve taban skor 10.0 Critical çıkıyor; temporal skor 8.7 (`E:U/RL:O/RC:C`). NVD'nin kendi Primary vektörü ise `S:U` ile 9.8 Critical. İkisi de "kritik" diyor, ama scope farkı "etki yalnızca bu bileşende mi kalır" sorusunu etkiler. Bu yazı CNA vektörünü kaynak gösteriyor; NVD farkını da saklamıyor.
+
+Bu kayıt, "hemen yama kur" türü bir olay değil. CSAF'in `Customer Action` notu açık: "Not required. The vulnerability documented by this CVE requires no customer action to resolve." MSRC FAQ'sı da aynı yönde. Yani düzeltme Microsoft'un sorumluluğundaki servis katmanında yapıldı. Müşterinin indirip kuracağı paket, yapılandırma değişikliği veya sürüm yükseltmesi bu kayıtlarda geçmiyor.
+
+Kapsamı dar tutmak gerekiyor. Etkilenen ürün "Azure Center for SAP Solutions" adlı Azure hizmeti. Bu, müşterinin SAP sisteminin kendisi ele geçirildi demek değil; SAP NetWeaver/ABAP yaması gerektiren bir durum da değil. Aynı şekilde "Azure'daki tüm SAP workload'ları RCE'ye açık" gibi bir genelleme bu kayıtlardan çıkmaz.
+
+## Ne yapmalı?
+
+1. **Hizmeti kullanıp kullanmadığınızı doğrulayın.** Azure Center for SAP Solutions (ACSS) kullanan abonelikleri envanterden çıkarın.
+2. **Müşteri aksiyonu beklemeyin ama kayıt tutun.** MSRC/CSAF "Not required" diyor; yine de değişiklik kaydı ve risk kabul notu için CVE kaydını iç süreçlerinize ekleyin.
+3. **SAP bağlantılı kaynakları izleyin.** ACSS'nin eriştiği yönetilen kimlikler, dağıtım işlemleri ve SAP ortamına giden bağlantılarda olağandışı aktivite varsa olağan incident sürecinize göre bakın. Bu, doğrulanmış bir IOC listesi değil.
+4. **Kaynak güncellemelerini takip edin.** MSRC sayfası ve NVD kaydı revize edilirse müşteri aksiyonu eklenip eklenmediğini kontrol edin.
+
+## Ne yapmamalı?
+
+- "Acil yama yayınlandı, hemen kurun" demeyin. İndirilebilir yama yok; servis tarafı düzeltme.
+- "SAP sisteminiz ele geçirildi" demeyin. Etkilenen kayıt Azure Center for SAP Solutions hizmeti.
+- "Azure'daki tüm SAP workload'ları etkileniyor" demeyin. Kapsam bu hosted hizmet.
+- "Aktif istismar var / KEV'de" demeyin. MSRC/CSAF Exploited: No, Publicly Disclosed: No; KEV kaydı yok.
+- "CVSS 10.0 olduğu için müşterinin yapacağı acil teknik adım var" demeyin. Burada müşteri aksiyonu "Not required".
+
+## Durum
+
+3 Aralık 2026 itibarıyla CVE-2026-133300, MSRC, Microsoft CSAF ve NVD kayıtlarıyla doğrulanıyor. Doğrulananlar: ürün (Azure Center for SAP Solutions), CWE-863, ağdan kimlik doğrulamasız RCE etkisi, Microsoft CNA CVSS 3.1 10.0 (`S:C`) ve NVD Primary 9.8 (`S:U`), Publicly Disclosed No, Exploited No, Customer Action Not required. Belirsiz kalanlar: NVD/CNA scope farkının pratik sınırı ve servisin iç düzeltme zaman çizelgesi (MSRC müşteri aksiyonu istemiyor). Bu yazı "yama kurun" demiyor; "kayıtları doğrulayın, kapsamı dar tutun" diyor.
+
+## Bu seriden
+
+- [Azure API Management yetki atlatma: CVE-2026-139934 KEV kataloğunda](/blog/azure-apim-cve-2026-139934)
+- [IBM Guardium CVE-2026-84236: yanlış yetkilendirme ve v2.0 yamaları](/blog/ibm-guardium-cve-2026-84236)
+- [Acronis Backup eklentilerinde yetkilendirme hatası: CVE-2026-87887 KEV kataloğunda](/blog/acronis-backup-cve-2026-87887)
+
+## Kaynaklar
+
+- [Microsoft MSRC: CVE-2026-133300](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300)
+- [Microsoft CSAF: CVE-2026-133300](https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-133300.json)
+- [NVD: CVE-2026-133300](https://nvd.nist.gov/vuln/detail/CVE-2026-133300)
+- [Microsoft: Azure Center for SAP Solutions](https://learn.microsoft.com/en-us/azure/sap/center-sap-solutions/overview)
+
+---
+
 # IBM Aspera HTTP Gateway: CVE-2026-125618 kritik komut enjeksiyonu
 
 - Kaynak: https://fosstr.com/blog/ibm-aspera-http-gateway-cve-2026-125618/
