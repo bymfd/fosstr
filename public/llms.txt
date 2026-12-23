@@ -17,6 +17,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Yazılar
 
+- [Cisco ASA/FTD VPN web sunucusu: CVE-2026-131524 kritik RCE](https://fosstr.com/blog/cisco-asa-ftd-cve-2026-131524/) — CVE-2026-131524, Cisco Secure Firewall ASA ve FTD VPN web sunucusunda kimlik doğrulamasız uzaktan kod yürütme açığı. CVSS 10.0, KEV'de ve aktif istismar görüldü.
 - [Barracuda ESG CVE-2026-151754: KEV'deki kimlik doğrulamasız komut enjeksiyonu](https://fosstr.com/blog/barracuda-esg-cve-2026-151754/) — CVE-2026-151754, Barracuda ESG web arayüzünde kimlik doğrulamasız OS komut enjeksiyonu. KEV'e 17 Aralık 2026'da eklendi; yama BNSF-40690 ve sürüm kontrolü şart.
 - [Drupal Core CVE-2026-154269: JSON:API erişim kontrolü ve KEV kaydı](https://fosstr.com/blog/drupal-core-cve-2026-154269/) — CVE-2026-154269, Drupal JSON:API modülünde erişim kontrolü eksikliği. 17 Aralık 2026'da KEV'e girdi; etkilenen sürümler ve düzeltmeler net.
 - [PingAM CVE-2026-133146: self-service kayıt yoluyla yetki yükselme ve KEV](https://fosstr.com/blog/pingam-cve-2026-133146/) — CVE-2026-133146, PingAM'de ayrılmış kimlik adıyla self-service kayıt üzerinden yetki yükselme. KEV'e 17 Aralık 2026'da eklendi; yama ve yapılandırma koşulları kritik.
@@ -125,10 +126,10 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 90 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 73 içerik
-- [kev](https://fosstr.com/blog/tags/kev/) — 32 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 27 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 91 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 74 içerik
+- [kev](https://fosstr.com/blog/tags/kev/) — 33 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 28 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
@@ -142,6 +143,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [microsoft](https://fosstr.com/blog/tags/microsoft/) — 4 içerik
 - [wordpress](https://fosstr.com/blog/tags/wordpress/) — 4 içerik
 - [authentication-bypass](https://fosstr.com/blog/tags/authentication-bypass/) — 3 içerik
+- [cisco](https://fosstr.com/blog/tags/cisco/) — 3 içerik
 - [cms](https://fosstr.com/blog/tags/cms/) — 3 içerik
 - [drupal](https://fosstr.com/blog/tags/drupal/) — 3 içerik
 - [github](https://fosstr.com/blog/tags/github/) — 3 içerik
