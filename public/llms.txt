@@ -27,6 +27,8 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [Azure API Management yetki atlatma: CVE-2026-139934 KEV kataloğunda](https://fosstr.com/blog/azure-apim-cve-2026-139934/) — Microsoft, APIM Classic katmanlarındaki yanlış yetkilendirmeyi 19 Kasım 2026 tarihinde platformda düzeltti. KEV kaydının asıl mesajı: indirilecek yama yok, APIM ve Key Vault sırlarını döndürmek gerekiyor.
 - [Exchange OWA XSS açığı: CVE-2026-145693 KEV kataloğunda, kalıcı yama yok](https://fosstr.com/blog/exchange-owa-cve-2026-145693/) — CISA, Outlook on the web üzerinden oturum içi script çalıştıran Exchange Server açığını KEV kataloğuna ekledi. Kalıcı güncelleme henüz yok; acil hafifletme ve tarayıcı sınırı önemli.
 - [Acronis Backup eklentilerinde yetkilendirme hatası: CVE-2026-87887 KEV'de](https://fosstr.com/blog/acronis-backup-cve-2026-87887/) — CISA, Acronis Backup cPanel/WHM ve Plesk eklentilerindeki CVE-2026-87887 için aktif istismar kanıtı gördü. Etkilenen sürümler, yamalar ve doğrulanmış sınırlar.
+- [Apache Camel CVE-2026-130612: dinamik endpoint seçeneğinde gizli bilgi sızıntısı ve unsafe reflection](https://fosstr.com/blog/apache-camel-cve-2026-130612/) — Apache Camel toD/enrich/pollEnrich gibi dinamik endpoint URI seçenekleri property placeholder ve #class: referanslarını çözüyor. 4.24.0, 4.22.3 ve 4.18.6 sorunu kapatıyor.
+- [Apache Knox CVE-2026-97633: LDAP filtre enjeksiyonu ile yanlış hesapta oturum açma](https://fosstr.com/blog/apache-knox-cve-2026-97633/) — Apache Knox KnoxLdapRealm user search açıkken kullanıcı adındaki LDAP filtre karakterleri temizlenmiyor. 0.5.0-2.1.0 etkileniyor; 2.1.1 veya 3.0.0 yükseltin.
 - [Apache Struts S2-081 (CVE-2026-133637): Bean Validation mesajından RCE](https://fosstr.com/blog/apache-struts-cve-2026-133637/) — Bean Validation plugin’i kullanan Struts uygulamalarında, gönderilen değeri taşıyan doğrulama mesajı ifade olarak değerlendirilebiliyor. CVE-2026-133637 ve düzeltmeler.
 - [Apache TinkerPop CVE-2026-134067: HTTP üzerinden authorizer atlatma](https://fosstr.com/blog/apache-tinkerpop-cve-2026-134067/) — Gremlin Server’da kimlik doğrulamasız bir HTTP isteği, belirli yapılandırmalarda yetkilendirmeyi atlatabiliyor. CVE-2026-134067 etkisi, koşulları ve düzeltmeleri.
 - [Azure Center for SAP Solutions: CVE-2026-133300 kritik RCE, müşteri aksiyonu yok](https://fosstr.com/blog/azure-center-sap-cve-2026-133300/) — Microsoft, Azure Center for SAP Solutions'taki yanlış yetkilendirme (CVE-2026-133300) için müşteri aksiyonu gerekmediğini bildirdi. CVSS 10.0 skoru var ama etki yalnızca bu hosted Azure hizmetiyle sınırlı.
@@ -127,15 +129,15 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 92 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 75 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 94 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 77 içerik
 - [kev](https://fosstr.com/blog/tags/kev/) — 33 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 29 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
 - [authorization](https://fosstr.com/blog/tags/authorization/) — 8 içerik
-- [apache](https://fosstr.com/blog/tags/apache/) — 5 içerik
+- [apache](https://fosstr.com/blog/tags/apache/) — 7 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 5 içerik
 - [deserialization](https://fosstr.com/blog/tags/deserialization/) — 5 içerik
 - [kernel](https://fosstr.com/blog/tags/kernel/) — 5 içerik
@@ -149,6 +151,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [drupal](https://fosstr.com/blog/tags/drupal/) — 3 içerik
 - [github](https://fosstr.com/blog/tags/github/) — 3 içerik
 - [ios](https://fosstr.com/blog/tags/ios/) — 3 içerik
+- [java](https://fosstr.com/blog/tags/java/) — 3 içerik
 - [privilege-escalation](https://fosstr.com/blog/tags/privilege-escalation/) — 3 içerik
 - [supply-chain](https://fosstr.com/blog/tags/supply-chain/) — 3 içerik
 - [synology](https://fosstr.com/blog/tags/synology/) — 3 içerik
