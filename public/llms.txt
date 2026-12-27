@@ -43,6 +43,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [Synology Central Management System: SA_26_24'te 8 CVE, biri kimlik doğrulamasız](https://fosstr.com/blog/synology-central-management-cve-2026-19690/) — Synology SA_26_24, DSM Central Management System paketindeki 8 açığı kapatıyor. CVE-2026-19690 ağdan kimlik doğrulamasız dosya okuma/yazma etkisi bildiriyor.
 - [Synology MailPlus Server CVE-2026-13136: CVSS 10.0 yetkilendirme hatası](https://fosstr.com/blog/synology-mailplus-cve-2026-13136/) — Synology MailPlus Server’daki yetkilendirme hatası, uzak saldırganın DSM’de rastgele dosya okumasına, yazmasına ve hizmet dışı bırakmasına yol açıyor. CVE-2026-13136 düzeltmeleri.
 - [JetBrains TeamCity: CVE-2026-136858 agent kayıt bypassı KEV listesinde](https://fosstr.com/blog/teamcity-cve-2026-136858/) — TeamCity On-Premises build agent kaydındaki yetkilendirme bypassı, kimliği doğrulanmamış saldırgana ajan devralma ve build sırlarını ele geçirme yolu açabiliyor. 2026.1.7/2026.2.3/2026.3 ve yama eklentisi var.
+- [vBulletin CVE-2026-137330: BBCode attachment ile kimlik doğrulamasız RCE](https://fosstr.com/blog/vbulletin-bbcode-rce-cve-2026-137330/) — vBulletin 6.2.2/6.2.3/6.2.4 Patch Level 1 öncesi sürümlerde contententry_editor BBCode ayarı unserialize() ile işleniyor. Tek POST isteğiyle web sunucusu kullanıcısı olarak komut çalıştırılabiliyor; Patch Level 1 uygulanmalı.
 - [Zimbra OnlyOffice DocBuilder: CVE-2026-93646 ile editor JWT üzerinden RCE](https://fosstr.com/blog/zimbra-onlyoffice-cve-2026-93646/) — Rapid7'nin raporladığı CVE-2026-93646, Zimbra OnlyOffice entegrasyonunda editor JWT'sinin DocBuilder'a kabul edilmesiyle zimbra hesabı olarak komut çalıştırılmasına izin veriyor. 10.1.21 rota kapatıyor ama token mantığı aynı.
 - [HPE Networking Central COP CVE-2026-137289: deserialization ile kimlik doğrulama atlatma](https://fosstr.com/blog/hpe-networking-central-cop-cve-2026-137289/) — COP 2.5.8.12 ve altı, 2.5.8.13 yaması, HPE CNA 9.8 CVSS 3.1, API deserialization zinciri, KEV durumu ve sertleştirme adımları.
 - [Laravel Rust beta: Laravel felsefesi Rust’ta, 18× throughput’un bedeli ne?](https://fosstr.com/blog/laravel-rust-beta/) — Laravel Rust 1 Aralık 2026’da beta çıktı. Axum/Tokio mimarisi, compile-time model ve validation, durable workflow, kurulum ve 18× benchmark’ın sınırları.
@@ -130,17 +131,17 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 95 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 78 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 96 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 79 içerik
 - [kev](https://fosstr.com/blog/tags/kev/) — 33 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 29 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 30 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
 - [authorization](https://fosstr.com/blog/tags/authorization/) — 8 içerik
 - [apache](https://fosstr.com/blog/tags/apache/) — 7 içerik
+- [deserialization](https://fosstr.com/blog/tags/deserialization/) — 6 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 5 içerik
-- [deserialization](https://fosstr.com/blog/tags/deserialization/) — 5 içerik
 - [kernel](https://fosstr.com/blog/tags/kernel/) — 5 içerik
 - [ibm](https://fosstr.com/blog/tags/ibm/) — 4 içerik
 - [llm](https://fosstr.com/blog/tags/llm/) — 4 içerik

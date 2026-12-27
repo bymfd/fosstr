@@ -1897,6 +1897,73 @@ Burada sınırı doğru çizmek önemli: JetBrains blogu, yayın sırasında akt
 
 ---
 
+# vBulletin CVE-2026-137330: BBCode attachment ile kimlik doğrulamasız RCE
+
+- Kaynak: https://fosstr.com/blog/vbulletin-bbcode-rce-cve-2026-137330/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, vbulletin, cve, rce, php, deserialization
+- Özet: vBulletin 6.2.2/6.2.3/6.2.4 Patch Level 1 öncesi sürümlerde contententry_editor BBCode ayarı unserialize() ile işleniyor. Tek POST isteğiyle web sunucusu kullanıcısı olarak komut çalıştırılabiliyor; Patch Level 1 uygulanmalı.
+
+Araştırmacı Duarte Santos, vBulletin forum yazılımında **CVE-2026-137330** olarak yayımlanan kimlik doğrulamasız RCE zincirini 1 Aralık 2026'da duyurdu. Sorun, misafir kullanıcının tetikleyebildiği `contententry_editor` render uç noktasında BBCode attachment ayarlarının `unserialize()` ile sınıf kısıtı olmadan işlenmesi. vBulletin 6.2.2, 6.2.3 ve 6.2.4 için 19 Kasım 2026'da yayımlanan Patch Level 1 güncellemeleri bu girdiyi reddediyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-137330, CWE-502 (Deserialization of Untrusted Data) | NVD: Deferred (son değişiklik 5 Aralık 2026) |
+| Etkilenen sürümler | vBulletin < 6.2.2 Patch Level 1, 6.2.3 < Patch Level 1, 6.2.4 < Patch Level 1 | Eski 5.x/6.x dallarının durumu vendor patch notuna bağlı; Patch Level 1 yayınlanan dallar net |
+| Etki | Kimlik doğrulamasız uzaktan komut çalıştırma (web sunucusu kullanıcısı bağlamında) | Komut sonrası veritabanı/özel mesaj erişimi ortam yapılandırmasına bağlı |
+| CVSS | 3.1: 9.8 Critical `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` (VulnCheck, Secondary); 4.0: 9.3 Critical (VulnCheck, Secondary) | NVD kendi NIST skoru yok |
+| SSVC (CISA-ADP) | exploitation: poc, automatable: yes, technicalImpact: total | KEV'de yok (CISA KEV JSON'da CVE bulunamadı, 27 Aralık 2026 kontrolü) |
+| Düzeltme | 6.2.2/6.2.3/6.2.4 Patch Level 1; vBulletin Cloud otomatik yamalı | Geçici WAF kuralı var ama asıl çözüm patch |
+
+![vBulletin CVE-2026-137330 BBCode unserialize RCE akışı](/diagrams/vbulletin-bbcode-rce-cve-2026-137330.svg)
+
+## Teknik görünüm
+
+Zincir tek bir POST isteğiyle başlıyor. Misafir kullanıcı `POST /ajax/render/contententry_editor` uç noktasına istek atabiliyor; bu uç nokta POST alanlarını şablon değişkeni olarak kabul ediyor. `conversation[rawtext]` içindeki `[ATTACH=CONFIG]n1[/ATTACH]` etiketi, BBCode ayrıştırıcısının sahte attachment 1'in `settings` değerini okumasına yol açıyor. `includes/vb5/template/bbcode.php` içindeki `unserialize()` çağrısı bu değeri sınıf kısıtı olmadan çözüyor (CWE-502).
+
+vBulletin ile gelen Guzzle sınıfları gadget zinciri olarak kullanılıyor. Araştırmacının yazdığına göre `vB_Mail_Transport_PhpMailer_Smtp` autoloader'ı tetikliyor; ardından `FileCookieJar::__destruct()` -> `PumpStream::__toString()` -> `HandlerStack::resolve()` zinciri saldırganın seçtiği PHP fonksiyonlarını çağırıyor. Örnek payload `shell_exec("id")` çalıştırıp çıktıyı base64 olarak hata mesajı içinde JSON yanıtına gömüyor. Yani saldırı kör değil; komut çıktısı aynı yanıtta geri geliyor.
+
+Etki web sunucusu hesabının yetkileriyle sınırlı ama bu hesap genelde forumun yapılandırma dosyasını okuyabilir. Buradan veritabanı bağlantısı alınabildiğinde özel mesajlar, e-posta adresleri ve parola hash'leri dahil veriler risk altına girer. Bu ikinci adım ortam yapılandırmasına bağlıdır; RCE'nin kendisi doğrulanmış, veritabanı sızıntısı ise olası sonuçtur.
+
+## Ne yapmalı?
+
+1. **Sürümü doğrulayın.** Forum ana sayfasının kaynak kodundaki `generator` meta etiketi sürümü gösterir; patch seviyesini vBulletin üye panelinden kontrol edin.
+2. **Patch Level 1 uygulayın.** 6.2.4, 6.2.3 veya 6.2.2 kullanıyorsanız ilgili Patch Level 1 paketini yükleyin. Daha eski bir sürümdeyseniz 6.2.4 Patch Level 1'e yükseltin.
+3. **Cloud müşterileri için işlem gerekmez.** vBulletin Cloud yamayı otomatik uygular.
+4. **Yama gecikecekse WAF kuralı ekleyin.** `POST /ajax/render/contententry_editor` isteklerini engelleyin. vBulletin aynı rotayı `routestring` parametresiyle de kabul ettiği için query string ve body içindeki `routestring=ajax/render/contententry_editor` değerini de engelleyin.
+5. **Olay incelemesi yapın.** Web sunucusu loglarında `contententry_editor` ve `[ATTACH=CONFIG]` içeren beklenmeyen POST isteklerini arayın.
+
+## Ne yapmamalı?
+
+- "Sadece kayıtlı kullanıcılar etkilenir" demeyin. Saldırı kimlik doğrulama gerektirmiyor.
+- "PoC yok, acele etmeyin" demeyin. Araştırmacı PoC yayımladı; CISA-ADP SSVC kaydı `exploitation: poc` olarak işaretli.
+- "KEV'de var / aktif saldırı doğrulandı" demeyin. CISA KEV kataloğunda bu CVE yok (27 Aralık 2026 kontrolü); bilinen aktif istismar raporu da yok.
+- "WAF kuralı yeterli" demeyin. WAF yalnızca geçici risk azaltımı; kalıcı düzeltme Patch Level 1.
+- "Veritabanı kesin sızdı" demeyin. RCE sonrası etki, web sunucusu izinlerine ve yapılandırmaya bağlı.
+
+## Durum
+
+3 Aralık 2026 itibarıyla CVE-2026-137330 NVD kaydında Deferred durumda görünüyor; açıklama ve VulnCheck/CISA-ADP zenginleştirmeleri mevcut. Doğrulananlar: etkilenen sürüm aralıkları, Patch Level 1 düzeltmesi, saldırının kimlik doğrulama gerektirmediği, BBCode attachment settings üzerinden `unserialize()` ile gadget zinciri kullanıldığı, CVSS 3.1 9.8 (VulnCheck) ve SSVC `exploitation: poc / automatable: yes / technicalImpact: total`. Doğrulanmayanlar: sahada aktif istismar, KEV listesi ve NVD NIST baz skoru.
+
+## Bu seriden
+
+- [Rejetto HFS CVE-2026-61500: template injection ile unauth RCE](/blog/rejetto-hfs-cve-2026-61500)
+- [JetBrains TeamCity CVE-2026-136858: agent kaydında auth bypass](/blog/teamcity-cve-2026-136858)
+- [TYPO3 CVE-2026-125160: backend file abstraction katmanında zafiyet](/blog/typo3-cve-2026-125160)
+
+## Kaynaklar
+
+- [vBulletin2Shell: researcher write-up](https://duartecsantos.github.io/posts/vbulletin2shell/)
+- [vBulletin2Shell landing page](https://vbulletin2shell.com)
+- [NVD: CVE-2026-137330](https://nvd.nist.gov/vuln/detail/CVE-2026-137330)
+- [vBulletin forum patch announcement](https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4513670-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2)
+- [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
+---
+
 # Zimbra OnlyOffice DocBuilder: CVE-2026-93646 ile editor JWT üzerinden RCE
 
 - Kaynak: https://fosstr.com/blog/zimbra-onlyoffice-cve-2026-93646/
