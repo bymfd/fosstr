@@ -32,6 +32,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [Apache Struts S2-081 (CVE-2026-133637): Bean Validation mesajından RCE](https://fosstr.com/blog/apache-struts-cve-2026-133637/) — Bean Validation plugin’i kullanan Struts uygulamalarında, gönderilen değeri taşıyan doğrulama mesajı ifade olarak değerlendirilebiliyor. CVE-2026-133637 ve düzeltmeler.
 - [Apache TinkerPop CVE-2026-134067: HTTP üzerinden authorizer atlatma](https://fosstr.com/blog/apache-tinkerpop-cve-2026-134067/) — Gremlin Server’da kimlik doğrulamasız bir HTTP isteği, belirli yapılandırmalarda yetkilendirmeyi atlatabiliyor. CVE-2026-134067 etkisi, koşulları ve düzeltmeleri.
 - [Azure Center for SAP Solutions: CVE-2026-133300 kritik RCE, müşteri aksiyonu yok](https://fosstr.com/blog/azure-center-sap-cve-2026-133300/) — Microsoft, Azure Center for SAP Solutions'taki yanlış yetkilendirme (CVE-2026-133300) için müşteri aksiyonu gerekmediğini bildirdi. CVSS 10.0 skoru var ama etki yalnızca bu hosted Azure hizmetiyle sınırlı.
+- [Django güvenlik sürümleri: 7 CVE, SQLi ve GeoDjango dosya yazma riski](https://fosstr.com/blog/django-security-releases-2026-12-02/) — Django 6.1.4, 6.0.11 ve 5.2.20 yedi güvenlik açığını kapatıyor. En kritik olanlar: range/in lookup SQLi (CVE-2026-132092) ve RasterField ile dosya yazma (CVE-2026-124827). KEV kaydı yok.
 - [IBM Aspera HTTP Gateway: CVE-2026-125618 kritik komut enjeksiyonu](https://fosstr.com/blog/ibm-aspera-http-gateway-cve-2026-125618/) — IBM Aspera HTTP Gateway 1.4.1-2.3.5 sürümlerinde kimlik doğrulamasız kullanıcı girdisi doğrulama hatası uzaktan komut çalıştırmaya yol açabiliyor. Düzeltme 2.3.6.
 - [IBM Financial Transaction Manager: 4 kritik CVE, 4.0.11.2 ile yamalayın](https://fosstr.com/blog/ibm-ftm-cve-2026-18168/) — IBM FTM 4.0.6.0-4.0.11.1 için dört kritik açık yayımlandı: üçü deserialization/code injection, biri eksik kimlik doğrulama. Düzeltme 4.0.11.2.
 - [IBM i Advanced Job Scheduler: CVE-2026-108183 kritik RCE](https://fosstr.com/blog/ibm-i-advanced-job-scheduler-cve-2026-108183/) — IBM i 7.3-7.6 üzerindeki Advanced Job Scheduler (5770-JS1) için kimlik doğrulamasız uzaktan komut çalıştırma açığı. PTF SJ12224 ile düzeltme.
@@ -131,8 +132,8 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 96 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 79 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 97 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 80 içerik
 - [kev](https://fosstr.com/blog/tags/kev/) — 33 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 30 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
