@@ -1085,6 +1085,70 @@ Kapsamı dar tutmak gerekiyor. Etkilenen ürün "Azure Center for SAP Solutions"
 
 ---
 
+# Cisco Finesse SSRF: CVE-2026-20362 için 12.6 düzeltmesi geldi
+
+- Kaynak: https://fosstr.com/blog/cisco-finesse-cve-2026-20362/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, cisco, finesse, cve, ssrf, contact-center
+- Özet: CVE-2026-20362, Cisco Finesse web yönetim arayüzünde kimlik doğrulamasız SSRF açığı. Cisco 3 Aralık 2026 güncellemesi 12.6(2) ES09 düzeltmesini ekledi; workaround yok.
+
+Cisco, Finesse web yönetim arayüzündeki **CVE-2026-20362** danışmanını 3 Aralık 2026'da güncelledi ve 12.6 yazılım kolu için **12.6(2) ES09** düzeltmesini tabloya ekledi. Açık, kimlik doğrulaması gerektirmeyen bir SSRF (Server-Side Request Forgery); etkilenen cihaz üzerinden ilişkili servislere yönelik istek yaptırabiliyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-20362, CWE-918 (SSRF) | NVD: Awaiting Analysis |
+| Ürün | Cisco Finesse (yapılandırmadan bağımsız). Paketli gelen ürünler de etkilenir: Packaged CCE, Unified CCE, Unified CCX | Unified Intelligence Center etkilenmiyor (Cisco) |
+| Erişim | Ağ üzerinden, kimlik doğrulama yok (`PR:N`), kullanıcı etkileşimi yok | Saldırı yüzeyi: Finesse web yönetim arayüzüne erişilebilen ağ konumu |
+| Etki | İlişkili servisler için sınırlı hassas bilgi edinme; Cisco vektörü `C:L/I:L/A:N`, scope `Changed` | "Sınırlı" ifadesi Cisco kaynağına ait; tam veri kapsamı duyuruda detaylandırılmıyor |
+| CVSS | 3.1: 7.2 High, `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N`, kaynak: Cisco PSIRT (CNA) | CISA-ADP SSVC: exploitation: none, automatable: yes, technicalImpact: partial |
+| Düzeltme | Finesse 12.6: 12.6(2) ES09; 15.0: 15.0(1) SU2 ES1; 12.5 ve öncesi: sabit sürüme geçiş | UCCX 15.0: 15.0(1) SU1. Packaged/Unified CCE için Finesse bileşeni yükseltilmeli. Workaround yok |
+
+![Cisco Finesse CVE-2026-20362 SSRF akışı](/diagrams/cisco-finesse-cve-2026-20362.svg)
+
+## Teknik görünüm
+
+Kök neden, Cisco'ya göre web yönetim arayüzündeki belirli HTTP isteklerinde hatalı girdi doğrulaması. Saldırgan, özel hazırlanmış bir HTTP isteği göndererek Finesse'ın kendisi adına ilişkili servislere istek yapmasını tetikleyebiliyor. Bu klasik SSRF örüntüsü: hedef servis dışarıdan doğrudan erişilebilir olmayabilir, ama Finesse sunucusunun erişimi varsa istek Finesse üzerinden dolaşabilir.
+
+Cisco'nun CVSS vektörü kapsamın değiştiğini (`S:C`) ve gizlilik/bütünlük etkisinin düşük (`C:L/I:L`) olduğunu söylüyor; kullanılabilirlik etkisi yok. SSVC tarafında "automatable: yes" işaretli olması, ağdan ve kimlik doğrulamasız erişilebilir olmasıyla uyumlu; "exploitation: none" ise CISA koordinatörünün bilinen istismar görmediğini gösteriyor.
+
+Cisco, açık duyurunun mevcut olduğunu söylüyor; ancak kötüye kullanım gördüğünü belirtmiyor. Bu iki ifade farklıdır.
+
+## Ne yapmalı?
+
+1. **Sabit sürüme yükseltin.** Finesse 12.6 kullananlar 12.6(2) ES09, 15.0 kullananlar 15.0(1) SU2 ES1'e geçmeli. 12.5 ve öncesi için Cisco göç öneriyor.
+2. **UCCX/CCE bileşenini unutmayın.** Packaged CCE veya Unified CCE kullanıyorsanız bu advisory'yi kapatmak için Finesse bileşenini yükseltin. UCCX 15.0 için 15.0(1) SU1 uygulanmalı.
+3. **Yönetim arayüzü erişimini daraltın.** Workaround yok; ama Finesse yönetim arayüzüne sadece yetkili yönetim ağlarından erişim verilmesi ağdaki maruziyeti azaltır.
+4. **Envanter çıkarın.** Finesse'ın doğrudan kurulu olduğu sistemlerin yanında, CCE/CCX paketlerinde gelen örnekleri de sayın.
+
+## Ne yapmamalı?
+
+- "Workaround var" demeyin. Cisco advisory açıkça workaround olmadığını söylüyor.
+- "Aktif istismar var" veya "KEV'de" demeyin. NVD/CISA-ADP SSVC `exploitation: none`; KEV kaydı yok. Cisco da kötüye kullanım bildirmiyor.
+- "Tam iç ağ ele geçirildi" gibi abartı kurmayın. Cisco etkisi sınırlı hassas bilgi ve sınırlı bütünlük olarak tanımlıyor; RCE veya tam yetki iddiası yok.
+- "Sadece Finesse etkilenir" demeyin. Packaged CCE, Unified CCE ve Unified CCX de bu bileşen nedeniyle etkileniyor.
+- "12.6 için düzeltme yok" demeyin. 3 Aralık 2026 güncellemesi 12.6(2) ES09'u ekledi.
+
+## Durum
+
+3 Aralık 2026 itibarıyla CVE-2026-20362, Cisco PSIRT advisory/CSAF ve NVD kaydıyla doğrulanabiliyor. Doğrulananlar: kimlik doğrulamasız SSRF (CWE-918), CVSS 7.2 High (Cisco CNA), SSVC `exploitation:none / automatable:yes / technicalImpact:partial`, workaround yok, Finesse 12.6(2) ES09 ve 15.0(1) SU2 ES1 düzeltmeleri, UCCX 15.0(1) SU1. Belirsiz kalanlar: NVD analizi henüz tamamlanmadı, "sınırlı hassas bilgi"nin tam kapsamı ve kamuya açık duyurunun teknik detayı advisory dışında ayrıntılı değil.
+
+## Bu seriden
+
+- [Cisco Secure Email: CVE-2026-131530 KEV'e girdi, root RCE riski aktif](/blog/cisco-secure-email-cve-2026-131530)
+- [Cisco Expressway: CVE-2026-76466 ile root RCE, düzeltme var](/blog/cisco-expressway-cve-2026-76466)
+- [Cisco ASA/FTD: CVE-2026-131524 Secure Boot bypass KEV kataloğunda](/blog/cisco-asa-ftd-cve-2026-131524)
+
+## Kaynaklar
+
+- [Cisco Security Advisory: cisco-sa-finesse-ssrf-mmSuyugS](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS)
+- [NVD: CVE-2026-20362](https://nvd.nist.gov/vuln/detail/CVE-2026-20362)
+- [Cisco CSAF: cisco-sa-finesse-ssrf-mmSuyugS](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS/csaf/cisco-sa-finesse-ssrf-mmSuyugS.json)
+
+---
+
 # Django güvenlik sürümleri: 7 CVE, SQLi ve GeoDjango dosya yazma riski
 
 - Kaynak: https://fosstr.com/blog/django-security-releases-2026-12-02/
@@ -1966,6 +2030,69 @@ Burada sınırı doğru çizmek önemli: JetBrains blogu, yayın sırasında akt
 - [JetBrains issues fixed / privacy & security](https://www.jetbrains.com/privacy-security/issues-fixed/)
 - [NVD: CVE-2026-136858](https://nvd.nist.gov/vuln/detail/CVE-2026-136858)
 - [CISA KEV: CVE-2026-136858](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858)
+
+---
+
+# TP-Link Deco BE68: CVE-2026-85785 komut enjeksiyonu için firmware güncellemesi
+
+- Kaynak: https://fosstr.com/blog/tp-link-deco-be68-cve-2026-85785/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, tp-link, deco, cve, command-injection, router
+- Özet: CVE-2026-85785, TP-Link Deco BE68 v1 iç yönetim API'sinde authenticated OS command injection. LAN erişimi ve admin yetkisi gerekir; 1.3.11 Build 26110312 düzeltmeyi getiriyor.
+
+TP-Link, 3 Aralık 2026'da Deco BE68 v1 için **CVE-2026-85785** güvenlik danışmanını yayımladı. Açık, iç yönetim API'sinde OS komut enjeksiyonu; başarılı istismar root olarak komut çalıştırılmasına yol açabiliyor. Ama saldırı için LAN erişimi ve geçerli admin kimlik bilgisi gerekiyor.
+
+## Kısa özet
+
+| Alan | Doğrulanmış | Belirsiz / not |
+|---|---|---|
+| CVE | CVE-2026-85785, CWE-78 (OS Command Injection) | NVD: Deferred |
+| Ürün | TP-Link Deco BE68 v1 | Sadece v1 listeleniyor; diğer Deco modelleri bu advisory'de yok |
+| Erişim | Bitişik ağ (LAN), admin yetkisi gerekli (`AV:A`, `PR:H`), kullanıcı etkileşimi yok | İnternet'ten uzaktan, kimlik doğrulamasız erişim iddiası yok |
+| Etki | Root olarak rastgele komut çalıştırma; cihaz gizlilik/bütünlük/kullanılabilirlik tam etki | TP-Link: "potentially resulting in full control of the affected device" |
+| CVSS | 4.0: 8.5 High, `CVSS:4.0/AV:A/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`, kaynak: TP-Link (vendor advisory) | CISA-ADP SSVC: exploitation: none, automatable: no, technicalImpact: total |
+| Düzeltme | Deco BE68 v1 firmware: 1.3.11 Build 26110312 | TP-Link indirme sayfalarından (EN/US/JP) güncelleme öneriliyor |
+
+![TP-Link Deco BE68 CVE-2026-85785 komut enjeksiyonu akışı](/diagrams/tp-link-deco-be68-cve-2026-85785.svg)
+
+## Teknik görünüm
+
+TP-Link'e göre sorun, Deco BE68 v1'in iç yönetim API'sinde özel hazırlanmış isteklerle shell komutlarının enjekte edilebilmesi. Saldırgan aynı ağda olmalı ve cihaz yönetim arayüzü için geçerli admin kimlik bilgilerine sahip olmalı. Bu koşullar sağlandığında komutlar root bağlamında çalışıyor.
+
+Bu profil, uzaktan ve kimlik doğrulamasız RCE değil. CVSS 4.0 vektörü de bunu yansıtıyor: saldırı vektörü bitişik (`AV:A`), ayrıcalık yüksek (`PR:H`). Etki değeri yüksek çünkü başarılı koşulda cihazın tamamı ele geçirilebilir; ama erişim önkoşulu dar.
+
+NVD kaydı Deferred durumda; CISA-ADP SSVC ise exploitation `none`, automatable `no`, technicalImpact `total` veriyor. TP-Link advisory'si de sahada istismardan söz etmiyor.
+
+## Ne yapmalı?
+
+1. **Firmware'i güncelleyin.** Deco BE68 v1 için 1.3.11 Build 26110312 veya TP-Link'in önerdiği daha yeni sürüme geçin.
+2. **Admin yüzeyini LAN ile sınırlayın.** Yönetim arayüzüne sadece güvendiğiniz ağdan erişin; gereksiz admin hesapları açmayın.
+3. **Admin kimlik bilgilerini gözden geçirin.** Zayıf/ortak parola bu açığın önkoşulunu kolaylaştırır. Parolayı değiştirin, yönetim erişimini gereken kişilerle sınırlayın.
+4. **Yerel ağ güvenliğini ciddiye alın.** Misafir ağı, IoT segmentasyonu ve güvenilmeyen cihazların LAN'a alınmaması bu sınıf riskleri küçültür.
+
+## Ne yapmamalı?
+
+- "İnternetten kimlik doğrulamasız RCE" demeyin. Açık LAN erişimi ve geçerli admin yetkisi istiyor.
+- "Tüm Deco modelleri etkileniyor" demeyin. TP-Link advisory yalnızca Deco BE68 v1'i listeliyor.
+- "Aktif istismar var / KEV'de" demeyin. NVD/CISA-ADP SSVC `exploitation: none`; KEV kaydı yok.
+- "Yama yok" demeyin. 1.3.11 Build 26110312 düzeltmesi mevcut.
+- "Sadece güncelleme yeter, admin parolası önemsiz" demeyin. Bu açık zaten admin yetkisi gerektiriyor; kimlik bilgisi hijyeni hâlâ önemli.
+
+## Durum
+
+3 Aralık 2026 itibarıyla CVE-2026-85785, TP-Link güvenlik danışmanı ve NVD kaydıyla doğrulanabiliyor. Doğrulananlar: Deco BE68 v1 iç yönetim API'sinde authenticated OS command injection (CWE-78), CVSS 4.0 8.5 High (TP-Link), SSVC `exploitation:none / automatable:no / technicalImpact:total`, sabit firmware 1.3.11 Build 26110312. Belirsiz kalanlar: NVD zenginleştirmesi Deferred; başka donanım sürümlerinin etkilenip etkilenmediği vendor advisory dışında doğrulanmadı.
+
+## Bu seriden
+
+- [Cisco Finesse SSRF: CVE-2026-20362 için 12.6 düzeltmesi geldi](/blog/cisco-finesse-cve-2026-20362)
+- [cPanel/WHM WP Toolkit: CVE-2026-22159 ile proxy üzerinden root RCE](/blog/cpanel-wptk-proxy-rce)
+- [Cisco ASA/FTD: CVE-2026-131524 Secure Boot bypass KEV kataloğunda](/blog/cisco-asa-ftd-cve-2026-131524)
+
+## Kaynaklar
+
+- [TP-Link Security Advisory: CVE-2026-85785](https://www.tp-link.com/us/support/faq/5427/)
+- [NVD: CVE-2026-85785](https://nvd.nist.gov/vuln/detail/CVE-2026-85785)
 
 ---
 

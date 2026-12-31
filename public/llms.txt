@@ -32,6 +32,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [Apache Struts S2-081 (CVE-2026-133637): Bean Validation mesajından RCE](https://fosstr.com/blog/apache-struts-cve-2026-133637/) — Bean Validation plugin’i kullanan Struts uygulamalarında, gönderilen değeri taşıyan doğrulama mesajı ifade olarak değerlendirilebiliyor. CVE-2026-133637 ve düzeltmeler.
 - [Apache TinkerPop CVE-2026-134067: HTTP üzerinden authorizer atlatma](https://fosstr.com/blog/apache-tinkerpop-cve-2026-134067/) — Gremlin Server’da kimlik doğrulamasız bir HTTP isteği, belirli yapılandırmalarda yetkilendirmeyi atlatabiliyor. CVE-2026-134067 etkisi, koşulları ve düzeltmeleri.
 - [Azure Center for SAP Solutions: CVE-2026-133300 kritik RCE, müşteri aksiyonu yok](https://fosstr.com/blog/azure-center-sap-cve-2026-133300/) — Microsoft, Azure Center for SAP Solutions'taki yanlış yetkilendirme (CVE-2026-133300) için müşteri aksiyonu gerekmediğini bildirdi. CVSS 10.0 skoru var ama etki yalnızca bu hosted Azure hizmetiyle sınırlı.
+- [Cisco Finesse SSRF: CVE-2026-20362 için 12.6 düzeltmesi geldi](https://fosstr.com/blog/cisco-finesse-cve-2026-20362/) — CVE-2026-20362, Cisco Finesse web yönetim arayüzünde kimlik doğrulamasız SSRF açığı. Cisco 3 Aralık 2026 güncellemesi 12.6(2) ES09 düzeltmesini ekledi; workaround yok.
 - [Django güvenlik sürümleri: 7 CVE, SQLi ve GeoDjango dosya yazma riski](https://fosstr.com/blog/django-security-releases-2026-12-02/) — Django 6.1.4, 6.0.11 ve 5.2.20 yedi güvenlik açığını kapatıyor. En kritik olanlar: range/in lookup SQLi (CVE-2026-132092) ve RasterField ile dosya yazma (CVE-2026-124827). KEV kaydı yok.
 - [IBM Aspera HTTP Gateway: CVE-2026-125618 kritik komut enjeksiyonu](https://fosstr.com/blog/ibm-aspera-http-gateway-cve-2026-125618/) — IBM Aspera HTTP Gateway 1.4.1-2.3.5 sürümlerinde kimlik doğrulamasız kullanıcı girdisi doğrulama hatası uzaktan komut çalıştırmaya yol açabiliyor. Düzeltme 2.3.6.
 - [IBM Financial Transaction Manager: 4 kritik CVE, 4.0.11.2 ile yamalayın](https://fosstr.com/blog/ibm-ftm-cve-2026-18168/) — IBM FTM 4.0.6.0-4.0.11.1 için dört kritik açık yayımlandı: üçü deserialization/code injection, biri eksik kimlik doğrulama. Düzeltme 4.0.11.2.
@@ -44,6 +45,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [Synology Central Management System: SA_26_24'te 8 CVE, biri kimlik doğrulamasız](https://fosstr.com/blog/synology-central-management-cve-2026-19690/) — Synology SA_26_24, DSM Central Management System paketindeki 8 açığı kapatıyor. CVE-2026-19690 ağdan kimlik doğrulamasız dosya okuma/yazma etkisi bildiriyor.
 - [Synology MailPlus Server CVE-2026-13136: CVSS 10.0 yetkilendirme hatası](https://fosstr.com/blog/synology-mailplus-cve-2026-13136/) — Synology MailPlus Server’daki yetkilendirme hatası, uzak saldırganın DSM’de rastgele dosya okumasına, yazmasına ve hizmet dışı bırakmasına yol açıyor. CVE-2026-13136 düzeltmeleri.
 - [JetBrains TeamCity: CVE-2026-136858 agent kayıt bypassı KEV listesinde](https://fosstr.com/blog/teamcity-cve-2026-136858/) — TeamCity On-Premises build agent kaydındaki yetkilendirme bypassı, kimliği doğrulanmamış saldırgana ajan devralma ve build sırlarını ele geçirme yolu açabiliyor. 2026.1.7/2026.2.3/2026.3 ve yama eklentisi var.
+- [TP-Link Deco BE68: CVE-2026-85785 komut enjeksiyonu için firmware güncellemesi](https://fosstr.com/blog/tp-link-deco-be68-cve-2026-85785/) — CVE-2026-85785, TP-Link Deco BE68 v1 iç yönetim API'sinde authenticated OS command injection. LAN erişimi ve admin yetkisi gerekir; 1.3.11 Build 26110312 düzeltmeyi getiriyor.
 - [vBulletin CVE-2026-137330: BBCode attachment ile kimlik doğrulamasız RCE](https://fosstr.com/blog/vbulletin-bbcode-rce-cve-2026-137330/) — vBulletin 6.2.2/6.2.3/6.2.4 Patch Level 1 öncesi sürümlerde contententry_editor BBCode ayarı unserialize() ile işleniyor. Tek POST isteğiyle web sunucusu kullanıcısı olarak komut çalıştırılabiliyor; Patch Level 1 uygulanmalı.
 - [Zimbra OnlyOffice DocBuilder: CVE-2026-93646 ile editor JWT üzerinden RCE](https://fosstr.com/blog/zimbra-onlyoffice-cve-2026-93646/) — Rapid7'nin raporladığı CVE-2026-93646, Zimbra OnlyOffice entegrasyonunda editor JWT'sinin DocBuilder'a kabul edilmesiyle zimbra hesabı olarak komut çalıştırılmasına izin veriyor. 10.1.21 rota kapatıyor ama token mantığı aynı.
 - [HPE Networking Central COP CVE-2026-137289: deserialization ile kimlik doğrulama atlatma](https://fosstr.com/blog/hpe-networking-central-cop-cve-2026-137289/) — COP 2.5.8.12 ve altı, 2.5.8.13 yaması, HPE CNA 9.8 CVSS 3.1, API deserialization zinciri, KEV durumu ve sertleştirme adımları.
@@ -132,8 +134,8 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 97 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 80 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 99 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 82 içerik
 - [kev](https://fosstr.com/blog/tags/kev/) — 33 içerik
 - [rce](https://fosstr.com/blog/tags/rce/) — 30 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
@@ -141,16 +143,16 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
 - [authorization](https://fosstr.com/blog/tags/authorization/) — 8 içerik
 - [apache](https://fosstr.com/blog/tags/apache/) — 7 içerik
+- [command-injection](https://fosstr.com/blog/tags/command-injection/) — 6 içerik
 - [deserialization](https://fosstr.com/blog/tags/deserialization/) — 6 içerik
-- [command-injection](https://fosstr.com/blog/tags/command-injection/) — 5 içerik
 - [kernel](https://fosstr.com/blog/tags/kernel/) — 5 içerik
+- [cisco](https://fosstr.com/blog/tags/cisco/) — 4 içerik
 - [ibm](https://fosstr.com/blog/tags/ibm/) — 4 içerik
 - [llm](https://fosstr.com/blog/tags/llm/) — 4 içerik
 - [microsoft](https://fosstr.com/blog/tags/microsoft/) — 4 içerik
 - [wordpress](https://fosstr.com/blog/tags/wordpress/) — 4 içerik
 - [authentication](https://fosstr.com/blog/tags/authentication/) — 3 içerik
 - [authentication-bypass](https://fosstr.com/blog/tags/authentication-bypass/) — 3 içerik
-- [cisco](https://fosstr.com/blog/tags/cisco/) — 3 içerik
 - [cms](https://fosstr.com/blog/tags/cms/) — 3 içerik
 - [drupal](https://fosstr.com/blog/tags/drupal/) — 3 içerik
 - [github](https://fosstr.com/blog/tags/github/) — 3 içerik
