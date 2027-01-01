@@ -39,6 +39,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [IBM i Advanced Job Scheduler: CVE-2026-108183 kritik RCE](https://fosstr.com/blog/ibm-i-advanced-job-scheduler-cve-2026-108183/) — IBM i 7.3-7.6 üzerindeki Advanced Job Scheduler (5770-JS1) için kimlik doğrulamasız uzaktan komut çalıştırma açığı. PTF SJ12224 ile düzeltme.
 - [Langflow CVE-2026-115550 ve CVE-2026-115555: kimlik doğrulamalı RCE, 1.13.1 düzeltmesi](https://fosstr.com/blog/langflow-cve-2026-115550-115555/) — IBM Langflow OSS’te iki kod çalıştırma açığı: AST sandbox kaçışı ve rastgele Python modülü içe aktarma. CVE-2026-115550, CVE-2026-115555 ve 1.13.1 düzeltmesi.
 - [Mbed TLS CVE-2026-116375: TLS 1.3 HRR SNI tabanlı istemci doğrulamayı atlatabiliyor](https://fosstr.com/blog/mbedtls-hrr-sni-cve-2026-116375/) — Mbed TLS 3.0.0-3.6.7, 4.0.0-4.1.1 ve 4.2.0'da TLS 1.3 HelloRetryRequest sonrası SNI callback auth durumu korunuyor. SNI'ye göre istemci sertifikası isteyen sunucular 3.6.8/4.1.2/4.3.0'a yükseltmeli.
+- [Mercurial 7.2.6: kritik güvenlik güncellemesi, dört HG-SA düzeltmesi](https://fosstr.com/blog/mercurial-7-2-6-security-release/) — Mercurial 7.2.6, kötü niyetli repo/bundle ile istemci ve sunucuda kod çalıştırmaya uzanabilen dört açığı kapatıyor. Etkilenen sürümler, risk ve yamalama adımları.
 - [Movable Type CVE-2026-125615: mt-wizard.cgi üzerinden kimlik doğrulamasız OS komut çalıştırma](https://fosstr.com/blog/movable-type-cve-2026-125615/) — Movable Type’ta mt-wizard.cgi’ye gönderilen özel istek, OS komut çalıştırmaya yol açıyor. CVE-2026-125615 için etkilenen sürümler, düzeltmeler ve geçici önlem.
 - [NFS2ROOT (CVE-2026-99362): Linux nfsd’de kimlik doğrulamasız heap taşması](https://fosstr.com/blog/nfs2root-cve-2026-99362/) — Linux NFS sunucusu nfsd’de SEQUENCE yanıtındaki sınır hatası, NFSv4.1/4.2 açık sistemlerde uzak bellek bozulmasına yol açıyor. CVE-2026-99362, düzeltme sürümleri ve geçici önlemler.
 - [PingIDM iki açık: CVE-2026-80325/80326 KEV'de, yama tek başına yetmiyor](https://fosstr.com/blog/pingidm-cve-2026-80325-80326/) — Ping Identity, PingIDM için iki 9.3 CVSS v4.0 açığı yayımladı. Her ikisi de kimlik doğrulamalı; CISA KEV'e eklendi ve yükseltme sonrası yapılandırma güncellemesi gerekiyor.
@@ -47,6 +48,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [JetBrains TeamCity: CVE-2026-136858 agent kayıt bypassı KEV listesinde](https://fosstr.com/blog/teamcity-cve-2026-136858/) — TeamCity On-Premises build agent kaydındaki yetkilendirme bypassı, kimliği doğrulanmamış saldırgana ajan devralma ve build sırlarını ele geçirme yolu açabiliyor. 2026.1.7/2026.2.3/2026.3 ve yama eklentisi var.
 - [TP-Link Deco BE68: CVE-2026-85785 komut enjeksiyonu için firmware güncellemesi](https://fosstr.com/blog/tp-link-deco-be68-cve-2026-85785/) — CVE-2026-85785, TP-Link Deco BE68 v1 iç yönetim API'sinde authenticated OS command injection. LAN erişimi ve admin yetkisi gerekir; 1.3.11 Build 26110312 düzeltmeyi getiriyor.
 - [vBulletin CVE-2026-137330: BBCode attachment ile kimlik doğrulamasız RCE](https://fosstr.com/blog/vbulletin-bbcode-rce-cve-2026-137330/) — vBulletin 6.2.2/6.2.3/6.2.4 Patch Level 1 öncesi sürümlerde contententry_editor BBCode ayarı unserialize() ile işleniyor. Tek POST isteğiyle web sunucusu kullanıcısı olarak komut çalıştırılabiliyor; Patch Level 1 uygulanmalı.
+- [XRDP CVE-2026-41252: vnc-any modunda kimlik doğrulama öncesi heap overflow](https://fosstr.com/blog/xrdp-cve-2026-41252/) — XRDP 0.10.6 ve öncesinde vnc-any modunda kötü niyetli VNC sunucusu RFB colormap ile heap overflow tetikleyebiliyor. 0.10.6.1 yamasını uygulayın.
 - [Zimbra OnlyOffice DocBuilder: CVE-2026-93646 ile editor JWT üzerinden RCE](https://fosstr.com/blog/zimbra-onlyoffice-cve-2026-93646/) — Rapid7'nin raporladığı CVE-2026-93646, Zimbra OnlyOffice entegrasyonunda editor JWT'sinin DocBuilder'a kabul edilmesiyle zimbra hesabı olarak komut çalıştırılmasına izin veriyor. 10.1.21 rota kapatıyor ama token mantığı aynı.
 - [HPE Networking Central COP CVE-2026-137289: deserialization ile kimlik doğrulama atlatma](https://fosstr.com/blog/hpe-networking-central-cop-cve-2026-137289/) — COP 2.5.8.12 ve altı, 2.5.8.13 yaması, HPE CNA 9.8 CVSS 3.1, API deserialization zinciri, KEV durumu ve sertleştirme adımları.
 - [Laravel Rust beta: Laravel felsefesi Rust’ta, 18× throughput’un bedeli ne?](https://fosstr.com/blog/laravel-rust-beta/) — Laravel Rust 1 Aralık 2026’da beta çıktı. Axum/Tokio mimarisi, compile-time model ve validation, durable workflow, kurulum ve 18× benchmark’ın sınırları.
@@ -134,13 +136,13 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 
 ## Tags
 
-- [security](https://fosstr.com/blog/tags/security/) — 99 içerik
-- [cve](https://fosstr.com/blog/tags/cve/) — 82 içerik
+- [security](https://fosstr.com/blog/tags/security/) — 101 içerik
+- [cve](https://fosstr.com/blog/tags/cve/) — 83 içerik
 - [kev](https://fosstr.com/blog/tags/kev/) — 33 içerik
-- [rce](https://fosstr.com/blog/tags/rce/) — 30 içerik
+- [rce](https://fosstr.com/blog/tags/rce/) — 31 içerik
 - [open-source](https://fosstr.com/blog/tags/open-source/) — 17 içerik
+- [linux](https://fosstr.com/blog/tags/linux/) — 11 içerik
 - [ai](https://fosstr.com/blog/tags/ai/) — 10 içerik
-- [linux](https://fosstr.com/blog/tags/linux/) — 10 içerik
 - [authorization](https://fosstr.com/blog/tags/authorization/) — 8 içerik
 - [apache](https://fosstr.com/blog/tags/apache/) — 7 içerik
 - [command-injection](https://fosstr.com/blog/tags/command-injection/) — 6 içerik
@@ -150,6 +152,7 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [ibm](https://fosstr.com/blog/tags/ibm/) — 4 içerik
 - [llm](https://fosstr.com/blog/tags/llm/) — 4 içerik
 - [microsoft](https://fosstr.com/blog/tags/microsoft/) — 4 içerik
+- [supply-chain](https://fosstr.com/blog/tags/supply-chain/) — 4 içerik
 - [wordpress](https://fosstr.com/blog/tags/wordpress/) — 4 içerik
 - [authentication](https://fosstr.com/blog/tags/authentication/) — 3 içerik
 - [authentication-bypass](https://fosstr.com/blog/tags/authentication-bypass/) — 3 içerik
@@ -159,7 +162,6 @@ fosstr; yazılım, siber güvenlik, yapay zeka ve sistem programlama üzerine T�
 - [ios](https://fosstr.com/blog/tags/ios/) — 3 içerik
 - [java](https://fosstr.com/blog/tags/java/) — 3 içerik
 - [privilege-escalation](https://fosstr.com/blog/tags/privilege-escalation/) — 3 içerik
-- [supply-chain](https://fosstr.com/blog/tags/supply-chain/) — 3 içerik
 - [synology](https://fosstr.com/blog/tags/synology/) — 3 içerik
 - [tech-industry](https://fosstr.com/blog/tags/tech-industry/) — 3 içerik
 - [teknoloji-haberleri](https://fosstr.com/blog/tags/teknoloji-haberleri/) — 3 içerik

@@ -1568,6 +1568,75 @@ Etkilenen sürümler 3.0.0'dan 3.6.7'ye, 4.0.0'dan 4.1.1'e ve 4.2.0. Düzeltmele
 
 ---
 
+# Mercurial 7.2.6: kritik güvenlik güncellemesi, dört HG-SA düzeltmesi
+
+- Kaynak: https://fosstr.com/blog/mercurial-7-2-6-security-release/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, mercurial, vcs, supply-chain, rce
+- Özet: Mercurial 7.2.6, kötü niyetli repo/bundle ile istemci ve sunucuda kod çalıştırmaya uzanabilen dört açığı kapatıyor. Etkilenen sürümler, risk ve yamalama adımları.
+
+Mercurial projesi 3 Aralık 2026'da **7.2.6** sürümünü "kritik güvenlik sürümü" olarak yayımladı. Duyuruya göre dört açık birlikte zincirlenebildiğinde istemcide keyfi kod çalıştırma ve sunucuda uzaktan kod çalıştırma mümkün olabiliyor. Saldırı çoğu senaryoda saldırganın hazırladığı repo, bundle veya clone bundle üzerinden geliyor; kaynak güvenilir değilse clone/pull/unbundle/patch akışları riskli.
+
+## Kısa özet
+
+| Alan | Doğrulanmış bilgi |
+|---|---|
+| Sürüm | Mercurial 7.2.6 (3 Aralık 2026 duyurusu) |
+| Etki | İstemcide arbitrary code execution, sunucuda remote code execution (duyuruya göre) |
+| Tetikleyici | Güvenilmeyen repo/bundle/clone bundle; `hg archive`, `hg cat`, `hg diff`, `hg log --patch`, `hg clone`, `hg pull -u` gibi işlemler |
+| Açıklar | HG-SA-2026-001 (tüm sürümler), HG-SA-2026-002 (7.1-7.2.5), HG-SA-2026-003 (2.6-7.2.5), HG-SA-2026-004 (tüm sürümler, Windows dahil) |
+| Düzeltme | 7.2.6'ya yükseltin veya dağıtımınızın yamalı paketini kurun |
+| CVE | Duyuruda CVE numarası listelenmedi |
+| KEV/istismar | CISA KEV kaydı veya aktif istismar kanıtı bu birincil kaynaklarda görülmedi (3 Aralık 2026) |
+
+![Mercurial 7.2.6 kötü niyetli değişiklik setinden kod çalıştırmaya akış](/diagrams/mercurial-7-2-6-security-release.svg)
+
+## Teknik görünüm
+
+Mercurial duyurusu dört sorunu ayrı ayrı tanımlıyor:
+
+- **HG-SA-2026-001** (tüm sürümler): `.hg/` yolu içeren veya symlink üzerinden yazan changeset'ler dışarı aktarılıp paylaşılabiliyor. Sonuç yapılandırma enjeksiyonu veya çalışma dizini dışına yazma olabilir. Raporlayan: Taylor Campbell (NetBSD).
+- **HG-SA-2026-002** (7.1-7.2.5): Kötü niyetli bundle, aynı süreçte doğrulanmamış içeriğin kullanılmasına yol açabiliyor; örnek `hg clone` veya `hg pull -u`. Bulan: Pierre-Yves David (Mercurial).
+- **HG-SA-2026-003** (2.6-7.2.5): Paralel update sırasında symlink denetiminde yarış; kötü niyetli changeset ile güvenilir biçimde tetiklenebiliyor. Raporlayan: Thomas Chauchefoin (Trail of Bits).
+- **HG-SA-2026-004** (tüm sürümler, Windows dahil): Bozuk `.hgsub` içindeki satır sonları, arka planda oluşturulan repolara yapılandırma enjekte edebiliyor; `hg log --patch` gibi görünürde zararsız işlemler yeterli olabiliyor. Raporlayan: Özgün Kültekin (WakeField).
+
+Sunucu tarafı da etkileniyor: güvenilmeyen kişilerin push yapabildiği sunucularda bazı doğrulamalar atlanabiliyor, görünürde salt-okunur işlemler kod çalıştırabiliyor ve yamalanmamış sunucular kötü veriyi kullanıcılara aktarabiliyor.
+
+## Ne yapmalı?
+
+1. **7.2.6'ya yükseltin.** En hızlı yol dağıtım paketini güncellemek; eski seriler için upstream yeni sürüm planlamıyor ama dağıtımlara backport yama sağlanıyor.
+2. **Sunucu yapılandırmasını gözden geçirin.** Duyuruya göre `web.archivesubrepos` açıksa kapatın; 7.2.6 sonrası da kapalı kalmalı.
+3. **Güvenilmeyen kaynak akışlarını sınırlayın.** Güvenmediğiniz repo/bundle/patch uygulamayın; gerekiyorsa `patch` yerine `hg import` kullanın (duyurunun geçici önlemi).
+4. **Eski arşivlere dikkat edin.** 7.2.6 öncesi üretilmiş arşivler yükseltmeyle düzelmez; güvenilmeyen repoların eski arşivlerinde `hg` çalıştırmayın.
+5. **Uyarı işaretlerini ciddiye alın.** Yükseltme sonrası `path contains illegal component: .hg/...` hatası, repoda daha önce kabul edilmiş kötü niyetli changeset olabileceğini gösterir.
+
+## Ne yapmamalı?
+
+- "CVE-XXXX atandı" demeyin; duyuruda CVE listelenmedi.
+- "Sadece sunucular etkilenir" demeyin; istemci clone/pull/archive/log gibi günlük işlemlerle de tetiklenebilir.
+- "Yükselttim, eski arşivler de güvenli" demeyin; duyuru eski arşivlerin düzelmediğini açıkça söylüyor.
+- "web.archivesubrepos 7.2.6 ile güvenli" demeyin; duyuru kapalı kalmasını istiyor.
+- Aktif istismar yoksa "acil değil" demeyin; duyuru kritik ve zincirlenebilir etkiyi açıkça bildiriyor.
+
+## Durum
+
+3 Aralık 2026 itibarıyla Mercurial 7.2.6 yayımlandı ve oss-security listesine duyuruldu. Doğrulananlar: dört HG-SA kaydı, etkilenen sürüm aralıkları, tetikleyici komut/akışlar ve 7.2.6 yükseltmesi. Belirsiz kalanlar: CVE ataması olup olmadığı, sahada istismar ve dağıtım paketlerinin hangi sürümde yamayı taşıdığı (dağıtıma göre değişir).
+
+## Bu seriden
+
+- [Synology Central Management System: SA_26_24'te 8 CVE](/blog/synology-central-management-cve-2026-19690)
+- [Acronis Backup eklentilerinde yetkilendirme hatası: CVE-2026-87887 KEV'de](/blog/acronis-backup-cve-2026-87887)
+- [CISA BOD 26-04: CVSS etiketi yerine SSVC ve süre](/blog/cisa-bod-26-04-ssvc)
+
+## Kaynaklar
+
+- [Mercurial 7.2.6 released](https://mercurial-scm.org/news/2026/0009-release-7.2.6)
+- [oss-security: Mercurial 7.2.6 critical security release](https://openwall.com/lists/oss-security/2026/12/03/15)
+- [Mercurial Security](https://mercurial-scm.org/wiki/Security)
+
+---
+
 # Movable Type CVE-2026-125615: mt-wizard.cgi üzerinden kimlik doğrulamasız OS komut çalıştırma
 
 - Kaynak: https://fosstr.com/blog/movable-type-cve-2026-125615/
@@ -2160,6 +2229,76 @@ Etki web sunucusu hesabının yetkileriyle sınırlı ama bu hesap genelde forum
 - [NVD: CVE-2026-137330](https://nvd.nist.gov/vuln/detail/CVE-2026-137330)
 - [vBulletin forum patch announcement](https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4513670-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2)
 - [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
+---
+
+# XRDP CVE-2026-41252: vnc-any modunda kimlik doğrulama öncesi heap overflow
+
+- Kaynak: https://fosstr.com/blog/xrdp-cve-2026-41252/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, xrdp, rdp, vnc, cve, linux
+- Özet: XRDP 0.10.6 ve öncesinde vnc-any modunda kötü niyetli VNC sunucusu RFB colormap ile heap overflow tetikleyebiliyor. 0.10.6.1 yamasını uygulayın.
+
+XRDP'de **CVE-2026-41252**, `vnc-any` modunda VNC sunucusundan gelen RFB colormap mesajlarındaki renk indekslerinin sınır kontrolü yapılmaması nedeniyle heap tabanlı buffer overflow'a yol açıyor. GitHub advisory ve NVD kaydına göre kötü niyetli bir VNC sunucusu, aralık dışı değerlerle DoS'a veya kimlik doğrulama öncesi RCE'ye neden olabilecek bellek bozulması tetikleyebilir.
+
+Bu herkesin XRDP kurulumunu aynı şekilde etkilemez: tetikleyici, XRDP'nin vnc-any backend'i ile bir VNC sunucusuna bağlandığı senaryodur; saldırgan tarafı "kötü niyetli VNC sunucusu"dur.
+
+## Kısa özet
+
+| Alan | Doğrulanmış bilgi |
+|---|---|
+| CVE | CVE-2026-41252, CWE-122 (Heap-based Buffer Overflow) |
+| Ürün | xrdp (neutrinolabs) `<= 0.10.6`; NVD CPE: `xrdp < 0.10.6.1` |
+| Etki | Heap OOB write; DoS veya olası pre-auth RCE (advisory/NVD) |
+| Tetikleyici | vnc-any modunda kötü niyetli VNC sunucusunun RFB colormap mesajı |
+| CVSS | 3.1: 9.8 Critical `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` (CNA: GitHub) |
+| SSVC | CISA ADP: `Exploitation: none`, `Automatable: yes`, `Technical Impact: total` |
+| Düzeltme | xrdp 0.10.6.1 |
+| KEV/istismar | CISA KEV'de yok; birincil kayıtlarda sahada istismar doğrulanmadı (3 Aralık 2026) |
+
+![XRDP CVE-2026-41252 vnc-any colormap heap overflow akışı](/diagrams/xrdp-cve-2026-41252.svg)
+
+## Teknik görünüm
+
+Kök neden sınırlı: vnc-any kod yolu RFB colormap mesajını işlerken gelen indeks değerini yeterince doğrulamıyor. İndeks aralık dışına çıktığında heap üzerinde out-of-bounds write oluşuyor. Bu sınıf bellek bozulması, hedefin bellek yerleşimine bağlı olarak çökme (DoS) veya kod çalıştırma ile sonuçlanabilir; advisory "potentially allow remote code execution (RCE) prior to authentication" diyor.
+
+Saldırı modeli önemlidir. Burada saldırganın XRDP sunucusuna RDP istemcisi gibi bağlanması gerekmiyor; XRDP'nin bağlandığı VNC sunucusu kötü niyetliyse, o sunucunun döndürdüğü colormap yanıtı tetikleyici oluyor. Bu yüzden maruziyet, "vnc-any kullanıyor muyuz ve hedef VNC sunucusu güvenilir mi?" sorusuna bağlı.
+
+NVD kaydı 2026-07-20'de yayımlandı, 2026-10-24'te Analyzed durumuna geçti. SUSE 3 Aralık 2026'da bu CVE için dağıtım güncellemesi yayımladı (SUSE-SU-2026:5629-1); bu, yamanın dağıtımlara indiğini gösterir ama tüm dağıtımlar için tek tarih değildir.
+
+## Ne yapmalı?
+
+1. **XRDP sürümünü kontrol edin.** `xrdp --version` veya paket yöneticisiyle 0.10.6.1 altı sürümleri bulun.
+2. **0.10.6.1 veya dağıtım yamasını kurun.** Upstream düzeltme 0.10.6.1; SUSE gibi dağıtımlar kendi paket numarasıyla aynı CVE'yi taşıyabilir.
+3. **vnc-any kullanımını gözden geçirin.** VNC hedef adresini kullanıcı seçiyorsa riski yükseltir. GitHub advisory'nin mitigasyonu: hedef VNC IP'sini sadece güvenilir yöneticilerin belirlemesine izin verin.
+4. **Güvenilmeyen VNC hedeflerini kapatın.** XRDP'nin bağlandığı VNC uç noktalarını güvenilir ağ segmentleri ve bilinen host'larla sınırlayın.
+5. **Servisi yamadan sonra yeniden başlatın.** Paket güncellemesi sonrası xrdp servisinin yeni binary ile çalıştığını doğrulayın.
+
+## Ne yapmamalı?
+
+- "Her XRDP sunucusu internetten RCE ile düşer" demeyin; tetikleyici vnc-any + kötü niyetli VNC sunucusu bağlamında.
+- "RCE kesin" demeyin; advisory "potentially allow RCE" diyor, PoC/aktif istismar birincil kayıtlarda doğrulanmadı.
+- "Sadece upstream sürüm numarasına bakmak yeter" demeyin; dağıtım backport'ları farklı sürüm numarası taşıyabilir, CVE kapatılmış olabilir.
+- "KEV'de yok, önemsiz" demeyin; CVSS 9.8 ve pre-auth etki sınıfı yamayı öne çeker.
+- vnc-any kullanımını belgelemeden "etkilenmiyoruz" demeyin.
+
+## Durum
+
+3 Aralık 2026 itibarıyla CVE-2026-41252 NVD'de Analyzed, CVSS 3.1 9.8 (CNA: GitHub). Doğrulananlar: etkilenen sürümler (`<= 0.10.6` / `< 0.10.6.1`), CWE-122, vnc-any RFB colormap tetikleyicisi, 0.10.6.1 düzeltmesi, SUSE dağıtım yaması. Belirsiz kalanlar: sahada istismar, genel amaçlı çalışan exploit, ve tüm dağıtımların yama durumu.
+
+## Bu seriden
+
+- [Mercurial 7.2.6: kritik güvenlik güncellemesi](/blog/mercurial-7-2-6-security-release)
+- [Acronis Backup eklentilerinde yetkilendirme hatası: CVE-2026-87887 KEV'de](/blog/acronis-backup-cve-2026-87887)
+- [Synology Central Management System: SA_26_24'te 8 CVE](/blog/synology-central-management-cve-2026-19690)
+
+## Kaynaklar
+
+- [GitHub Advisory: GHSA-w5vg-6qmv-j63j](https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-w5vg-6qmv-j63j)
+- [NVD: CVE-2026-41252](https://nvd.nist.gov/vuln/detail/CVE-2026-41252)
+- [xrdp v0.10.6.1 release](https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.6.1)
+- [SUSE: SUSE-SU-2026:5629-1](https://www.suse.com/support/update/announcement/2026/suse-su-20265629-1/)
 
 ---
 
