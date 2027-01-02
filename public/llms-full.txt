@@ -1221,6 +1221,76 @@ Diğer dört açık daha dar koşullu: `truncatechars_html` belirli uzunlukta gi
 
 ---
 
+# FreeRADIUS EAP-SIM/EAP-FAST: kimlik doğrulama öncesi DoS (CVE-2026-127029/127030)
+
+- Kaynak: https://fosstr.com/blog/freeradius-eap-cve-2026-127029-127030/
+- Tür: Yazı
+- Tarih: 2026-12-03
+- Etiketler: security, freeradius, radius, cve, linux, red-hat
+- Özet: Red Hat RHSA-2026:107673, FreeRADIUS EAP-SIM ve EAP-FAST modüllerindeki stack tabanlı taşmaları yamıyor. Etkilenen yapılandırma, risk ve yama adımları.
+
+Red Hat, 3 Aralık 2026'da FreeRADIUS için **RHSA-2026:107673** (Important) yayınladı. Güncelleme, EAP-SIM ve EAP-FAST alt modüllerindeki iki stack tabanlı buffer overflow'u kapatıyor: **CVE-2026-127029** ve **CVE-2026-127030**. Her iki kayıt da ağdan, kimlik doğrulaması gerektirmeden tetiklenebilen DoS (radiusd çökmesi) olarak tanımlanıyor.
+
+## Kısa özet
+
+| Alan | CVE-2026-127029 | CVE-2026-127030 |
+|---|---|---|
+| Bileşen | EAP-SIM (`rlm_eap_sim`) | EAP-FAST (`rlm_eap_fast`) |
+| Kök neden | İstemci kimliği sabit boyutlu tampona uzunluk kontrolü olmadan kopyalanıyor | SessionTicket uzunluğu doğrulanmadan işleniyor (stack overflow) |
+| CWE | CWE-787 (Out-of-bounds Write) | CWE-787 (Out-of-bounds Write) |
+| CVSS 3.1 | 7.5 High `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` (Red Hat/NVD) | 7.5 High `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` (Red Hat/NVD) |
+| Etki | Kimlik doğrulama öncesi radiusd çökmesi (DoS) | Kimlik doğrulama öncesi radiusd çökmesi (DoS) |
+| Koşul | EAP-SIM etkin yapılandırma + RADIUS erişimi | EAP-FAST etkin yapılandırma + RADIUS erişimi |
+| KEV / istismar | CISA KEV'de yok, aktif istismar doğrulanmadı (3 Aralık 2026) | CISA KEV'de yok, aktif istismar doğrulanmadı (3 Aralık 2026) |
+
+![FreeRADIUS EAP-SIM ve EAP-FAST kimlik doğrulama öncesi DoS akışı](/diagrams/freeradius-eap-cve-2026-127029-127030.svg)
+
+## Teknik görünüm
+
+**CVE-2026-127029** EAP-SIM kimlik alanında uzunluk denetimi eksikliğinden doğuyor. Red Hat açıklamasına göre sunucu, istemcinin verdiği identity değerini sabit boyutlu iç yapıya kopyalarken boyutu kontrol etmiyor; kimliği doğrulanmamış uzak istemci aşırı uzun bir identity ile süreci çökertiyor.
+
+**CVE-2026-127030** EAP-FAST oturum bileti (SessionTicket) işleme yolunda uzunluk doğrulaması eksik. Özel hazırlanmış bir handshake isteği stack tabanlı taşmaya ve servis çökmesine yol açabiliyor.
+
+İki açık da "öncesi kimlik doğrulama" niteliği taşıyor: saldırgan geçerli RADIUS kimliği sunmak zorunda değil. Ancak pratik maruziyet iki koşula bağlı: ilgili EAP alt modülü yapılandırılmış olmalı ve RADIUS uç noktası saldırganın ulaşabildiği ağda olmalı. Red Hat, EAP-FAST'in tipik RHEL kurulumlarında isteğe bağlı bir yöntem olduğuna da işaret ediyor.
+
+NVD kayıtları 3 Aralık 2026 itibarıyla `Awaiting Analysis` durumunda; CVSS değeri Red Hat ve NVD/CNA kaydında 7.5 High olarak görünüyor.
+
+## Ne yapmalı?
+
+1. **RHSA-2026:107673 yamasını uygulayın.** RHEL 9 ve ilgili ürünlerde `dnf update freeradius` / `zypper patch` ile güncelleyin; etkilenen paket listesi ve ürün eşlemesi için Red Hat advisory'sini baz alın.
+2. **EAP modül kullanımını doğrulayın.** `/etc/raddb/mods-enabled/eap` (veya dağıtımınızın yolu) içinde `sim` ve `fast` bloklarını kontrol edin.
+3. **Kullanılmayan modülü kapatın.** EAP-SIM veya EAP-FAST gerekmiyorsa Red Hat'in geçici önlemi olarak ilgili bloğu devre dışı bırakın.
+4. **RADIUS yüzeyini daraltın.** 1812/1813 UDP erişimini yalnızca bilinen NAS/SSID denetleyicileri ve iç ağ segmentleriyle sınırlandırın.
+5. **Servisi yeniden başlatıp doğrulayın.** Yama sonrası `radiusd` sürümünü/paketini ve servisin yeni binary ile çalıştığını kontrol edin.
+
+## Ne yapmamalı?
+
+- "RCE kesin" demeyin. Birincil kayıtlar DoS/crash etkisini doğruluyor; kod çalıştırma iddiası doğrulanmadı.
+- "Sadece EAP kullanan herkes etkilenir" demeyin. Koşul, EAP-SIM veya EAP-FAST alt modülünün etkin olması.
+- "İç ağda olduğu için önemsiz" demeyin. Kimlik doğrulama öncesi ve ağdan tetiklenebilir; yanlış yapılandırılmış erişim kontrolleri riski büyütür.
+- "NVD Awaiting Analysis, yok say" demeyin. Vendor advisory ve NVD kaydı CVE/CVSS/fix bilgisini zaten veriyor.
+- KEV'de olmadığı için "acil değil" diye ertelemeyin; kimlik doğrulama hizmeti DoS'u erişim altyapısını doğrudan etkiler.
+
+## Durum
+
+3 Aralık 2026 itibarıyla doğrulananlar: CVE-2026-127029 ve CVE-2026-127030 Red Hat RHSA-2026:107673 ile yayımlandı, NVD kayıtları oluşturuldu (Awaiting Analysis), her ikisi CVSS 7.5 High (C:N/I:N/A:H), CWE-787. Her iki açık da kimlik doğrulama öncesi DoS. Belirsiz kalanlar: sahada istismar, RCE'ye dönüştürülebilirlik ve RHEL dışı dağıtımların yama durumu (dağıtım advisory'siyle ayrıca doğrulanmalı).
+
+## Bu seriden
+
+- [nfs2root: CVE-2026-99362 NFSv4 sunucusunda uzaktan RCE](/blog/nfs2root-cve-2026-99362)
+- [Mbed TLS 4.1.1: TLS 1.3 HRR ile SNI/HostName auth bypass](/blog/mbedtls-hrr-sni-cve-2026-116375)
+- [OpenSSH 10.3p1: musl ssh-agent'ta %n ile uzaktan kod çalıştırma](/blog/openssh-musl-sshole-cve-2026-123158)
+
+## Kaynaklar
+
+- [Red Hat: RHSA-2026:107673](https://access.redhat.com/errata/RHSA-2026:107673)
+- [Red Hat CVE: CVE-2026-127029](https://access.redhat.com/security/cve/CVE-2026-127029)
+- [Red Hat CVE: CVE-2026-127030](https://access.redhat.com/security/cve/CVE-2026-127030)
+- [NVD: CVE-2026-127029](https://nvd.nist.gov/vuln/detail/CVE-2026-127029)
+- [NVD: CVE-2026-127030](https://nvd.nist.gov/vuln/detail/CVE-2026-127030)
+
+---
+
 # IBM Aspera HTTP Gateway: CVE-2026-125618 kritik komut enjeksiyonu
 
 - Kaynak: https://fosstr.com/blog/ibm-aspera-http-gateway-cve-2026-125618/
